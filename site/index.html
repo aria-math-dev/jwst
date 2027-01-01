@@ -30,11 +30,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </style>
 </head>
 <body>
-<script>// Intro on every load: scattered dots gather into the name, with parts of Webb drifting in at the sides.
+<script>// Intro on every load, full length: scattered dots gather into the name, with parts of Webb drifting in at the sides.
 {
-const KEY='webb-intro-seen',GOLD='#ffd978',EDGE='#9fc2ff',TAU=Math.PI*2;
+const GOLD='#ffd978',EDGE='#9fc2ff',TAU=Math.PI*2;
 const clamp=x=>x<0?0:x>1?1:x,smooth=(t,a,b)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)},rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
-const show=(LEN=5200)=>{
+const LEN=5200,show=()=>{
 if(document.getElementById('intro'))return;
 const box=document.createElement('div');box.id='intro';box.setAttribute('role','dialog');box.setAttribute('aria-label','Webb, Refuelled. Introduction.');
 box.style.cssText='position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 45%,#0b1730,#03070f 70%);transition:opacity .6s';
@@ -75,15 +75,14 @@ c.globalAlpha=a;c.fillStyle='#d6e4ff';c.font=`600 ${narrow?12:15}px sans-serif`;
 c.globalAlpha=smooth(t,.68,.82);c.fillStyle='#dfe9f6';c.textAlign='center';c.font=`${Math.max(13,Math.min(18,W/26))}px sans-serif`;
 c.fillText('Could we refuel the Webb telescope?',W/2,H*.54+Math.min(W*(W<700?.86:.5),620)*.21+38);c.globalAlpha=1;
 };
-const close=()=>{if(done)return;done=true;root.style.overflow=before;box.style.opacity=0;box.style.pointerEvents='none';removeEventListener('keydown',key);removeEventListener('resize',place);setTimeout(()=>box.remove(),650);try{localStorage.setItem(KEY,'1')}catch{}};
+const close=()=>{if(done)return;done=true;root.style.overflow=before;box.style.opacity=0;box.style.pointerEvents='none';removeEventListener('keydown',key);removeEventListener('resize',place);setTimeout(()=>box.remove(),650)};
 const key=e=>{if(e.key==='Escape')close()};
 const tick=now=>{if(done)return;start=start||now;const t=(now-start)/LEN;draw(Math.min(t,1));if(t>1.12)close();else requestAnimationFrame(tick)};
 box.lastChild.onclick=close;addEventListener('keydown',key);addEventListener('resize',place);
 place();box.focus({preventScroll:true});requestAnimationFrame(tick);
 };
-let seen=false;try{seen=!!localStorage.getItem(KEY)}catch{}
-// every load, at full length once and then at half, except for people who asked for less motion
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)show(seen||location.hash.length>1&&location.hash!=='#top'?2600:5200);
+// every load, always at full length, except for people who asked for less motion
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)show();
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#replay')){e.preventDefault();show()}});
 }
 </script>
