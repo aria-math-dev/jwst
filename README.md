@@ -63,4 +63,5 @@ By **Rudraksha Singh Rathore**, Vellore Institute of Technology. Claude, an AI a
 - Webb 3D model and Earth images: NASA. NASA has not reviewed or endorsed this project. The tanker is a concept, not a real spacecraft.
 - Mars, Jupiter, Saturn, Venus and Neptune maps: NASA 3D Resources.
 - Moon map: [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/), NASA's Scientific Visualization Studio (Ernie Wright, Noah Petro), from Lunar Reconnaissance Orbiter data.
+- Lesson photos (`site/photos/`): NASA, with partners ESA, CSA and STScI where named. Each photo's credit is under it, and in `src/photos.py`.
 - Spoken tour: made with ElevenLabs.
