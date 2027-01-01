@@ -67,6 +67,7 @@ for n,c in enumerate(C,1):
     ch+=f'''<section id="{c[0]}" class="t"><div class="wrap lw crumb"><a href="#top">All panels</a></div><div class="wrap lw lg">{rail}<div>{LK.lead(f'<b>Lesson {n}</b>{c[2]}',c[7],c[8],c[0])}
 <div class="nums">{''.join(f'<div><b>{a}</b><span>{x}</span></div>' for a,x in N[c[0]])}</div>
 {open(stage).read() if stage else ''}<div class="pic"><h3>Picture it first</h3><p>{pic}</p></div>
+<div class="anim" data-a="{c[0]}"></div>
 <div class="two{'' if fig else ' solo'}"><ol class="les">{les}</ol>{fig}</div>{f'<h3 class="tbh">At a glance: {th[0].lower()+th[1:]}</h3>{tt}' if th else LV.table(c[0])}{LV.now(c[0])}
 <div class="dp"><h2>Go deeper</h2>{f'<div class="dfig">{DF[c[0]]}</div>' if c[0] in DF else ''}<div class="deep">{''.join(f'<div><h3>{a}</h3><p>{x}</p></div>' for a,x in GD[c[0]])}</div></div>
 <div class="bx"><div class="mixup"><h3>Common mix-up</h3><p class="no">{mix[0]}</p><p class="yes">{mix[1]}</p></div><div><h3>Words to know</h3><dl>{''.join(f'<dt>{a}</dt><dd>{x}</dd>' for a,x in words)}</dl></div></div>
@@ -137,4 +138,7 @@ assert s.count('<title>Webb, Refuelled</title>')==1
 s=s.replace('<title>Webb, Refuelled</title>',f'<title>Webb, Refuelled</title>\n<meta name="description" content="{DESC}">\n<meta name="author" content="Rudraksha Singh Rathore">\n<meta property="og:title" content="Webb, Refuelled">\n<meta property="og:description" content="{DESC}">\n<meta property="og:type" content="website">')
 import json
 s=s.replace("</script>\n<script type=\"module\">",open('x.js').read().replace('__T__',json.dumps([[i,title[i][1],title[i][2]] for i in order],ensure_ascii=False)).replace('route(true);',PP.js+open('y.js').read()+open('z.js').read()+open('space.js').read().replace('ALLBYTES',str(__import__('os').path.getsize('../site/webb.json')))+open('unfold.js').read()+open('sim.js').read()+'const BST='+json.dumps(BX.ST,ensure_ascii=False)+',BP='+json.dumps(BX.BP,ensure_ascii=False)+',VOICE='+str(int(__import__('os').path.exists('../site/voice/0.mp3')))+';\n'+open('tank.js').read().rstrip()[:-1]+open('apart.js').read().replace('{const{sm,cl}=SP,ID=BP.map(p=>p[0]);','{',1)+'}\n'+'route(true);')+"</script>\n<script type=\"module\">",1)
+CSSA='<style>.anim{margin:0 0 38px}.anim h3{margin:0 0 10px}.av{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.av canvas{display:block;width:100%;height:auto}.av p{margin:0;padding:14px 18px 4px;min-height:3.4em;font-size:17px}.ac{display:flex;gap:14px;align-items:center;padding:6px 18px 16px}.ac input{flex:1;min-width:0}.ac button{min-width:78px}</style>'
+assert s.count('</body>')==1
+s=s.replace('</body>',CSSA+'\n<script>'+open('anim.js').read()+'</script>\n</body>')
 open('../site/index.html','w').write(s)
