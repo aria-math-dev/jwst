@@ -30,11 +30,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </style>
 </head>
 <body>
-<script>// First-visit intro: scattered dots gather into the name, with parts of Webb drifting in at the sides.
+<script>// Intro on every load: scattered dots gather into the name, with parts of Webb drifting in at the sides.
 {
-const KEY='webb-intro-seen',LEN=5200,GOLD='#ffd978',EDGE='#9fc2ff',TAU=Math.PI*2;
+const KEY='webb-intro-seen',GOLD='#ffd978',EDGE='#9fc2ff',TAU=Math.PI*2;
 const clamp=x=>x<0?0:x>1?1:x,smooth=(t,a,b)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)},rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
-const show=()=>{
+const show=(LEN=5200)=>{
 if(document.getElementById('intro'))return;
 const box=document.createElement('div');box.id='intro';box.setAttribute('role','dialog');box.setAttribute('aria-label','Webb, Refuelled. Introduction.');
 box.style.cssText='position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 45%,#0b1730,#03070f 70%);transition:opacity .6s';
@@ -82,8 +82,8 @@ box.lastChild.onclick=close;addEventListener('keydown',key);addEventListener('re
 place();box.focus({preventScroll:true});requestAnimationFrame(tick);
 };
 let seen=false;try{seen=!!localStorage.getItem(KEY)}catch{}
-// not for repeat visits, direct links to a lesson, or people who asked for less motion
-if(!seen&&(!location.hash||location.hash==='#top')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)show();
+// every load, at full length once and then at half, except for people who asked for less motion
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)show(seen||location.hash.length>1&&location.hash!=='#top'?2600:5200);
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#replay')){e.preventDefault();show()}});
 }
 </script>
