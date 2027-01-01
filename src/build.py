@@ -140,5 +140,9 @@ import json
 s=s.replace("</script>\n<script type=\"module\">",open('x.js').read().replace('__T__',json.dumps([[i,title[i][1],title[i][2]] for i in order],ensure_ascii=False)).replace('route(true);',PP.js+open('y.js').read()+open('z.js').read()+open('space.js').read().replace('ALLBYTES',str(__import__('os').path.getsize('../site/webb.json')))+open('unfold.js').read()+open('sim.js').read()+'const BST='+json.dumps(BX.ST,ensure_ascii=False)+',BP='+json.dumps(BX.BP,ensure_ascii=False)+',VOICE='+str(int(__import__('os').path.exists('../site/voice/0.mp3')))+';\n'+open('tank.js').read().rstrip()[:-1]+open('apart.js').read().replace('{const{sm,cl}=SP,ID=BP.map(p=>p[0]);','{',1)+'}\n'+'route(true);')+"</script>\n<script type=\"module\">",1)
 CSSA='<style>.anim{margin:0 0 38px}.anim h3{margin:0 0 10px}.av{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.av canvas{display:block;width:100%;height:auto}.av p{margin:0;padding:14px 18px 4px;min-height:3.4em;font-size:17px}.ac{display:flex;gap:14px;align-items:center;padding:6px 18px 16px}.ac input{flex:1;min-width:0}.ac button{min-width:78px}</style>'
 assert s.count('</body>')==1
+assert s.count('<body>')==1
+s=s.replace('<body>','<body>\n<script>'+open('intro.js').read()+'</script>')
+assert s.count('tanker concept beside it.</p>')==1
+s=s.replace('tanker concept beside it.</p>','tanker concept beside it.</p><p><button type="button" class="round" id="replay">Replay intro</button></p>')
 s=s.replace('</body>',CSSA+'\n<script>'+open('anim.js').read()+'</script>\n</body>')
 open('../site/index.html','w').write(s)

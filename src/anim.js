@@ -1,6 +1,6 @@
 // One animated diagram per lesson. Every frame depends only on the time t (0 to 1), so the slider can scrub.
 {
-const W=800,H=450,TAU=Math.PI*2,GOLD='#ffd978',WHITE='#fff',PALE='#b9d4ff',HOT='#ff7a59',COLD='#7fd6ff',INK='#0c356a';
+const W=800,H=450,TAU=Math.PI*2,GOLD='#ffd978',WHITE='#fff',PALE='#b9d4ff',HOT='#ff7a59',COLD='#7fd6ff',INK='#081530';
 let c; // the canvas context being drawn
 const cl=x=>x<0?0:x>1?1:x,ramp=(t,a,b)=>cl((t-a)/(b-a)),ease=x=>x*x*(3-2*x),sm=(t,a,b)=>ease(ramp(t,a,b)),mix=(a,b,x)=>a+(b-a)*x,
 frac=x=>x-Math.floor(x),rnd=i=>frac(Math.sin(i*127.1+11.7)*43758.5453);
@@ -158,7 +158,7 @@ el.innerHTML=`<h3>Watch it happen</h3><div class="av"><canvas width="${W*2}" hei
 const cv=el.querySelector('canvas'),cap=el.querySelector('p'),bt=el.querySelector('button'),sl=el.querySelector('input'),ctx=cv.getContext('2d'),LEN=12000;
 cv.setAttribute('aria-label',caps.join(' '));
 let t=0,on=!still.matches,seen=false,last=0,raf=0,said=-1;
-const paint=()=>{c=ctx;big=cv.clientWidth&&cv.clientWidth<520?1.3:1;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);c.fillStyle='#124a8c';c.fillRect(0,0,W,H);c.strokeStyle='#ffffff14';c.lineWidth=1;c.beginPath();for(let x=0;x<=W;x+=40){c.moveTo(x,0);c.lineTo(x,H)}for(let y=0;y<=H;y+=40){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+const paint=()=>{c=ctx;big=cv.clientWidth&&cv.clientWidth<520?1.3:1;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);c.fillStyle='#050d1f';c.fillRect(0,0,W,H);c.strokeStyle='#ffffff10';c.lineWidth=1;c.beginPath();for(let x=0;x<=W;x+=40){c.moveTo(x,0);c.lineTo(x,H)}for(let y=0;y<=H;y+=40){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
 draw(t);const k=Math.min(caps.length-1,Math.floor(t*caps.length));if(k!==said){said=k;cap.textContent=`${k+1}. ${caps[k]}`}sl.value=t*1000};
 const label=()=>{bt.textContent=on?'Pause':'Play'};
 // after the last frame, hold it for a moment and start again
