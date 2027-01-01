@@ -110,7 +110,7 @@ C=[
 "What can Roman do that Webb cannot?","It was designed to be refuelled by a robot."),
 ]
 RF=[
-("build","Tanker","The tanker, taken apart","The Tanker","rose","Watch the launch, then see every part of the tanker and what it is made of.",["On the launch pad","The nose cone opens","All 23 parts","What each one is made of"]),
+("build","Tanker","The tanker, taken apart","The Tanker","rose","Watch the launch, then see every part of the tanker and what it is made of.",["On the launch pad","The nose cone opens","All 26 parts","What each one is made of"]),
 ("q1","Tank","What material carries the hydrazine?","The Tank","rose","A titanium tank, a rubber diaphragm and steel pipes that hydrazine leaves alone.",["Ti-6Al-4V titanium shell","AF-E-332 rubber diaphragm","304L stainless steel pipes","Metals to avoid"]),
 ("q2","Journey","How is it deployed in space?","The Journey","rose","From folded inside a rocket to a stop beside Webb, in seven steps.",["Launch folded","Open near Earth","Cruise for about 100 days","Approach by hold points"]),
 ("q3","Docking","How does it connect to Webb?","The Docking","rose","Grip the launch ring, open the fill valve, test for leaks, then pump.",["Find it with decals","Hold the launch ring","Seal onto the fill valve","Risks and the push on Webb"]),
