@@ -19,10 +19,10 @@ Lesson topics: what Webb is for, launch, design challenges, the L2 orbit, the su
 
 ## Main result
 
-A tanker that stays attached and steers Webb needs about **24% more fuel** than refilling it (101 kg against 82 kg over 15 years), and never opens a valve.
+A tanker that stays attached and steers Webb needs about **24% more fuel** than refilling it (101 kg against 82 kg over 15 years), and never opens a valve. With extra reaction wheel unloading at the fast end of a rough estimate (about 16 kg), the gap grows to about **44%**.
 
 - The middle 80% of runs give 18% to 30%.
-- Not yet covered: whether the tanker shakes Webb too much for sharp pictures, extra reaction wheel unloading, and whether the tanker lasts 15 years at L2.
+- Not yet covered: whether the tanker shakes Webb too much for sharp pictures, and whether the tanker lasts 15 years at L2.
 - Where every input comes from, and how sure it is: [NUMBERS.md](NUMBERS.md)
 
 ```bash
