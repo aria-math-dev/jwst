@@ -2,20 +2,22 @@
 
 Before you quote a number, open its source and find the line yourself. Tick it once you have.
 
-| Checked | Number | Value | Where it comes from | How sure |
+| Checked | Number | Value | Where to look | How sure |
 |---|---|---|---|---|
-| [ ] | Orbit upkeep | 2.5 m/s a year | NASA budget: AAS 22-610 and AAS 22-611, both cited in the manuscript | NASA figure |
-| [ ] | Fuel efficiency of Webb's large thrusters | 288.5 s | Manuscript: midpoint of 272 to 305 s (Menzel et al.) | Midpoint is our choice |
-| [ ] | Wheel unloading | 0.14 kg a year | Manuscript: nominal unloading rate | Calculated, not measured |
-| [ ] | Webb's mass | 6,050 kg | Rounded. Manuscript: 6,161 kg at launch, with 301 kg of fuel | Approximate. 100 kg changes the answer by under 2% |
-| [ ] | Tanker mass | 1,660 kg | Our estimate: the first 1,450 kg plus about 210 kg for the second arm, tools, reels and meters (`tanker.py`). 1,310 to 1,860 kg empty | **Weakest number** |
-| [ ] | Mass of the second arm | 52 to 77 kg | DARPA's FREND arm is 78 kg (Jackson et al. 2020). STAARK's limit is 40 kg without a gripper (ASTRA 2023) | Checked against real arms |
-| [ ] | Mass of tools, reels, meters, springs, electronics | 65 to 91 kg | `tanker.py` | **Guesses** |
-| [ ] | Allowance for spare fuel, gas and trapped liquid | About 80 kg | The first launch total was this much more than its rows | **Not traced yet** |
-| [ ] | Total at launch | 1,580 to 2,160 kg | `tanker.py` | Lighter than Euclid (1,988 kg) in about two thirds of runs |
+| [ ] | Orbit upkeep | 2.5 m/s a year | Manuscript, Table II ("rsk"), which cites [AAS 22-611](https://ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf) and [AAS 22-610](https://ntrs.nasa.gov/citations/20220010207). Open one and search for "2.5" | NASA figure |
+| [ ] | Fuel efficiency of Webb's large thrusters | 288.5 s | Manuscript, Table II ("SCAT Isp"). The middle of 272 to 305 s, from [Menzel et al. 2023](https://doi.org/10.1088/1538-3873/acbb9f) | Midpoint is our choice |
+| [ ] | Wheel unloading | 0.14 kg a year | Manuscript: search for "nominal unloading" | Calculated, not measured |
+| [ ] | Webb's mass | 6,050 kg | Manuscript, Table II ("m0, load"): 6,161 kg at launch with 301 kg of fuel, from Menzel et al., Table 4. We took off some used fuel and rounded | Approximate. 100 kg changes the answer by under 2% |
+| [ ] | Tanker mass while attached | 1,660 kg | Run `python3 tanker.py`, line "steering mass". 1,585 kg empty, about 26 kg left over, about 51 kg of steering fuel on average | **Weakest number.** Empty could be 1,310 to 1,860 kg |
+| [ ] | Mass of the second arm | 52 to 77 kg | FREND: [Jackson et al. 2020](https://core.ac.uk/download/492524902.pdf), search for "78". STAARK: [ASTRA 2023](https://robotics.estec.esa.int/ASTRA/Astra2023/2023%20PAPERS/71_Dentler_STAARK%20-%20Affordable%20and%20Mission-Agnostic%20Robotic%20Arm.pdf), search for "40" | Checked against real arms |
+| [ ] | Mass of tools, reels, meters, springs, electronics | 65 to 91 kg | `tanker.py`, the list called `NEW` | **Guesses** |
+| [ ] | Spare and stuck liquid, jets and helium | 21 to 32 kg | `tanker.py`. 3 to 6% of all liquid stays stuck. The [Lynx study](https://arxiv.org/pdf/1809.09642) assumes 5%: see its ground rules table, section 10.0 Propulsion, "Residual propellant" | 5% is sourced. Jets (5 to 15 kg), helium (2 to 6) and hoses (1 to 3) are **guesses** |
+| [ ] | Total at launch | 1,520 to 2,110 kg | Run `python3 tanker.py`, line "at launch" | Lighter than Euclid (1,988 kg) in about three quarters of runs |
 | [ ] | Tanker thruster efficiency | 295 s | Our assumption, for the same kind of engine | Assumption |
-| [ ] | Result: steering needs about 24% more fuel | 101 against 82 kg over 15 years | `fuel.py` | 18 to 30% in the middle 80% of runs. It was 21% before the tanker got heavier |
+| [ ] | Result: steering needs about 24% more fuel | 101 against 82 kg over 15 years | Run `python3 fuel.py` | 18 to 30% in the middle 80% of runs. It was 21% before the tanker got heavier |
 | [ ] | Shadow on Webb's solar panel | 3% at worst | Rays traced on NASA's 3D model at tilts from -5 to +45 degrees. The first wing layout gave 11 to 25% | Right for this model. The tanker is our drawing |
+
+An earlier version added about 80 kg that nobody could explain. It was replaced by the named items above on 1 January 2027. The 24% did not change.
 
 ## What the result leaves out
 

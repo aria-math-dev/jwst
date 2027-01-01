@@ -28,7 +28,9 @@ let last=0;const f=now=>{req=0;if(!stage.clientWidth)return;const dt=Math.min(.4
 C.updateMatrixWorld();over.style.display=o.call||r.call?'':'none';if(o.call||r.call){lay(r.call||r.tags);for(const n in tags)tags[n].hidden=true}else for(const[n,p]of r.tags||[]){const e=tags[n]??=stage.appendChild(Object.assign(document.createElement('span'),{className:'tg',textContent:n}));pr.copy(p).project(C);const X=(pr.x+1)/2*stage.clientWidth,Y=(1-pr.y)/2*stage.clientHeight;e.hidden=!hud||pr.z>1||X<4||Y<60||X>stage.clientWidth-20||Y>stage.clientHeight-20;if(!e.hidden)e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`}if(!o.call)for(const n in tags)if(!(r.tags||[]).some(a=>a[0]===n))tags[n].hidden=true;K.draw()};K.on(()=>draw());
 root.querySelectorAll('.zm button').forEach(b=>b.onclick=()=>{const v=C.position.clone().sub(O.target);v.setLength(Math.max(2,Math.min(o.call&&shown>3?18:110,v.length()*+b.dataset.z)));C.position.copy(O.target).add(v);to=null;O.update();draw()});
 let big=null,q1=1;ease=()=>{if(q1>.5){q1*=.75;size()}};const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;C.aspect=w/h;C.fov=w<600?44:32;C.updateProjectionMatrix();K.size(w,h,Math.min(w<600?1.75:2,devicePixelRatio)*q1);if(big!==w<600){big=w<600;jump(shown)}draw()};
-stage.prepend(R.domElement);cue.classList.remove('big');cue.textContent='Drag to turn.';new ResizeObserver(size).observe(stage);size()}catch(err){console.warn(err);fail()}};
+stage.prepend(R.domElement);cue.classList.remove('big');cue.textContent='Drag to turn.';new ResizeObserver(size).observe(stage);size();
+// draw the inside once while “Loading” still shows, or the first press of “See inside” freezes for a second
+if(!o.call){paint(t,1,false);K.draw()}}catch(err){console.warn(err);fail()}};
 new ResizeObserver(()=>{if(!up&&stage.clientWidth)start()}).observe(stage)};
 // small bright patches stand in for nearby sunlit structure, so each foil facet catches something different
 const glints=(V,k)=>[[-.8,-.1,.6],[.3,-.35,.9],[.9,.1,.4],[-.3,.45,.84],[.55,-.8,.2],[-.9,.4,-.2],[.1,.9,.4]].map(([x,y,z],i)=>[V(x,y,z).normalize(),70,[2.6,2.4,2.2].map(c=>c*k*(i%3?.6:1))]);

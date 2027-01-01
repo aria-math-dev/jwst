@@ -13,7 +13,11 @@ old_dry = rng.uniform(1031, 1719, N)
 speed = rng.uniform(119, 190, N)          # m/s, gives 126 to 183
 isp = rng.uniform(245, 340, N)            # s, chosen so the first design burns 61 to 103 kg, as on the site
 DELIVERED = 109                           # kg of fuel for Webb
-ALLOWANCE = 77                            # kg, needed to match the site's first total. Source not traced
+# What is aboard besides the empty tanker, Webb's fuel and the tanker's own main burns
+stuck = rng.uniform(.03, .06, N)          # share of all liquid that never comes out. A Lynx telescope study assumes 5% (arXiv 1809.09642)
+jets = rng.uniform(5, 15, N)              # kg for the small pointing jets, guess
+gas = rng.uniform(2, 6, N)                # kg of helium, guess
+hoses = rng.uniform(1, 3, N)              # kg of liquid left in the hoses, guess
 
 # New parts in kg: lowest, most likely, highest
 NEW = {
@@ -32,9 +36,13 @@ added = bare + support + margin
 
 
 def launch(dry):
-    arriving = dry + DELIVERED + ALLOWANCE
-    own = arriving * (np.exp(speed / (isp * G)) - 1)
-    return own, arriving + own
+    """Fuel for the main burns, everything else aboard, and the total. Each needs the others, so repeat until they settle."""
+    own = 0
+    for _ in range(20):
+        spare = stuck / (1 - stuck) * (DELIVERED + own + jets + hoses) + jets + gas + hoses
+        arriving = dry + DELIVERED + spare
+        own = arriving * (np.exp(speed / (isp * G)) - 1)
+    return own, spare, arriving + own
 
 
 def steer(years, tanker, webb=WEBB, i=ISP_TANKER):
@@ -55,14 +63,16 @@ if __name__ == "__main__":
     for k, x in parts.items(): show(k, x)
     show("support", support); show("margin", margin); show("ALL ADDED", added)
     for label, dry in (("FIRST DESIGN", old_dry), ("NEW DESIGN", old_dry + added)):
-        own, total = launch(dry)
-        print(label); show("  without fuel", dry); show("  burns itself", own); show("  at launch", total)
+        own, spare, total = launch(dry)
+        print(label); show("  without fuel", dry); show("  burns itself", own); show("  spare and stuck", spare); show("  at launch", total)
         print(f"  lighter than Euclid's 1,988 kg in {100 * np.mean(total < 1988):.0f}% of runs")
+    # what stays attached to Webb: the empty tanker, what is left over, and half the steering fuel on average
+    print(f"steering mass {np.median(dry) + np.median(spare) + steer(15, 1660) / 2:.0f} kg, fuel.py uses 1660")
     for m in (1450, 1450 + round(float(np.median(added)), -1)):
         for y in (15, 20):
             print(f"tanker {m:.0f} kg, {y} years: refill {refill(y):.0f}, steer {steer(y, m):.0f} kg, {100 * (steer(y, m) / refill(y) - 1):.0f}% more")
     dry = old_dry + added
     it = rng.uniform(285, 305, N); iw = rng.uniform(280, 297, N)
-    for label, d in (("first", old_dry + 75), ("new", dry + 75)):
+    for label, d in (("first", old_dry + 77), ("new", dry + 77)):  # 77 kg = left over + half the steering fuel
         a = (WEBB + d) * (1 - np.exp(-37.5 / (it * G))) + 2.1; b = WEBB * (1 - np.exp(-37.5 / (iw * G))) + 2.1
         show(f"steering penalty %, {label}", 100 * (a / b - 1))
