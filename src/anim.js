@@ -4,7 +4,8 @@ const W=800,H=450,TAU=Math.PI*2,GOLD='#ffd978',WHITE='#fff',PALE='#b9d4ff',HOT='
 let c; // the canvas context being drawn
 const cl=x=>x<0?0:x>1?1:x,ramp=(t,a,b)=>cl((t-a)/(b-a)),ease=x=>x*x*(3-2*x),sm=(t,a,b)=>ease(ramp(t,a,b)),mix=(a,b,x)=>a+(b-a)*x,
 frac=x=>x-Math.floor(x),rnd=i=>frac(Math.sin(i*127.1+11.7)*43758.5453);
-const text=(s,x,y,size=24,col=WHITE,al=1,align='center')=>{c.globalAlpha=al;c.fillStyle=col;c.font=`600 ${size}px 'Instrument Sans',sans-serif`;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y);c.globalAlpha=1};
+let big=1; // label scale: larger on a phone, where the picture is small
+const text=(s,x,y,size=24,col=WHITE,al=1)=>{c.globalAlpha=al;c.fillStyle=col;c.font=`600 ${Math.round(size<28?size*big:size*(1+(big-1)/2))}px 'Instrument Sans',sans-serif`;c.textAlign='center';c.textBaseline='middle';const h=c.measureText(s).width/2+8;c.fillText(s,Math.max(h,Math.min(W-h,x)),y);c.globalAlpha=1};
 const dot=(x,y,r,col,al=1)=>{c.globalAlpha=al;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.globalAlpha=1};
 const box=(x,y,w,h,fill,stroke,al=1)=>{c.globalAlpha=al;if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}if(stroke){c.strokeStyle=stroke;c.lineWidth=2.5;c.strokeRect(x,y,w,h)}c.globalAlpha=1};
 // a line that draws itself: p goes from 0 (nothing) to 1 (all of it)
@@ -22,6 +23,11 @@ const earth=(x,y,r)=>{dot(x,y,r,'#3f8fe0');dot(x-r*.3,y-r*.2,r*.4,'#63b56f');dot
 // a tiny Webb seen from the side: gold mirror above a kite-shaped shield
 const webb=(x,y,s,al=1)=>{poly([[x-34*s,y+8*s],[x,y+2*s],[x+34*s,y+8*s],[x,y+17*s]],'#d7b7e8',WHITE,al);poly(hexPts(x-4*s,y-14*s,15*s),GOLD,WHITE,al);line([[x-4*s,y-14*s],[x+18*s,y-20*s]],al,WHITE,1.5)};
 
+// Webb packed for launch: narrow enough to sit inside the nose cone
+const folded=(x,y,al=1)=>{box(x-15,y-26,30,52,'#d7b7e8',WHITE,al);poly([[x-9,y-20],[x+9,y-20],[x+9,y+12],[x-9,y+12]],GOLD,WHITE,al)};
+// Webb turned so its shield faces the Sun on the left
+const webbL=(x,y,s,al=1)=>{c.save();c.translate(x,y);c.rotate(Math.PI/2);webb(0,0,s,al);c.restore()};
+
 const A={};
 A.webb=[['Light leaves a very early galaxy as short waves.','While it travels, space itself stretches.','The stretched wave arrives as infrared, which Webb can see.'],t=>{
 const s=sm(t,.12,.85),len=mix(34,150,s),hue=mix(205,0,s),head=mix(150,640,sm(t,.05,.9));
@@ -37,72 +43,72 @@ for(let i=0;i<30;i++){const yy=frac(rnd(i)+up*.8+t*.6)*H;dot(rnd(i+9)*W,yy,1.8,W
 const drop=sm(t,.62,.85),open=sm(t,.4,.62),x=400;
 const core=drop*160;box(x-24,y+10+core,48,100,'#e9eef7',WHITE,1-drop*.8);[-1,1].forEach(k=>box(x+k*26-9+k*sm(t,.28,.42)*110,y+30+sm(t,.28,.42)*190,18,80,'#f4a24c',WHITE,1-sm(t,.3,.45)));
 if(t<.62)for(let i=0;i<26;i++){const p=frac(rnd(i)+t*14);dot(x+(rnd(i+3)-.5)*30*(1+p),y+115+core+p*90,7*(1-p)+2,p<.4?GOLD:HOT,1-p)}
-const wy=y-40-sm(t,.62,1)*70;webb(x,wy,1.5);
+const wy=y-18-sm(t,.62,1)*70;folded(x,wy);
 [-1,1].forEach(k=>{c.save();c.translate(x+k*(34+open*150),y-25+open*150);c.rotate(k*open*1.3);poly([[-k*34,-80],[0,-30],[0,35],[-k*34,35]],'#dfe7f5',WHITE,1-sm(t,.55,.75));c.restore()});
-tag('nose cone',[x+34,y-40],[600,y-70],ramp(t,.18,.3)*(1-sm(t,.38,.45)),WHITE);tag('Webb, folded',[x-25,y-45],[180,y-80],ramp(t,.2,.34)*(1-sm(t,.9,1)),GOLD);
+tag('nose cone',[x+34,y-40],[600,y-70],ramp(t,.18,.3)*(1-sm(t,.38,.45)),WHITE);tag('Webb, folded',[x-15,wy],[180,wy-50],ramp(t,.2,.34)*(1-sm(t,.9,1)),GOLD);
 text(t<.35?'Lift-off':t<.62?'Nose cone opens':'Webb is released',620,60,28,GOLD)}];
 
 A.challenges=[['The mirror is 6.5 m wide, but the nose cone is narrower than 5 m.','So each side wing folds back for launch.','In space the wings swing out and lock.'],t=>{
 const f=sm(t,.25,.45)-sm(t,.7,.9),R=38,x=400,y=225,w=Math.cos(f*1.45);
 HEX.forEach(([a,b])=>{const side=Math.abs(a)>2;const hx=side?Math.sign(a)*2.25*R+(a*R-Math.sign(a)*2.25*R)*w:x*0+a*R;poly(hexPts(x+hx,y+b*R,R*.95).map(([px,py])=>side?[x+hx+(px-x-hx)*w,py]:[px,py]),side&&f>.05?'#d7a94a':GOLD,INK)});
-const half=158,over=f<.75;[-1,1].forEach(k=>line([[x+k*half,45],[x+k*half,405]],ramp(t,.05,.18),over?HOT:'#8ef0a8',4,[10,9]));
-text('nose cone, about 5 m',400,26,22,PALE,ramp(t,.15,.25));text(over?'Too wide':'It fits',680,225,30,over?HOT:'#8ef0a8',ramp(t,.1,.2));
+const half=113,over=f<.75,space=t>.68;[-1,1].forEach(k=>line([[x+k*half,45],[x+k*half,405]],ramp(t,.05,.18)*(space?0:1),over?HOT:'#8ef0a8',4,[10,9]));
+text(space?'in space, no nose cone':'nose cone, under 5 m',400,26,22,PALE,ramp(t,.15,.25));text(space?(over?'Open':'Opening'):over?'Too wide':'It fits',680,225,30,over&&!space?HOT:'#8ef0a8',ramp(t,.1,.2));
 text('6.5 m mirror',120,225,24,GOLD)}];
 
 A.orbit=[['Webb sits much farther out than the Moon.','L2 is 1.5 million km from Earth, on the side away from the Sun.','Webb loops around L2 about once every six months.'],t=>{
 const y=250,ex=150,lx=660,mx=ex+(lx-ex)*.256;sun(0,y,52);text('Sun',40,y+88,22,GOLD);
 line([[ex,y],[lx,y]],sm(t,.02,.35),PALE,2,[8,8]);earth(ex,y,26);text('Earth',ex,y+52,22);
 if(t>.1){dot(mx,y,9,'#c9c9d1');tag('Moon: 0.38 million km',[mx,y-10],[mx+40,y-105],ramp(t,.1,.25))}
-tag('L2: 1.5 million km',[lx,y+6],[lx-70,y+122],ramp(t,.32,.45),GOLD);
+tag('L2: 1.5 million km',[lx,y+6],[lx-170,y+110],ramp(t,.32,.45),GOLD);
 dot(lx,y,6,GOLD,ramp(t,.3,.35));c.strokeStyle=PALE;c.lineWidth=2;c.globalAlpha=ramp(t,.45,.55);c.setLineDash([6,7]);c.beginPath();c.ellipse(lx,y,52,118,0,0,TAU);c.stroke();c.setLineDash([]);c.globalAlpha=1;
-const a=ramp(t,.5,1)*TAU-Math.PI/2;webb(t<.5?mix(ex+40,lx,sm(t,.15,.48)):lx+52*Math.cos(a),t<.5?mix(y,y-118,sm(t,.15,.48)):y+118*Math.sin(a),1,ramp(t,.14,.18));
+const a=ramp(t,.5,1)*TAU-Math.PI/2;webbL(t<.5?mix(ex+40,lx,sm(t,.15,.48)):lx+52*Math.cos(a),t<.5?mix(y,y-118,sm(t,.15,.48)):y+118*Math.sin(a),1,ramp(t,.14,.18));
 text('sizes are not to scale',400,425,18,PALE,.8)}];
 
 A.shield=[['Sunlight, about 200,000 W, hits the first layer.','Each gap widens toward the edge, so heat bounces out sideways.','Under 1 W reaches the telescope.'],t=>{
 const Y=[345,300,255,210,165],X=170,E=650;
-Y.forEach((y,i)=>{const s=i*13;line([[X+s,y+i*7],[400,y],[E-s,y+i*7]],sm(t,.02+i*.05,.12+i*.05),`hsl(${mix(12,210,i/4)},85%,70%)`,7)});
+Y.forEach((y,i)=>{const s=i*13;line([[X+s,y-i*9],[400,y],[E-s,y-i*9]],sm(t,.02+i*.05,.12+i*.05),`hsl(${mix(12,210,i/4)},85%,70%)`,7)});
 sun(70,425,34);
 for(let i=0;i<22;i++){const p=frac(rnd(i)+t*5),x=230+rnd(i+4)*340;if(p<.5)dot(x,mix(440,353,p*2),4,GOLD,ramp(t,.2,.25));else dot(x,353-(p-.5)*20,3,HOT,(1-p)*2*ramp(t,.2,.25))}
-for(let g=0;g<4;g++)for(let i=0;i<5;i++){const p=frac(i/5+t*4+g*.13),k=i%2?1:-1,y=(Y[g]+Y[g+1])/2;dot(400+k*mix(20,330,p),y+p*p*(g*5+12)-p*8,mix(5,3,p)-g*.6,HOT,(1-p*.7)*ramp(t,.38,.5)*(1-g*.18))}
-webb(400,112,2,ramp(t,.15,.25));
+for(let g=0;g<4;g++)for(let i=0;i<5;i++){const p=frac(i/5+t*4+g*.13),k=i%2?1:-1,y=(Y[g]+Y[g+1])/2;dot(400+k*mix(20,330,p),y-p*(g+.5)*9*1.15,mix(5,3,p)-g*.6,HOT,(1-p*.7)*ramp(t,.38,.5)*(1-g*.18))}
+poly(hexPts(400,92,30),GOLD,WHITE,ramp(t,.15,.25));line([[400,92],[444,80]],ramp(t,.15,.25),WHITE,1.5);line([[400,118],[400,158]],ramp(t,.15,.25),WHITE,3);
 tag('heat escapes',[690,300],[700,95],ramp(t,.5,.65),HOT);text('200,000 W in',640,425,26,GOLD,ramp(t,.22,.3));text('under 1 W through',170,70,26,COLD,ramp(t,.72,.84));text('5 layers',90,250,22,PALE,ramp(t,.3,.4))}];
 
 A.materials=[['One sunshield layer looks like a single shiny film.','It is Kapton plastic with aluminium on both faces.','The two layers facing the Sun also get silicon on top.'],t=>{
-const g=sm(t,.15,.55)*70,si=sm(t,.65,.8),S=[['aluminium, 100 nm','#dfe6ee',-1,9],['Kapton plastic, very thin','#c88a2e',0,34],['aluminium, 100 nm','#dfe6ee',1,9]];
+const g=sm(t,.15,.55)*70,si=sm(t,.65,.8),S=[['aluminium, 100 nm','#dfe6ee',-1,9],['Kapton plastic','#c88a2e',0,34],['aluminium, 100 nm','#dfe6ee',1,9]];
 const slab=(y,h,col,al=1)=>{poly([[190,y],[430,y-55],[560,y-25],[320,y+30]],col,WHITE,al);poly([[190,y],[320,y+30],[320,y+30+h],[190,y+h]],col,WHITE,al);poly([[320,y+30],[560,y-25],[560,y-25+h],[320,y+30+h]],col,WHITE,al)};
 const Y=225;slab(Y+g+26,9,S[2][1]);slab(Y,34,S[1][1]);slab(Y-g-2,9,S[0][1]);if(si>0)slab(mix(40,Y-g-16,si),11,'#8f6fd0',si);
-tag(S[0][0],[540,Y-g-18],[660,90],ramp(t,.35,.5));tag(S[1][0],[545,Y-5],[660,320],ramp(t,.45,.6),GOLD);tag(S[2][0],[520,Y+g+15],[660,395],ramp(t,.52,.66));
+tag(S[0][0],[540,Y-g-18],[660,90],ramp(t,.35,.5));tag(S[1][0],[545,Y-5],[685,Y+10],ramp(t,.45,.6),GOLD);tag(S[2][0],[520,Y+g+15],[660,395],ramp(t,.52,.66));
 tag('silicon, 50 nm',[250,Y-g-30],[150,60],ramp(t,.78,.92),'#d8c2ff');text('thicknesses not to scale',140,425,18,PALE,.8)}];
 
 A.heat=[['Conduction: a shake passes from atom to atom.','Convection: moving air or water carries heat. Space has none.','Radiation: heat crosses empty space as infrared light.'],t=>{
 const k=Math.min(2,Math.floor(t*3)),on=i=>i===k?1:.28,wob=t*90;
 ['Conduction','Convection','Radiation'].forEach((s,i)=>{box(20+i*260,40,240,360,'#ffffff12',i===k?GOLD:'#ffffff40',1);text(s,140+i*260,75,26,i===k?GOLD:WHITE,on(i))});
 for(let r=0;r<3;r++)for(let q=0;q<5;q++){const h=cl(ramp(t,0,.3)*6-q),j=2+h*7;dot(60+q*40+Math.sin(wob+q*2+r)*j,190+r*45+Math.cos(wob*1.3+q+r*3)*j,11,`hsl(${mix(205,12,h)},85%,66%)`,on(0))}
-box(330,345,140,20,HOT,null,on(1));for(let i=0;i<18;i++){const a=(i/18+t*3)*TAU,x=400+68*Math.sin(a),y=230-90*Math.cos(a),h=cl(.5-Math.cos(a)*-.5);dot(x,y,8,`hsl(${mix(205,12,h)},85%,66%)`,on(1))}
-dot(590,230,30,HOT,on(2));box(730,195,20,70,COLD,WHITE,on(2));for(let i=0;i<3;i++){const p=[],head=frac(t*5+i/3)*110;for(let x=0;x<=head;x+=3)p.push([622+x,205+i*25+7*Math.sin((x-head)/9)]);if(p.length>1&&t>.3)line(p,1,'#ff9b6b',3)}
+box(330,345,140,20,HOT,null,on(1));for(let i=0;i<18;i++){const a=(i/18+t*3)*TAU,x=400+68*Math.sin(a),y=230-90*Math.cos(a),h=.5+.5*Math.cos(a-1.25*Math.PI);dot(x,y,8,`hsl(${mix(205,12,h)},85%,66%)`,on(1))}
+dot(590,230,30,HOT,on(2));box(730,195,20,70,COLD,WHITE,on(2));for(let i=0;i<3;i++){const p=[],head=frac(t*5+i/3)*110;for(let x=0;x<=head;x+=3)p.push([622+x,205+i*25+7*Math.sin((x-head)/9)]);if(p.length>1&&k===2)line(p,1,'#ff9b6b',3)}
 text('works in space',140,430,20,'#8ef0a8',k===0);text('no use in space',400,430,20,HOT,k===1);text('works in space',660,430,20,'#8ef0a8',k===2)}];
 
 A.deploy=[['Day 0: launch, then the solar panel opens.','Days 1 to 10: antenna, shield frames, tower, then the five films are pulled tight.','Days 11 to 14: small mirror, then the two mirror wings.'],t=>{
 const S=[[0,'Solar panel'],[1,'Antenna'],[3,'Shield frames'],[4,'Tower rises'],[10,'Films tight'],[11,'Small mirror'],[14,'Wings open']];
 const P=S.map((_,i)=>[60+i*113,i%2?190:290]),p=sm(t,.03,.92),end=line(P,p,PALE,4);
-S.forEach(([d,s],i)=>{const on=ramp(p,i/6-.01,i/6+.03);if(!on)return;const[x,y]=P[i];dot(x,y,8+5*(1-on),GOLD);const up=i%2;text(s,x+(i===0?20:i===6?-20:0),y+(up?-56:56),20,WHITE,on);text('day '+d,x,y+(up?-30:30),19,GOLD,on)});
+S.forEach(([d,s],i)=>{const on=ramp(p,i/6-.04,i/6);if(!on)return;const[x,y]=P[i];dot(x,y,8+5*(1-on),GOLD);const up=i%2;text(s,x+(i===0?20:i===6?-20:0),y+(up?-56:56),20,WHITE,on);text('day '+d,x,y+(up?-30:30),19,GOLD,on)});
 webb(end[0],end[1]-4,.9);const d=S[Math.min(6,Math.round(p*6))][0];text('Opening Webb: day '+d,400,50,30,GOLD);text('344 single parts had to work',400,420,22,PALE,ramp(t,.5,.65))}];
 
-A.meteoroids=[['A grain of dust hits the film at very high speed.','It punches a small hole.','Extra seams stop the tear from spreading.'],t=>{
-box(120,90,560,300,'#6b4d8f',WHITE);[260,400,540].forEach((x,i)=>line([[x,90],[x,390]],sm(t,.5+i*.04,.64+i*.04),GOLD,5,[14,8]));[190,290].forEach((y,i)=>line([[120,y],[680,y]],sm(t,.56+i*.04,.72+i*.04),GOLD,5,[14,8]));
+A.meteoroids=[['A grain of dust hits the film at very high speed.','It punches a small hole.','Seams built into the film stop the tear from spreading.'],t=>{
+box(120,90,560,300,'#6b4d8f',WHITE);const glow=sm(t,.62,.74),seam=`rgba(255,217,120,${mix(.4,1,glow)})`;[260,400,540].forEach(x=>line([[x,90],[x,390]],1,seam,mix(3,5,glow),[14,8]));[190,290].forEach(y=>line([[120,y],[680,y]],1,seam,mix(3,5,glow),[14,8]));
 const H0=[335,240],p=ramp(t,.08,.3);if(p<1){const x=mix(790,H0[0],p),y=mix(20,H0[1],p);line([[x+90,y-43],[x,y]],1,WHITE,2);dot(x,y,7,WHITE)}
 if(t>=.3){const q=ramp(t,.3,.42);for(let i=0;i<22;i++){const a=rnd(i)*TAU,r=q*(30+rnd(i+7)*110);dot(H0[0]+r*Math.cos(a),H0[1]+r*Math.sin(a),3,GOLD,1-q)}
 dot(...H0,9,'#06101f');[0,2.2,4.1].forEach((a,i)=>line([H0,[H0[0]+18*Math.cos(a+.3),H0[1]+18*Math.sin(a+.3)],[H0[0]+(46+i*6)*Math.cos(a),H0[1]+(46+i*6)*Math.sin(a)]],q,'#06101f',3));dot(...H0,14+q*70,WHITE,(1-q)*.5)}
-tag('small hole',H0,[200,55],ramp(t,.4,.52));tag('rip-stop seam',[540,290],[650,420],ramp(t,.72,.85),GOLD)}];
+tag('small hole',H0,[460,60],ramp(t,.4,.52));tag('rip-stop seam',[540,290],[620,408],ramp(t,.72,.85),GOLD)}];
 
-A.cooling=[['Two pistons push in opposite directions, so they shake less.','Their sound waves squeeze and stretch helium gas.','Heat is dumped at the warm end, and the far end turns very cold.'],t=>{
+A.cooling=[['Two pistons push in opposite directions, so they shake less.','Their sound waves squeeze and stretch helium gas.','Heat leaves at the warm end and the far end falls to about 15 K. Helium pushed through a valve then reaches about 6 K.'],t=>{
 const w=t*TAU*10,push=Math.sin(w)*22;
 box(50,130,110,240,'#ffffff08',PALE);box(60,145+push,90,26,GOLD,WHITE);box(60,329-push,90,26,GOLD,WHITE);
 text('pistons',105,395,22,GOLD);box(160,200,590,100,'#ffffff10',WHITE);
 const cold=sm(t,.4,.9);for(let i=0;i<150;i++){const u=rnd(i),x=175+u*560+Math.sin(w-u*11)*18*(1-u*.4),y=210+rnd(i+200)*80;dot(x,y,4,`hsl(${mix(12,200,cl(u*1.25*cold+(1-cold)*.15))},90%,68%)`)}
 box(330,195,16,110,'#ffffff55',WHITE);tag('warm end: heat leaves',[338,195],[300,100],ramp(t,.35,.5),HOT);
 for(let i=0;i<5;i++){const p=frac(i/5+t*4);dot(338+Math.sin(p*9+i)*8,190-p*70,4,HOT,(1-p)*ramp(t,.4,.5))}
-tag('cold end, then to MIRI',[740,250],[640,390],ramp(t,.62,.75),COLD);text('below 7 K',665,130,32,COLD,ramp(t,.75,.9));text('simplified',740,430,18,PALE,.8)}];
+tag('far end: about 15 K',[735,210],[630,130],ramp(t,.58,.7),COLD);const v=ramp(t,.72,.84);line([[700,300],[700,345]],v,COLD,4);if(v>=1){poly([[688,345],[712,345],[700,358]],COLD);poly([[688,371],[712,371],[700,358]],COLD)}text('valve, then MIRI: about 6 K',560,395,24,COLD,ramp(t,.82,.92));text('simplified',740,430,18,PALE,.8)}];
 
 A.mirror=[['Light arrives like rain. A wider bucket catches more.','Hubble has one round mirror, 2.4 m wide.','Webb has 18 hexagons with 5.5 times the area.'],t=>{
 const R=34,hx=170,wx=560,y=250,h=53,w=ramp(t,.4,.62);
@@ -119,9 +125,9 @@ const s=sm(t,.86,.97);if(s){line([[sx-90*s,sy],[sx+90*s,sy]],1,WHITE,2);line([[s
 text('mirror',mx,410,24,GOLD);text('what the camera sees',sx,410,24,PALE);text(t<.2?'18 spots':t<.75?'stacking':'one star',sx,40,30,GOLD)}];
 
 A.stability=[['The telescope drifts very slightly, so the star wobbles.','A small steering mirror tilts the opposite way.','The star now stays still on the camera.'],t=>{
-const j=Math.sin(t*TAU*9)*30+Math.sin(t*TAU*23)*11,fix=sm(t,.42,.55),off=j*(1-fix),m=[400,340],tilt=-.62-j/300*fix;
+const j=Math.sin(t*TAU*9)*30+Math.sin(t*TAU*23)*11,fix=sm(t,.42,.55),off=j*(1-fix),m=[400,340],tilt=.445-j/220*fix;
 webb(90,130,2);text('light in',90,195,22);line([[140,130],[400+j*.35,130+j*.2],m,[660+off,130+off*.6]],sm(t,0,.15),GOLD,4);
-c.save();c.translate(...m);c.rotate((tilt+.62));box(-52,0,104,14,'#dfe6ee',WHITE);c.restore();tag('fine steering mirror',[400,352],[400,395],ramp(t,.2,.35));
+c.save();c.translate(...m);c.rotate(tilt);box(-52,0,104,14,'#dfe6ee',WHITE);c.restore();c.save();c.translate(400+j*.35,130+j*.2);c.rotate(Math.PI/4);box(-34,-10,68,10,'#dfe6ee',WHITE);c.restore();tag('fine steering mirror',[396,356],[396,400],ramp(t,.2,.35));
 box(600,70,120,120,'#06101f',WHITE);line([[660,80],[660,180]],1,'#ffffff40',1);line([[610,130],[710,130]],1,'#ffffff40',1);dot(660+off,130+off*.6,10,WHITE);text('camera',660,215,22);
 text(fix<.5?'wobbling':'steady',660,40,30,fix<.5?HOT:'#8ef0a8');text('16 corrections a second',400,55,22,PALE,ramp(t,.6,.75))}];
 
@@ -133,26 +139,26 @@ const pipe=(y,col,al,seed)=>{line([[60,y],[270,y]],al,col,14);for(let i=0;i<9;i+
 pipe(mix(225,190,two),'#4fb8a8',1,0);pipe(265,'#c65a3c',two,.4);
 for(let i=0;i<140;i++){const p=frac(rnd(i)+t*(5+rnd(i+3)*4)),x=mix(320,790,p),sp=p<.38?36:36+(p-.38)*150;dot(x,225+(rnd(i+9)-.5)*2*sp,mix(3,8,p),`hsl(${mix(52,8,p)},100%,${mix(75,58,p)}%)`,(1-p)*fire)}
 tag('hydrazine',[110,mix(225,190,two)],[110,90],ramp(t,.05,.18),'#8fe7d9');tag('oxidiser',[110,265],[110,355],two,'#ff9b7d');tag('catalyst bed',[390,282],[390,385],ramp(t,.14,.28)*(1-two));
-text('push on Webb ←',200,425,26,GOLD,fire);text('hot gas out →',660,90,26,HOT,fire);text('simplified',740,430,18,PALE,.8)}];
+text('push on Webb ←',150,425,26,GOLD,fire);text('hot gas out →',660,90,26,HOT,fire);text('simplified',740,430,18,PALE,.8)}];
 
 A.future=[['Webb was not built to be refilled, and no ship can do it today.','Concept: a robot tanker could fly out to L2.','It would grip Webb, stay attached and do the steering.'],t=>{
-const p=sm(t,.2,.7),x=mix(30,452,p),y=225;
+const p=sm(t,.2,.7),x=480,y=mix(430,262,p),jaw=sm(t,.68,.82);
 for(let i=0;i<50;i++)dot(rnd(i)*W,rnd(i+70)*H,1.5,WHITE,.4);
-webb(560,y-6,3.4);text('Webb',600,340,26,GOLD);
-const jaw=sm(t,.68,.82);box(x-55,y+6,80,52,'#c9d2e2',WHITE);[-1,1].forEach(k=>box(x-48,y+32+k*52-10,66,20,'#2b5cb0',PALE));
-[[-1,14],[1,50]].forEach(([k,o])=>line([[x+25,y+o],[x+44,y+o+k*mix(22,4,jaw)],[x+62,y+o+k*mix(14,-2,jaw)]],1,WHITE,5));
-if(t>.2&&t<.68)for(let i=0;i<16;i++){const q=frac(i/16+t*9);dot(x-55-q*80,y+32+(rnd(i)-.5)*26*q,4*(1-q)+1,COLD,1-q)}
-text('student concept, not a real mission',400,45,24,PALE);tag('tanker',[x-15,y+6],[x-15,130],ramp(t,.3,.42));
-text('gripped: tanker now steers',300,420,28,'#8ef0a8',ramp(t,.84,.95))}];
+webb(x,140,3);box(x-28,184,56,30,'#8f9bb3',WHITE);box(x-18,214,36,7,GOLD,WHITE);text('Webb',640,120,26,GOLD);
+[-1,1].forEach(k=>{box(x+k*78-32,y+18,64,20,'#2b5cb0',PALE);line([[x+k*24,y],[x+k*mix(36,27,jaw),y-26],[x+k*mix(28,17,jaw),y-44]],1,WHITE,5)});box(x-40,y,80,56,'#c9d2e2',WHITE);
+if(t>.2&&t<.68)for(let i=0;i<16;i++){const q=frac(i/16+t*9);dot(x+(rnd(i)-.5)*26*q,y+58+q*70,4*(1-q)+1,COLD,1-q)}
+tag('launch ring',[x+18,217],[650,215],ramp(t,.1,.22),PALE);
+text('student concept, not a real mission',400,35,24,PALE);tag('tanker',[x-40,y+30],[300,y+20],ramp(t,.3,.42));
+text('gripped: tanker now steers',400,400,28,'#8ef0a8',ramp(t,.84,.95))}];
 
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.anim').forEach(el=>{
 const [caps,draw]=A[el.dataset.a];
-el.innerHTML=`<h3>Watch it happen</h3><div class="av"><canvas width="${W}" height="${H}" role="img"></canvas><p aria-live="off"></p><div class="ac"><button type="button" class="round"></button><input type="range" min="0" max="1000" value="0" aria-label="Move through the animation"></div></div>`;
+el.innerHTML=`<h3>Watch it happen</h3><div class="av"><canvas width="${W*2}" height="${H*2}" role="img"></canvas><p aria-live="off"></p><div class="ac"><button type="button" class="round"></button><input type="range" min="0" max="1000" value="0" aria-label="Move through the animation"></div></div>`;
 const cv=el.querySelector('canvas'),cap=el.querySelector('p'),bt=el.querySelector('button'),sl=el.querySelector('input'),ctx=cv.getContext('2d'),LEN=12000;
 cv.setAttribute('aria-label',caps.join(' '));
 let t=0,on=!still.matches,seen=false,last=0,raf=0,said=-1;
-const paint=()=>{c=ctx;c.clearRect(0,0,W,H);c.fillStyle='#124a8c';c.fillRect(0,0,W,H);c.strokeStyle='#ffffff14';c.lineWidth=1;c.beginPath();for(let x=0;x<=W;x+=40){c.moveTo(x,0);c.lineTo(x,H)}for(let y=0;y<=H;y+=40){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+const paint=()=>{c=ctx;big=cv.clientWidth&&cv.clientWidth<520?1.3:1;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);c.fillStyle='#124a8c';c.fillRect(0,0,W,H);c.strokeStyle='#ffffff14';c.lineWidth=1;c.beginPath();for(let x=0;x<=W;x+=40){c.moveTo(x,0);c.lineTo(x,H)}for(let y=0;y<=H;y+=40){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
 draw(t);const k=Math.min(caps.length-1,Math.floor(t*caps.length));if(k!==said){said=k;cap.textContent=`${k+1}. ${caps[k]}`}sl.value=t*1000};
 const label=()=>{bt.textContent=on?'Pause':'Play'};
 // after the last frame, hold it for a moment and start again
