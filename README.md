@@ -6,13 +6,14 @@ The James Webb Space Telescope explained for beginners in 15 lessons and 3D, plu
 
 By Rudraksha Singh Rathore, Vellore Institute of Technology. Claude, an AI assistant, wrote much of the code and helped with the text.
 
-**Main result:** a tanker that stays attached and steers Webb needs only about 21% more fuel than refilling it, and never opens a valve. Run `python3 fuel.py` to check.
+**Main result:** a tanker that stays attached and steers Webb needs only about 24% more fuel than refilling it, and never opens a valve. Run `python3 fuel.py` to check.
 
 ## What is where
 
 | Path | What it is |
 |---|---|
 | `fuel.py` | The main result, in a few lines |
+| `tanker.py` | How heavy the tanker is, part by part. Needs numpy |
 | `NUMBERS.md` | Where every input comes from, with boxes to tick |
 | `site/` | The finished website |
 | `src/` | The source. `python3 src/build.py` writes `site/index.html` |
