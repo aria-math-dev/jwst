@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Webb Unfolding</title>
 <meta name="claude:search" content="A realistic interactive 3D view, built on NASA's own model, of the James Webb Space Telescope unfolding after launch. Point at a folded part to open it, slide the cursor across to scrub the sequence, or press play. Shows the five-layer sunshield, mirrors, light path, mechanical sounds, heat blocking, and a flight chart to L2 with the Moon and planets.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="lib/fonts/fonts.css">
 <style>
 :root{--bg:#020204;--panel:#08090ccc;--line:#ffffff1f;--text:#eceef1;--muted:#9498a1;--gold:#e0b265}
 *{box-sizing:border-box}
@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
     <input id="slider" type="range" min="0" max="13" step="0.01" value="0" aria-label="Deployment timeline">
   </div>
 </div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three160/three.module.min.js","three/addons/":"./lib/three160/"}}</script>
 <script>
 // say so when the 3D scene cannot start, instead of "Loading" forever
 {const $=i=>document.getElementById(i),wait=$('title').textContent,fail=(h,p)=>{if($('title').textContent!==wait)return;$('title').textContent=h;$('what').textContent=p;for(const e of document.querySelectorAll('button,input')){e.disabled=true;e.style.opacity=.35}};

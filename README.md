@@ -11,6 +11,7 @@ The James Webb Space Telescope explained for beginners in 15 lessons and 3D, plu
 - **15 lessons**, each with a "Picture it first" example, a "Watch it happen" animation and a "Go deeper" section
 - **3D scenes** of Webb and the tanker, with all 26 tanker parts explained
 - **Unfold Webb yourself**, one step at a time
+- **A three-minute film** of the whole idea
 - **A spoken tour**
 - **A research library** of 79 papers, several with plain-language guides
 - **Three design questions:** what carries the hydrazine, how the tanker deploys, and how it connects to Webb
@@ -36,7 +37,7 @@ python3 tanker.py    # tanker mass, part by part (needs numpy)
 cd site && python3 -m http.server    # then open http://localhost:8000
 ```
 
-It needs the internet for its 3D library and fonts. To rebuild `site/index.html` after editing `src/`:
+It works with no internet: the 3D library and fonts are in `site/lib/`. To rebuild `site/index.html` after editing `src/`:
 
 ```bash
 python3 src/build.py
@@ -52,6 +53,7 @@ Built with HTML, CSS, JavaScript, three.js and Canvas, with Python for the build
 | `src/` | The source: lesson text, 3D scenes, animations and the build script |
 | `fuel.py`, `tanker.py` | The fuel and mass calculations |
 | `NUMBERS.md` | Sources for every number |
+| `site/lib/` | Bundled 3D library, scroll library and fonts |
 | `tools/` | How NASA's 3D model and the textures were prepared. `intro_parts.py` renders the intro's six parts. The older scripts have paths that need changing |
 
 Main source files: `data.py`, `begin.py`, `deep.py`, `level.py` (lesson text), `parts.py` (the tanker's 26 parts), `space.js` (3D kit), `anim.js` (lesson animations), `intro.js` (opening animation), `tank.js` and `apart.js` (tanker scenes).
@@ -63,4 +65,5 @@ By **Rudraksha Singh Rathore**, Vellore Institute of Technology. Claude, an AI a
 - Webb 3D model and Earth images: NASA. NASA has not reviewed or endorsed this project. The tanker is a concept, not a real spacecraft.
 - Mars, Jupiter, Saturn, Venus and Neptune maps: NASA 3D Resources.
 - Moon map: [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/), NASA's Scientific Visualization Studio (Ernie Wright, Noah Petro), from Lunar Reconnaissance Orbiter data.
-- Spoken tour: made with ElevenLabs.
+- Spoken tour and the voice in the film: made with ElevenLabs.
+- Bundled libraries and fonts, with their licences in `site/lib/`: three.js (MIT), GSAP (its own no-charge licence), and Instrument Serif, Instrument Sans, Doto and Barlow (SIL Open Font License).
