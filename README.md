@@ -2,6 +2,8 @@
 
 The James Webb Space Telescope explained for beginners in 15 lessons and 3D, plus a student concept for refuelling it with a robot tanker.
 
+**Live site:** https://webb-refuelled.vercel.app
+
 By Rudraksha Singh Rathore, Vellore Institute of Technology. Claude, an AI assistant, wrote much of the code and helped with the text.
 
 **Main result:** a tanker that stays attached and steers Webb needs only about 21% more fuel than refilling it, and never opens a valve. Run `python3 fuel.py` to check.
