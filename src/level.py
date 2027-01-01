@@ -11,7 +11,7 @@ IDEA={
 'materials':('A carbon frame','The frame that holds the mirror is made of carbon fibre set in plastic. It carries more than 2.4 tonnes, yet it was built to stay steady to about 32 nanometres, thousands of times less than the width of a hair.'),
 'heat':('Where the heat goes','Everything on the cold side glows its heat away into deep space. Webb kept cooling until the heat glowing out matched the small amount leaking in. Then its temperature settled.'),
 'meteoroids':('How a hit is noticed','Nobody sees the dust arrive. Every couple of days Webb looks at a star and measures the shape of its mirror. If one segment suddenly has a new bump, something hit it.'),
-'cooling':('The last big drop','The first loop of helium brings MIRI to about 15 K. Then valves push the helium through a narrow opening. It expands on the other side and falls to about 6 K.'),
+'cooling':('The last big drop','The first loop of helium brings MIRI to about 15 K. Then valves push the helium through a narrow opening. It expands on the other side and falls to about 6 K. It then cools a palm-sized copper block on the back of MIRI’s detectors.'),
 'mirror':('The small mirror matters too','Light from the big mirror goes to a second mirror, 0.74 m wide, held out in front on three long arms. It bulges outward and sends the light back through a hole in the middle of the big mirror.'),
 'calibration':('Seven stages, three months','First the team worked out which segment made which dot. Then they stacked the dots and matched the heights of the segments. Last, they checked the view of every instrument. They finished on 28 April 2022.'),
 'stability':('Only part of the sky at once','Webb has to keep its back to the Sun, so it can only tip and turn so far. On any one day it can reach about 39% of the sky. As it goes round the Sun, the whole sky comes into reach within six months.'),
@@ -78,9 +78,10 @@ NOW={
 }
 # extra or shorter wording so the lessons are about the same length; SWAP replaces the text, the rest is added at the end
 MORE={
+('propulsion','Two liquids'):' Hydrazine also keeps for years at room temperature, so it is ready whenever it is needed.',
 ('mirror','Why hexagons'):' Each piece is 1.32 m from one flat side to the other.',
 ('mirror','Why gold'):' A thin glassy layer on top protects it, because pure gold is soft.',
-('mirror','Light, but not weak'):' Each finished segment has about 20 kg of beryllium, like a packed suitcase.',
+('mirror','Light, but not weak'):' The back of each piece was cut into thin ribs, like a honeycomb, which took away 92% of the metal. About 20 kg is left, like a packed suitcase.',
 ('mirror','Three shapes, eighteen pieces'):' The pieces at different distances from the centre need different curves, as in a bowl.',
 ('stability','Why Webb must keep a clean grip'):' Before launch, the team expected to empty the wheels several times a month. In practice it is needed about every six weeks.',
 ('stability','A camera just for guiding'):' Canada built it, in the same box as one of the science instruments.',
