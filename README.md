@@ -35,3 +35,5 @@ Main source files: `data.py`, `begin.py`, `deep.py`, `level.py` (lesson text), `
 Spoken tour (`site/voice/`): made with ElevenLabs.
 Webb 3D model, Earth images: NASA. NASA has not reviewed or endorsed this project. The tanker is a concept, not a real spacecraft.
 Mars, Jupiter, Saturn, Venus and Neptune maps in `site/unfold/`: NASA 3D Resources. The Moon map came from the three.js examples; its original source still has to be confirmed.
+
+- `site/intro/*.webp`: the six parts shown by the intro, rendered from the NASA model by `tools/intro_parts.py`.
