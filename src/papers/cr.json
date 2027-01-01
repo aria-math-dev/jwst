@@ -1,0 +1,654 @@
+{
+ "10.2514/6.2009-2156": {
+  "t": "James Webb Space Telescope Sunshield Membrane Assembly",
+  "a": [
+   "Jason Back",
+   "Branwen Schuettpelz",
+   "Anthony Ewing",
+   "Greg Laue"
+  ],
+  "y": 2009,
+  "v": "50th AIAA/ASME/ASCE/AHS/ASC Structures, Structural Dynamics, and Materials Conference"
+ },
+ "10.1117/12.2234481": {
+  "t": "Status of the JWST sunshield and spacecraft",
+  "a": [
+   "J. Arenberg",
+   "J. Flynn",
+   "A. Cohen",
+   "R. Lynch",
+   "J. Cooper"
+  ],
+  "y": 2016,
+  "v": "SPIE Proceedings"
+ },
+ "10.3390/polym14030609": {
+  "t": "Configuration Design and Dynamic Characteristics Analysis of Spacecraft Membrane Sunshield",
+  "a": [
+   "Tao Peng",
+   "Qiuhong Lin",
+   "Bingyan Li",
+   "Shuwu Dai",
+   "Ani Luo",
+   "Qiang Cong",
+   "Rongqiang Liu"
+  ],
+  "y": 2022,
+  "v": "Polymers"
+ },
+ "10.1117/12.549582": {
+  "t": "JWST primary mirror material selection",
+  "a": [
+   "H. Philip Stahl",
+   "Lee D. Feinberg",
+   "Scott C. Texter"
+  ],
+  "y": 2004,
+  "v": "SPIE Proceedings"
+ },
+ "10.1117/12.860264": {
+  "t": "JWST primary mirror technology development lessons learned",
+  "a": [
+   "H. Philip Stahl"
+  ],
+  "y": 2010,
+  "v": "SPIE Proceedings"
+ },
+ "10.1117/12.924271": {
+  "t": "James Webb Space Telescope optical telescope element mirror development history and results",
+  "a": [
+   "Lee D. Feinberg",
+   "Mark Clampin",
+   "Ritva Keski-Kuha",
+   "Charlie Atkinson",
+   "Scott Texter",
+   "Mark Bergeland",
+   "Benjamin B. Gallagher"
+  ],
+  "y": 2012,
+  "v": "SPIE Proceedings"
+ },
+ "10.1117/12.925470": {
+  "t": "James Webb Space Telescope optical telescope element mirror coatings",
+  "a": [
+   "Ritva A. Keski-Kuha",
+   "Charles W. Bowers",
+   "Manuel A. Quijada",
+   "James B. Heaney",
+   "Benjamin Gallagher",
+   "Andrew McKay",
+   "Ian Stevenson"
+  ],
+  "y": 2012,
+  "v": "SPIE Proceedings"
+ },
+ "10.1117/12.551846": {
+  "t": "James Webb Space Telescope wavefront sensing and control algorithms",
+  "a": [
+   "Daniel S. Acton",
+   "Paul D. Atcheson",
+   "Mick Cermak",
+   "Lana K. Kingsbury",
+   "Fang Shi",
+   "David C. Redding"
+  ],
+  "y": 2004,
+  "v": "SPIE Proceedings"
+ },
+ "10.1117/12.673569": {
+  "t": "Phase retrieval algorithm for JWST Flight and Testbed Telescope",
+  "a": [
+   "Bruce H. Dean",
+   "David L. Aronstein",
+   "J. Scott Smith",
+   "Ron Shiri",
+   "D. Scott Acton"
+  ],
+  "y": 2006,
+  "v": "SPIE Proceedings"
+ },
+ "10.1364/ao.54.006454": {
+  "t": "Demonstration of extended capture range for James Webb Space Telescope phase retrieval",
+  "a": [
+   "R. Elizabeth Carlisle",
+   "D. Scott Acton"
+  ],
+  "y": 2015,
+  "v": "Applied Optics"
+ },
+ "10.1117/12.551806": {
+  "t": "Integrated modeling activities for the James Webb Space Telescope: optical jitter analysis",
+  "a": [
+   "Tristram T. Hyde",
+   "Kong Q. Ha",
+   "John D. Johnston",
+   "Joseph M. Howard",
+   "Gary E. Mosier"
+  ],
+  "y": 2004,
+  "v": "SPIE Proceedings"
+ },
+ "10.5589/q09-006": {
+  "t": "James Webb Space Telescope (JWST) Fine Guidance Sensor: overview",
+  "a": [
+   "Neil Rowlands",
+   "Karl Saad",
+   "John B Hutchings",
+   "René Doyon"
+  ],
+  "y": 2009,
+  "v": "Canadian Aeronautics and Space Journal"
+ },
+ "10.1063/1.2908674": {
+  "t": "MID INFRARED INSTRUMENT (MIRI) COOLER SUBSYSTEM PROTOTYPE DEMONSTRATION",
+  "a": [
+   "D. Durand",
+   "R. Colbert",
+   "C. Jaco",
+   "M. Michaelian",
+   "T. Nguyen",
+   "M. Petach",
+   "J. Raab",
+   "J. G. Weisend",
+   "John Barclay",
+   "Susan Breon",
+   "Jonathan Demko",
+   "Michael DiPirro",
+   "J. Patrick Kelley",
+   "Peter Kittel",
+   "Arkadiy Klebaner",
+   "Al Zeller",
+   "Mark Zagarola",
+   "Steven Van Sciver",
+   "Andrew Rowe",
+   "John Pfotenhauer",
+   "Tom Peterson",
+   "Jennifer Lock"
+  ],
+  "y": 2008,
+  "v": "AIP Conference Proceedings"
+ },
+ "10.32865/2346/94515": {
+  "t": "On-orbit Thermal Performance of the JWST Mid-Infrared Instrument",
+  "a": [
+   "Bryan Shaughnessy",
+   "Tim Grundy",
+   "Samuel Tustain",
+   "Mireya Etxaluze",
+   "Bret Naylor",
+   "Mark Weilert"
+  ],
+  "y": 2023,
+  "v": "52nd International Conference on Environmental Systems"
+ },
+ "10.1088/1538-3873/acbe66": {
+  "t": "The Mid-infrared Instrument for JWST and Its In-flight Performance",
+  "a": [
+   "Gillian S. Wright",
+   "George H. Rieke",
+   "Alistair Glasse",
+   "Michael Ressler",
+   "Macarena García Marín",
+   "Jonathan Aguilar",
+   "Stacey Alberts",
+   "Javier Álvarez-Márquez",
+   "Ioannis Argyriou",
+   "Kimberly Banks",
+   "Pierre Baudoz",
+   "Anthony Boccaletti",
+   "Patrice Bouchet",
+   "Jeroen Bouwman",
+   "Bernard R. Brandl",
+   "David Breda",
+   "Stacey Bright",
+   "Steven Cale",
+   "Luis Colina",
+   "Christophe Cossou",
+   "Alain Coulais",
+   "Misty Cracraft",
+   "Wim De Meester",
+   "Daniel Dicken",
+   "Michael Engesser",
+   "Mireya Etxaluze",
+   "Ori D. Fox",
+   "Scott Friedman",
+   "Henry Fu",
+   "Danny Gasman",
+   "András Gáspár",
+   "René Gastaud",
+   "Vincent Geers",
+   "Adrian Michael Glauser",
+   "Karl D. Gordon",
+   "Thomas Greene",
+   "Thomas R. Greve",
+   "Timothy Grundy",
+   "Manuel Güdel",
+   "Pierre Guillard",
+   "Peter Haderlein",
+   "Ryan Hashimoto",
+   "Thomas Henning",
+   "Dean Hines",
+   "Bryan Holler",
+   "Örs Hunor Detre",
+   "Amir Jahromi",
+   "Bryan James",
+   "Olivia C. Jones",
+   "Kay Justtanont",
+   "Patrick Kavanagh",
+   "Sarah Kendrew",
+   "Pamela Klaassen",
+   "Oliver Krause",
+   "Alvaro Labiano",
+   "Pierre-Olivier Lagage",
+   "Scott Lambros",
+   "Kirsten Larson",
+   "David Law",
+   "David Lee",
+   "Mattia Libralato",
+   "Jose Lorenzo Alverez",
+   "Margaret Meixner",
+   "Jane Morrison",
+   "Migo Mueller",
+   "Katherine Murray",
+   "Matthew Mycroft",
+   "Richard Myers",
+   "Omnarayani Nayak",
+   "Bret Naylor",
+   "Bryony Nickson",
+   "Alberto Noriega-Crespo",
+   "Göran Östlin",
+   "Brian O’Sullivan",
+   "Richard Ottens",
+   "Polychronis Patapis",
+   "Konstantin Penanen",
+   "Martin Pietraszkiewicz",
+   "Tom Ray",
+   "Michael Regan",
+   "Anthony Roteliuk",
+   "Pierre Royer",
+   "Piyal Samara-Ratna",
+   "Bridget Samuelson",
+   "Beth A. Sargent",
+   "Silvia Scheithauer",
+   "Analyn Schneider",
+   "Jürgen Schreiber",
+   "Bryan Shaughnessy",
+   "Evan Sheehan",
+   "Irene Shivaei",
+   "G. C. Sloan",
+   "Laszlo Tamas",
+   "Kelly Teague",
+   "Tea Temim",
+   "Tuomo Tikkanen",
+   "Samuel Tustain",
+   "Ewine F. van Dishoeck",
+   "Bart Vandenbussche",
+   "Mark Weilert",
+   "Paul Whitehouse",
+   "Schuyler Wolff"
+  ],
+  "y": 2023,
+  "v": "Publications of the Astronomical Society of the Pacific"
+ },
+ "10.1088/1538-3873/acbb9f": {
+  "t": "The Design, Verification, and Performance of the James Webb Space Telescope",
+  "a": [
+   "M. Menzel",
+   "M. Davis",
+   "K. Parrish",
+   "J. Lawrence",
+   "A. Stewart",
+   "J. Cooper",
+   "S. Irish",
+   "G. Mosier",
+   "M. Levine",
+   "J. Pitman",
+   "G. Walsh",
+   "P. Maghami",
+   "S. Thomson",
+   "E. Wooldridge",
+   "R. Boucarut",
+   "L. Feinberg",
+   "G. Turner",
+   "P. Kalia",
+   "C. Bowers"
+  ],
+  "y": 2023,
+  "v": "Publications of the Astronomical Society of the Pacific"
+ },
+ "10.1117/12.2630524": {
+  "t": "On-orbit JWST backgrounds from stray light and thermal emission",
+  "a": [
+   "Erin C. Smith",
+   "Jane R. Rigby",
+   "Michael W. McElwain",
+   "Charles W. Bowers",
+   "Randy A. Kimble",
+   "Christopher C. Stark",
+   "Paul A. Lightsey",
+   "Macarena Garcia Martin",
+   "Alistair C. H. Glasse",
+   "Ben Sunnquist",
+   "Brian Brooks",
+   "Martha L. Boyer"
+  ],
+  "y": 2022,
+  "v": "Space Telescopes and Instrumentation 2022: Optical, Infrared, and Millimeter Wave"
+ },
+ "10.4271/2005-01-3041": {
+  "t": "The Cryogenic Thermal System Design of NASA’s James Webb Space Telescope (JWST) Integrated Science Instrument Module (ISIM)",
+  "a": [
+   "Keith Parrish",
+   "Stuart Glazer",
+   "Shaun Thomson"
+  ],
+  "y": 2005,
+  "v": "SAE Technical Paper Series"
+ },
+ "10.17764/1557-2196-64.1.30": {
+  "t": "Modernization of NASA Johnson Space Center’s Chamber A to support Cryogenic Vacuum Optical Testing of the James Webb Space Telescope (JWST)",
+  "a": [
+   "Mary Cerimele",
+   "Jonathan Homan",
+   "Sam Garcia",
+   "Jaime Garza",
+   "Gabriel Hirsch",
+   "John Lauterbach",
+   "Robert Linza",
+   "Gerardo Vargas"
+  ],
+  "y": 2021,
+  "v": "Journal of the IEST"
+ },
+ "10.1016/j.actaastro.2024.08.031": {
+  "t": "Mission design for space telescope servicing at Sun–Earth L2",
+  "a": [
+   "Alex Pascarella",
+   "Ruthvik Bommena",
+   "Siegfried Eggl",
+   "Robyn Woollands"
+  ],
+  "y": 2024,
+  "v": "Acta Astronautica"
+ },
+ "10.1117/12.783948": {
+  "t": "Orbital Express fluid transfer demonstration system",
+  "a": [
+   "Scott Rotenberger",
+   "David SooHoo",
+   "Gabriel Abraham"
+  ],
+  "y": 2008,
+  "v": "SPIE Proceedings"
+ },
+ "10.2514/6.2000-5107": {
+  "t": "Technologies for refueling spacecraft on-orbit",
+  "a": [
+   "David Chato"
+  ],
+  "y": 2000,
+  "v": "Space 2000 Conference and Exposition"
+ },
+ "10.2514/6.2025-0807": {
+  "t": "NASA’s Exploration and In-Space Services (NExIS) Division OSAM-1 Propellant Transfer Subsystem Progress Through FY 2024",
+  "a": [
+   "Brian Nufer",
+   "Thomas Aranyos",
+   "Graham Webster",
+   "Peter Knudtson",
+   "Amy Felt",
+   "Syrus Jeanes"
+  ],
+  "y": 2025,
+  "v": "AIAA SCITECH 2025 Forum"
+ },
+ "10.1177/09544100221116759": {
+  "t": "Design of a non-cooperative target capture mechanism for capturing satellite launch adapter ring",
+  "a": [
+   "Yongjun Sun",
+   "Qian Wang",
+   "Rihua Jiao",
+   "Rongqiang Liu",
+   "Minghe Jin"
+  ],
+  "y": 2022,
+  "v": "Proceedings of the Institution of Mechanical Engineers, Part G: Journal of Aerospace Engineering"
+ },
+ "10.2514/6.2017-1555": {
+  "t": "Interaction of a Robotic Servicing Vehicle with Satellite Flexible Modes during Capture",
+  "a": [
+   "Justin Brannan",
+   "Craig Carignan"
+  ],
+  "y": 2017,
+  "v": "AIAA Modeling and Simulation Technologies Conference"
+ },
+ "10.1016/j.paerosci.2014.03.002": {
+  "t": "A review of space robotics technologies for on-orbit servicing",
+  "a": [
+   "Angel Flores-Abad",
+   "Ou Ma",
+   "Khanh Pham",
+   "Steve Ulrich"
+  ],
+  "y": 2014,
+  "v": "Progress in Aerospace Sciences"
+ },
+ "10.1093/nsr/nwac129": {
+  "t": "China's space robotics for on-orbit servicing: the state of the art",
+  "a": [
+   "XueAi Li",
+   "Dapeng Yang",
+   "Hong Liu"
+  ],
+  "y": 2022,
+  "v": "National Science Review"
+ },
+ "10.1016/j.actaastro.2026.04.050": {
+  "t": "Design and experimental validation of a docking interface for orbital refueling",
+  "a": [
+   "Dominika Folta",
+   "Steve Ulrich"
+  ],
+  "y": 2026,
+  "v": "Acta Astronautica"
+ },
+ "10.64861/olyu1094": {
+  "t": "Performance of Northrop Grumman’s Mission Extension Vehicle (MEV) RPO Imagers at GEO",
+  "a": [
+   "Matt Pyrak",
+   "Joseph Anderson"
+  ],
+  "y": 2021,
+  "v": "AMOS 2021 Technical Papers"
+ },
+ "10.2514/6.1995-2534": {
+  "t": "Review and history of PSI elastomeric diaphragm tanks",
+  "a": [
+   "I Ballinger",
+   "W Lay",
+   "W Tam"
+  ],
+  "y": 1995,
+  "v": "31st Joint Propulsion Conference and Exhibit"
+ },
+ "10.2514/6.1985-1298": {
+  "t": "Factors affecting the long term storability of hydrazine in 304l stainless steel propellant tanks",
+  "a": [
+   "T. HORTON"
+  ],
+  "y": 1985,
+  "v": "21st  Joint Propulsion Conference"
+ },
+ "10.2514/6.1990-2063": {
+  "t": "The compatibility of stainless steels with nitrogen tetroxide and hydrazine",
+  "a": [
+   "HENRY HEUBUSH",
+   "T. PUGMIRE"
+  ],
+  "y": 1990,
+  "v": "26th Joint Propulsion Conference"
+ },
+ "10.2514/6.1992-3710": {
+  "t": "The compatibility of stainless steel, titanium alloys and their couples with MON-3",
+  "a": [
+   "NORMAN LOGAN",
+   "PETER BODEN",
+   "MICHAEL DOVE",
+   "JEREMY RICHINGS",
+   "HENRY HEUBUSCH"
+  ],
+  "y": 1992,
+  "v": "28th Joint Propulsion Conference and Exhibit"
+ },
+ "10.2514/6.2024-2229": {
+  "t": "Liquid Propellant Slosh Analysis with Mass Transfer during On-Orbit Refueling Operation",
+  "a": [
+   "Roshan Sah",
+   "Raunak Srivastava",
+   "Somdeb Saha",
+   "Kaushik Das"
+  ],
+  "y": 2024,
+  "v": "AIAA SCITECH 2024 Forum"
+ },
+ "10.3390/aerospace10060567": {
+  "t": "Mathematical Modelling of a Propellent Gauging System: A Case Study on PRISMA",
+  "a": [
+   "Riyaaz Uddien Shaik",
+   "Naresh Relangi",
+   "Kathiravan Thangavel"
+  ],
+  "y": 2023,
+  "v": "Aerospace"
+ },
+ "10.1016/j.envsoft.2016.02.008": {
+  "t": "Sensitivity analysis of environmental models: A systematic review with practical workflow",
+  "a": [
+   "Francesca Pianosi",
+   "Keith Beven",
+   "Jim Freer",
+   "Jim W. Hall",
+   "Jonathan Rougier",
+   "David B. Stephenson",
+   "Thorsten Wagener"
+  ],
+  "y": 2016,
+  "v": "Environmental Modelling &amp; Software"
+ },
+ "10.1016/j.cpc.2009.09.018": {
+  "t": "Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index",
+  "a": [
+   "Andrea Saltelli",
+   "Paola Annoni",
+   "Ivano Azzini",
+   "Francesca Campolongo",
+   "Marco Ratto",
+   "Stefano Tarantola"
+  ],
+  "y": 2010,
+  "v": "Computer Physics Communications"
+ },
+ "10.21105/joss.00097": {
+  "t": "SALib: An open-source Python library for Sensitivity Analysis",
+  "a": [
+   "Jon Herman",
+   "Will Usher"
+  ],
+  "y": 2017,
+  "v": "The Journal of Open Source Software"
+ },
+ "10.2514/6.2016-5477": {
+  "t": "Affordable Assembly and Servicing Architectures for Large Space Telescopes",
+  "a": [
+   "Howard A. MacEwen",
+   "Charles Lillie"
+  ],
+  "y": 2016,
+  "v": "AIAA SPACE 2016"
+ },
+ "10.1109/aero53065.2022.9843415": {
+  "t": "Nancy Grace Roman Space Telescope Observatory Implementation and Challenges",
+  "a": [
+   "Lisa M.L. Bartusek",
+   "Jody L. Davis",
+   "Melissa F. Vess"
+  ],
+  "y": 2022,
+  "v": "2022 IEEE Aerospace Conference (AERO)"
+ },
+ "10.1109/aero.2004.1367595": {
+  "t": "L2-James Webb Space Telescope operationally friendly environment?",
+  "a": [
+   "J. Gal-Edd",
+   "C.C. Fatig"
+  ],
+  "y": null,
+  "v": "2004 IEEE Aerospace Conference Proceedings (IEEE Cat. No.04TH8720)"
+ },
+ "10.2514/6.2006-5774": {
+  "t": "Scheduling James Webb Space Telescope Observations at L2",
+  "a": [
+   "Knox Long",
+   "John Isaacs",
+   "Wayne Kinzel",
+   "Larry Petro",
+   "Peg Stanley",
+   "Hervey Stockman"
+  ],
+  "y": 2006,
+  "v": "SpaceOps 2006 Conference"
+ },
+ "10.2514/6.2004-5986": {
+  "t": "James Webb Space Telescope (JWST) Observatory Architecture and Performance",
+  "a": [
+   "John Nella"
+  ],
+  "y": 2004,
+  "v": "Space 2004 Conference and Exhibit"
+ },
+ "10.1117/1.oe.51.1.011003": {
+  "t": "James Webb Space Telescope: large deployable cryogenic telescope in space",
+  "a": [
+   "Paul A. Lightsey",
+   "Charles B. Atkinson",
+   "Mark C. Clampin",
+   "Lee D. Feinberg"
+  ],
+  "y": 2012,
+  "v": "Optical Engineering"
+ },
+ "10.3389/frobt.2024.1470950": {
+  "t": "A comprehensive survey of space robotic manipulators for on-orbit servicing",
+  "a": [
+   "Mohammad Alizadeh",
+   "Zheng H. Zhu"
+  ],
+  "y": 2024,
+  "v": "Frontiers in Robotics and AI"
+ },
+ "10.3390/aerospace12090819": {
+  "t": "A Review of Advancements in Inspection, Manufacturing and Repair, and Robots for On-Orbit Servicing, Assembly, and Manufacturing (OSAM) of Spacecraft",
+  "a": [
+   "Kayla Dremann",
+   "Motaz Hassan",
+   "Isabelle Davis",
+   "Ashton Vicente Orosa",
+   "Natasha Ninan",
+   "Ajay Mahajan",
+   "Xiaosheng Gao",
+   "Siamak Farhad"
+  ],
+  "y": 2025,
+  "v": "Aerospace"
+ },
+ "10.1016/j.actaastro.2012.09.012": {
+  "t": "Hypervelocity impact testing of advanced materials and structures for micrometeoroid and orbital debris shielding",
+  "a": [
+   "Shannon Ryan",
+   "Eric L. Christiansen"
+  ],
+  "y": 2013,
+  "v": "Acta Astronautica"
+ }
+}

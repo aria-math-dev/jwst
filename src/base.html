@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webb, Refuelled</title>
+<meta name="claude:search" content="A student concept site on refuelling the James Webb Space Telescope. It answers three questions: what material carries hydrazine, how the tanker deploys in space, and how it connects to Webb. Readers step through diagrams and move sliders for docking push, propellant life and refill size, then read how Webb works. Off-white editorial style with red accents, light and dark.">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcfcfa;--ink:#171820;--soft:#4a4b55;--mute:#6b6c74;--line:#e8e8e3;--tint:#f1f1ee;--card:#fff;--red:#ae1717;--pink:#e88f8f}
+[data-theme=dark]{--bg:#131419;--ink:#eeeee9;--soft:#c4c5cc;--mute:#95969f;--line:#2b2d36;--tint:#1b1d24;--card:#181a20;--red:#ff6258;--pink:#8c3a36}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}section{padding:72px 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.08}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:21px;margin-bottom:8px}
+.k{font-size:14px;color:var(--mute);margin-bottom:12px}.k b{color:var(--red);font-weight:600}.k a{margin-left:10px}
+.it{font:italic 25px/1.3 'Instrument Serif',serif;color:var(--red);margin:8px 0 28px}p{max-width:68ch;color:var(--soft);margin-bottom:14px}
+a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:22px 0}.stats div{padding:14px 16px 14px 0}.stats b{display:block;font-size:23px;letter-spacing:-.02em}.stats span{font-size:13px;color:var(--mute);line-height:1.4;display:block}
+svg{max-width:100%;height:auto;display:block}svg text{font:13px 'Instrument Sans',sans-serif;fill:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:62px}.logo{font:800 24px 'Doto',monospace;text-decoration:none;margin-right:auto;white-space:nowrap}.logo i{color:var(--red);font-style:normal}
+header nav{display:flex;gap:20px;font-size:15px}header nav a{text-decoration:none}@media(max-width:700px){header nav{display:none}}
+.round{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 14px;font-size:14px}#prog{height:2px;background:var(--red);width:0}
+</style>
+<header><div class="wrap"><a class="logo" href="#top">Webb<i>.</i></a>
+<nav><a href="#q1">Material</a><a href="#q2">Deployment</a><a href="#q3">Connection</a><a href="#need">How much</a><a href="#how">How Webb works</a><a href="#answers">Sources</a></nav>
+<button class="round" id="theme" aria-label="Switch light or dark theme">Theme</button></div><div id="prog"></div></header>
+
+<style>
+#top{border:0;padding:52px 0 0;position:relative}#top h1{font-size:clamp(40px,5.2vw,58px);line-height:1.02}#top h1 em{font-style:normal;color:var(--red);display:block}
+#top .lead{font-size:19px;margin:22px 0 0}#mir{max-width:380px;margin:auto;width:100%}#mir polygon{fill:var(--tint);stroke:var(--mute);stroke-width:1;transition:transform 1.4s cubic-bezier(.3,.8,.2,1),fill .6s}#mir polygon.on{fill:var(--pink);stroke:var(--red)}
+.mc{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute);flex-wrap:wrap}#wave{width:100%;height:130px;display:block;margin-top:12px}
+.ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-top:36px}.ask a{text-decoration:none;padding:22px 24px 22px 0;display:block}.ask a+a{border-left:1px solid var(--line);padding-left:24px}.ask b{display:block;font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}.ask a:hover b{color:var(--red)}.ask span{font-size:15px;color:var(--soft);line-height:1.5;display:block}
+@media(max-width:820px){.ask{grid-template-columns:minmax(0,1fr)}.ask a+a{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+</style>
+<section id="top"><div class="wrap"><div class="two" style="align-items:center">
+<div><h1>Getting hydrazine<em>to the Webb telescope.</em></h1>
+<p class="lead">What carries it, how the tanker unfolds and travels, and how it joins a telescope that was never built to be refuelled. This is a student concept, not a NASA plan.</p></div>
+<div><svg id="mir" viewBox="-190 -190 380 380" role="img" aria-label="Webb's 18 hexagonal mirror segments"></svg>
+<div class="mc"><button class="round" id="align">Knock segments out of line</button><span id="mstat" aria-live="polite">Aligned: one mirror</span></div></div></div>
+<div class="ask">
+<a href="#q1"><b>What material carries the hydrazine?</b><span>A titanium alloy tank (Ti-6Al-4V) with a rubber diaphragm inside (AF-E-332) and 304L stainless steel pipes.</span></a>
+<a href="#q2"><b>How is it deployed in space?</b><span>Folded in a rocket, opened near Earth, then about 100 days of cruising to Webb's orbit around L2.</span></a>
+<a href="#q3"><b>How does it connect to Webb?</b><span>It grips the ring that once held Webb to its rocket, then seals a tool onto the fill valve used before launch.</span></a>
+</div></div><canvas id="wave" aria-hidden="true"></canvas></section>
+
+<style>
+.tag{font-size:13px;white-space:nowrap;border-radius:6px;padding:2px 8px;background:var(--tint);color:var(--soft)}.tag.f{background:var(--ink);color:var(--bg)}.tag.r{background:var(--pink);color:#171820}[data-theme=dark] .tag.r{color:#fff}
+.sub{margin-top:44px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips button.on{background:var(--ink);color:var(--bg)}
+label.sl{display:block;font-size:15px;color:var(--soft);margin:12px 0}label.sl b{color:var(--ink)}input[type=range]{width:100%;accent-color:var(--red);height:28px}
+#tank .p{stroke:var(--mute);fill:none}#tank .p.on{stroke:var(--red)}#liq{fill:var(--pink)}#tank #gas{fill:var(--tint)}#tank .hl{opacity:.9}#tank .hl.on{opacity:1}
+.miss{border-left:3px solid var(--red);padding:4px 0 4px 18px;margin:26px 0}.miss p{margin:0;color:var(--ink)}
+</style>
+<section id="q1"><div class="wrap"><p class="k"><b>Question 1</b> Material</p>
+<h2>What material carries the hydrazine?</h2><p class="it">Titanium outside, rubber inside, no copper anywhere.</p>
+<div class="two"><div>
+<p>Hydrazine is a fuel that breaks down when it touches the wrong metal. Iron, copper, molybdenum and their oxides all set it off. So the question is less about strength and more about which surfaces leave it alone.</p>
+<p>In a long-term US Air Force compatibility study, two metals came out best of those tested: <b>304L stainless steel</b> and the titanium alloy <b>Ti-6Al-4V</b>. Titanium is far lighter for the same strength, so it makes the tank. 304L makes the pipes and valves.</p>
+<p>Liquid floats around in weightlessness, so something has to push it to the outlet. A flexible rubber sheet splits the tank: nitrogen or helium gas on one side, hydrazine on the other.</p>
+<div class="miss"><p><b>A tank like this already exists.</b> Northrop Grumman's 80263-1 holds up to 454 kg of hydrazine, weighs 34.5 kg empty and flew on TDRSS, SOHO and EOS. Webb's full hydrazine load was 168 kg, so one would carry 2.7 refills.</p></div></div>
+<div><svg id="tank" viewBox="0 0 420 330" role="img" aria-label="Cutaway of a hydrazine tank with a rubber diaphragm"><defs><clipPath id="cp"><circle cx="210" cy="150" r="106"/></clipPath></defs>
+<g clip-path="url(#cp)"><rect id="gas" x="100" y="40" width="220" height="220"/><path id="liq"/></g>
+<circle class="p" data-p="5" cx="210" cy="150" r="130" stroke-width="5" stroke-dasharray="9 6"/><circle class="p" data-p="0" cx="210" cy="150" r="110" stroke-width="9"/><path class="p" data-p="1" id="dia" stroke-width="5"/>
+<path class="p" data-p="4" d="M210 262V318" stroke-width="10"/><path class="p" data-p="3" d="M210 38V6" stroke-width="6"/>
+<text class="hl" data-p="3" x="210" y="80" text-anchor="middle">Push gas</text><text class="hl" data-p="2" x="210" y="244" text-anchor="middle">Hydrazine</text></svg>
+<label class="sl" for="lvl">Hydrazine left: <b id="lvo">70%</b><input type="range" id="lvl" min="5" max="95" value="70"></label>
+<div class="chips" id="tb"></div><p id="ti" aria-live="polite"></p></div></div>
+<h3 class="sub">Full materials list</h3>
+<div class="scroll"><table><tr><th>Part</th><th>Material</th><th>Why</th><th>Status</th></tr>
+<tr><td>Tank shell</td><td>Ti-6Al-4V titanium alloy</td><td>Light, strong, very low hydrazine breakdown. Its surface must be passivated (cleaned and oxidised) first</td><td><span class="tag f">Flown</span></td></tr>
+<tr><td>Diaphragm</td><td>AF-E-332, an ethylene-propylene rubber</td><td>Reports show no effect after up to 10 years in hydrazine</td><td><span class="tag f">Flown</span></td></tr>
+<tr><td>Pipes, valves, filter</td><td>304L stainless steel, welded</td><td>Forms its own protective surface. Chosen over 316, which contains molybdenum</td><td><span class="tag f">Flown type</span></td></tr>
+<tr><td>Coupling seals</td><td>PTFE and ethylene-propylene rubber</td><td>Two different seal materials, so one fault does not defeat both</td><td><span class="tag">Our choice</span></td></tr>
+<tr><td>Hose to Webb</td><td>PTFE liner with stainless braid</td><td>Bends with the robot arm without cracking</td><td><span class="tag">Our choice</span></td></tr>
+<tr><td>Heaters and blanket</td><td>Foil heaters under layered insulation</td><td>Hydrazine freezes at about 2 °C</td><td><span class="tag f">Flown type</span></td></tr>
+<tr><td>Oxidiser tank</td><td>Ti-6Al-4V with metal vanes, no rubber</td><td>Carries N₂O₄ with about 3% nitric oxide added (MON-3). Purer N₂O₄ cracked titanium tanks in the 1960s</td><td><span class="tag f">Flown type</span></td></tr></table></div>
+<p style="margin-top:16px"><b>The weak point:</b> this rubber can leach traces of silicon into the fuel, which can wear down thruster performance. For a trip of months the exposure is short, but a rubber-free tank with metal vanes is the fallback if testing shows a problem.</p></div></section>
+
+<style>
+.scene{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink)}.scene svg{max-width:640px;margin:auto;width:100%}.scene g,.scene path{transition:transform .8s,opacity .5s}
+.st{display:grid;gap:6px;margin:14px 0}.st button{border:0;border-top:4px solid var(--line);background:none;padding:8px 2px;font-size:14px;min-height:44px}.st button.on{border-color:var(--red)}.st button.now{color:var(--red);font-weight:600}
+.nx{display:flex;gap:10px;margin-top:6px}@media(max-width:600px){.scene{padding:6px}.scene svg text{font-size:18px}}
+</style>
+<section id="q2"><div class="wrap"><p class="k"><b>Question 2</b> Deployment</p>
+<h2>How is it deployed in space?</h2><p class="it">Fold it, open it near Earth, then go.</p>
+<p>The tanker unfolds while it is still close to home. If a solar panel or the arm jams, the mission stops there, and Webb is never at risk.</p>
+<div class="scene"><svg viewBox="0 0 480 250" role="img" aria-label="Tanker unfolding and travelling to L2"><g id="d-earth"><circle cx="40" cy="250" r="90" fill="#3b73c4"/><text x="14" y="236" style="fill:#fff">Earth</text></g>
+<g id="d-webb"><path d="M396 62h62l-10 8h-42z" fill="var(--pink)" stroke="var(--red)"/><path d="M417 34h20l9 14-9 14h-20l-9-14z" fill="#d8a530"/><text x="427" y="94" text-anchor="middle">Webb</text></g>
+<g id="d-path"><path d="M110 210Q260 190 400 80" fill="none" stroke="var(--red)" stroke-dasharray="4 6"/></g>
+<g id="d-t"><g id="d-l"><rect x="118" y="112" width="80" height="26" fill="#3b73c4" stroke="var(--ink)"/><path d="M138 112v26M158 112v26M178 112v26" stroke="var(--ink)"/></g><g id="d-r"><rect x="282" y="112" width="80" height="26" fill="#3b73c4" stroke="var(--ink)"/><path d="M302 112v26M322 112v26M342 112v26" stroke="var(--ink)"/></g>
+<g id="d-arm"><path d="M225 92l-22-26 20-22" fill="none" stroke="var(--red)" stroke-width="6" stroke-linejoin="round"/><circle cx="224" cy="43" r="6" fill="var(--red)"/></g><g id="d-dish"><path d="M262 88q16-22 32 0z" fill="var(--mute)"/></g>
+<rect x="198" y="88" width="84" height="74" rx="8" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><circle cx="221" cy="125" r="17" fill="var(--pink)" stroke="var(--red)"/><circle cx="259" cy="125" r="17" fill="var(--card)" stroke="var(--mute)"/><path d="M228 162h24l6 16h-36z" fill="var(--mute)"/></g>
+<g id="d-fair"><path d="M176 210V90Q186 30 240 12Q294 30 304 90V210z" fill="var(--mute)" fill-opacity=".18" stroke="var(--ink)" stroke-width="2"/><text x="316" y="60">Rocket nose cone</text></g></svg></div>
+<div class="st" id="s2"></div><div aria-live="polite"><h3 id="s2t"></h3><p id="s2d"></p></div><div class="nx"><button class="round" id="s2p">Previous step</button><button class="round" id="s2n">Next step</button></div>
+<h3 class="sub">Why the sunlit side</h3>
+<p>Webb's tanks, valves and rocket ring are on the warm side of the sunshield. The mirror side sits near minus 233 °C, and anything warm or dirty there could spoil it. The tanker must also stay small enough, and close enough to the middle, that it never bounces sunlight past the shield.</p></div></section>
+
+<style>#q3 .ln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:8px 0 30px}@media(max-width:820px){#q3 .ln{grid-template-columns:minmax(0,1fr);gap:8px}}#q3 .ln p{font-size:16px}.flow{stroke-dasharray:7 6}.go .flow{animation:fl .7s linear infinite}@keyframes fl{to{stroke-dashoffset:-13}}</style>
+<section id="q3"><div class="wrap"><p class="k"><b>Question 3</b> Connection</p>
+<h2>How does it connect to Webb?</h2><p class="it">Hold the ring first. Touch the valve second.</p>
+<div class="miss"><p><b>Webb has no docking port, no refuelling port and no grapple fixture.</b> Everything below uses parts that were there for launch. We found no public drawings of their exact position or clearance, so this needs Northrop Grumman's drawings before it is more than a concept.</p></div>
+<div class="ln"><div><h3>To find Webb</h3><p>NASA added decals to the spacecraft bus so a future robot could judge distance and angle. Cameras and laser ranging do the rest.</p></div>
+<div><h3>To hold Webb</h3><p>A clamp band held Webb to its Ariane 5 adapter by a ring. The Mission Extension Vehicle already locks onto other satellites by pressing three posts against this kind of ring.</p></div>
+<div><h3>To pass fuel</h3><p>Ground crews filled Webb through fill-and-drain valves. NASA designed a robot tool that seals onto such valves and leaves a quick-connect behind. It has only been lab tested.</p></div></div>
+<div class="scene" id="sc3"><svg viewBox="0 0 480 350" role="img" aria-label="Tanker connecting to the underside of Webb"><g stroke="var(--red)" fill="none"><path d="M30 22L450 14"/><path d="M42 30L438 23" opacity=".6"/><path d="M54 38L426 32" opacity=".35"/></g><text x="30" y="60">Sunshield</text>
+<rect x="150" y="48" width="180" height="76" rx="5" fill="var(--tint)" stroke="var(--ink)" stroke-width="2"/><text x="240" y="82" text-anchor="middle">Spacecraft bus</text>
+<rect x="186" y="124" width="108" height="12" fill="#d8a530" stroke="var(--ink)"/><text x="240" y="115" text-anchor="middle">Launch ring</text>
+<g id="c-v1"><rect x="160" y="124" width="12" height="16" fill="var(--pink)" stroke="var(--red)"/></g><g id="c-v2"><rect x="308" y="124" width="12" height="16" fill="var(--card)" stroke="var(--mute)"/></g>
+<g id="c-cov"><rect x="154" y="122" width="24" height="23" rx="3" fill="var(--mute)"/><rect x="302" y="122" width="24" height="23" rx="3" fill="var(--mute)"/></g><text x="146" y="138" text-anchor="end">Fill valves</text>
+<g id="c-h1"><path class="flow" d="M200 210C150 205 166 170 166 142" fill="none" stroke="var(--red)" stroke-width="5"/></g><g id="c-h2"><path class="flow" d="M280 210C330 205 314 170 314 142" fill="none" stroke="var(--mute)" stroke-width="5"/></g>
+<g id="c-t"><path d="M200 180V137M240 180V137M280 180V137" stroke="var(--ink)" stroke-width="6"/><rect x="180" y="180" width="120" height="84" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><circle cx="212" cy="222" r="23" fill="var(--pink)" stroke="var(--red)"/><circle cx="268" cy="222" r="23" fill="var(--tint)" stroke="var(--mute)"/><text x="212" y="227" text-anchor="middle">N₂H₄</text><text x="268" y="227" text-anchor="middle">N₂O₄</text><path d="M180 212h-70v20h70M300 212h70v20h-70" fill="#3b73c4" stroke="var(--ink)"/></g></svg></div>
+<div class="st" id="s3"></div><div aria-live="polite"><h3 id="s3t"></h3><p id="s3d"></p></div><div class="nx"><button class="round" id="s3p">Previous step</button><button class="round" id="s3n">Next step</button></div>
+
+<div class="two sub"><div><h3>How gentle does the touch have to be?</h3>
+<p>Webb floats at a point where small pushes grow. In our model of L2, a small drift gets 2.5 times bigger in 21 days. NASA's navigation papers add a catch: corrections toward the Sun are inefficient for Webb, and a tanker arriving from the sunlit side pushes it the other way.</p>
+<p>So the tanker closes slowly and cancels the push with its own angled jets before it lets go.</p></div>
+<div><label class="sl" for="tm">Tanker mass: <b id="tmo"></b><input type="range" id="tm" min="800" max="5000" step="100" value="2000"></label>
+<label class="sl" for="tv">Closing speed: <b id="tvo"></b><input type="range" id="tv" min="0.5" max="10" step="0.5" value="2"></label><p id="tr" aria-live="polite"></p></div></div>
+
+<h3 class="sub">What could go wrong</h3>
+<div class="scroll"><table><tr><th>Risk</th><th>Why it matters</th><th>What we would do</th></tr>
+<tr><td>Jet exhaust hits the sunshield</td><td>The film is as thin as a hair and the optics are cold enough to freeze exhaust onto</td><td>Coast the last metres; angle all jets away</td></tr>
+<tr><td>Fuel leak</td><td>Toxic, and it ignites on contact with the oxidiser</td><td>Gas leak test first; one liquid at a time; couplings that cannot fit the wrong valve</td></tr>
+<tr><td>Lock wire or cap will not come off</td><td>It was fastened by hand and never meant for a robot</td><td>Practise on a full-size copy; if it fails, stay attached and steer Webb instead</td></tr>
+<tr><td>Signal delay</td><td>About 5 seconds each way</td><td>The tanker docks itself and waits for approval at each hold point</td></tr></table></div></div></section>
+
+<style>#need{background:var(--tint)}.cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.big{font-size:34px;font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.15;margin:6px 0}.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:15px;margin:8px 0}.bar i{display:block;height:14px;background:var(--red);border-radius:0 3px 3px 0;min-width:1px}.bar span:last-child{text-align:right}@media(max-width:600px){.bar{grid-template-columns:110px 1fr 40px}}</style>
+<section id="need"><div class="wrap"><p class="k"><b>Reality check</b> From our manuscript's model</p>
+<h2>How much fuel, and when?</h2><p class="it">Hydrazine alone may not be enough.</p>
+<p>Webb holds its orbit with thrusters that burn hydrazine <b>and</b> an oxidiser, N₂O₄. If Webb runs at the mixture published for its thruster family (0.95 to 1.6), the oxidiser runs out first and about 28 kg of hydrazine is left over. Webb's actual mixture is not public. Until it is, the tanker should carry both.</p>
+<div class="two" style="margin-top:28px;gap:24px"><div class="cal"><h3>When does Webb run low?</h3>
+<label class="sl" for="rk">Orbit upkeep per year: <b id="rko"></b><input type="range" id="rk" min="1.5" max="5" step="0.1" value="2.5"></label>
+<label class="sl" for="rf">Fuel kept in reserve: <b id="rfo"></b><input type="range" id="rf" min="0" max="30" value="0"></label><div aria-live="polite"><p class="big" id="rl"></p><p id="rn"></p></div></div>
+<div class="cal"><h3>How much would a refill need?</h3>
+<label class="sl" for="ya">Years to add: <b id="yao"></b><input type="range" id="ya" min="5" max="30" step="5" value="20"></label>
+<label class="sl" for="mx">Oxidiser to fuel mixture: <b id="mxo"></b><input type="range" id="mx" min="0.55" max="1.6" step="0.05" value="0.95"></label><div aria-live="polite"><p class="big" id="yl"></p><p id="yn"></p></div></div></div>
+<div class="two sub"><div><h3>What the full model says</h3><p>With 200,000 random trials around NASA's budget, Webb's propellant lasts 25.8 to 35.6 years from January 2022 (the middle 80% of results), with a median of 30.6. That puts the need for a tanker around 2048 to 2057. These are model estimates, not mission data, and something else may end the mission first.</p></div>
+<div><h3>What drives the uncertainty</h3><div class="bar"><span>Yearly upkeep</span><i style="width:92%"></i><span>92%</span></div><div class="bar"><span>Reserve kept</span><i style="width:6%"></i><span>6%</span></div><div class="bar"><span>Total budget</span><i style="width:2%"></i><span>2%</span></div><div class="bar"><span>Early burns</span><i style="width:0"></i><span>0%</span></div><p style="font-size:15px">Share of the variation in lifetime (Sobol indices, baseline case). Measuring the real yearly upkeep matters more than anything else.</p></div></div>
+<h3 class="sub">The simpler alternative</h3><p>Stay attached and do the steering for Webb, with no fuel transfer at all. A Mission Extension Vehicle did this for the Intelsat 901 satellite from 2020 to 2025. It avoids the valve work, which is the riskiest part, but it changes Webb's balance and needs new control software.</p>
+<h3 class="sub">Who has done what so far</h3>
+<div class="scroll"><table><tr><th>When</th><th>Event</th></tr>
+<tr><td>2007</td><td>Orbital Express moves 14.5 kg of hydrazine between two spacecraft built for it. Webb's full load is nearly 12 times that</td></tr>
+<tr><td>2020</td><td>A Mission Extension Vehicle docks to a satellite and takes over its steering</td></tr>
+<tr><td>2024</td><td>NASA cancels OSAM-1, its mission to refuel a satellite not built for it. A University of Illinois team publishes flight paths for a servicer to reach Webb</td></tr>
+<tr><td>2026</td><td>The Roman telescope launches to L2, able to be refuelled by robot. Northrop's refuellable Mission Robotic Vehicle also launches</td></tr>
+<tr><td>Planned 2027</td><td>Astroscale's tanker to pass hydrazine to a US Space Force satellite</td></tr></table></div></div></section>
+
+<section id="how"><div class="wrap"><h2>How Webb works</h2><p class="it" style="margin-bottom:0">The 14 chapters of the Real Engineering video, checked against mission sources.</p></div></section>
+
+<section id="launch"><div class="wrap two">
+<div><p class="k"><b>01</b> Mission and launch <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=85s" target="_blank" rel="noopener">Video 1:25</a></p>
+<h2>A telescope that looks back 13.5 billion years</h2><p class="it">Old light arrives stretched into infrared.</p></div>
+<div><p>Webb studies the first galaxies, star and planet formation, and other worlds. Because the universe has expanded, light from the earliest objects reaches us as infrared, which is also what anything warm gives off. That one fact drives almost every design decision below.</p>
+<p>It launched on 25 December 2021 on a European Ariane 5 from Kourou, French Guiana. The near-equator site adds a useful push from Earth's spin. The project cost about $10 billion.</p></div></div></section>
+
+<section id="challenges"><div class="wrap"><p class="k"><b>02</b> Engineering challenges <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=146s" target="_blank" rel="noopener">Video 2:26</a></p>
+<h2>Four problems, one spacecraft</h2><p class="it">Solving one usually made another harder.</p>
+<div class="scroll"><table><tr><th>Problem</th><th>Why it is hard</th><th>Answer on Webb</th></tr>
+<tr><td>Stay cold</td><td>The Sun delivers about 200 kW to the shield; under 1 W may get through</td><td>Five-layer sunshield and a cryocooler</td></tr>
+<tr><td>Be big</td><td>A 6.5 m mirror is wider than the rocket fairing</td><td>Folding, segmented beryllium mirror</td></tr>
+<tr><td>Be precise</td><td>Segments must act as a single surface after a violent launch</td><td>Motors on every segment, aligned in space</td></tr>
+<tr><td>Cannot be visited</td><td>Too far for astronauts, and not built for servicing</td><td>Redundancy, testing, adjustable optics</td></tr></table></div></div></section>
+
+<style>#orbit svg{width:100%}</style>
+<section id="orbit"><div class="wrap two">
+<div><p class="k"><b>03</b> Destination and orbit <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=217s" target="_blank" rel="noopener">Video 3:37</a></p>
+<h2>Parked around L2</h2><p class="it">Sun, Earth and Moon all stay behind the shield.</p>
+<p>Lagrange points are places where the pull of two large bodies lets a small craft keep pace with them. The Sun and Earth have five. L1, between them, suits Sun-watchers. L2, beyond Earth, suits Webb.</p>
+<p>Webb flies a wide loop around L2, not a fixed spot, and stays out of Earth's shadow, so its temperature and solar power are steady. L2 is unstable, so Webb needs small station-keeping burns. They were planned about every three weeks and now come about every six.</p></div>
+<svg viewBox="0 0 460 260" role="img" aria-label="Sun, Earth and Webb's loop around L2, not to scale"><circle cx="45" cy="130" r="34" fill="#e0a526"/><text x="45" y="190" text-anchor="middle">Sun</text><line x1="80" y1="130" x2="430" y2="130" stroke="var(--line)" stroke-width="2"/><circle cx="165" cy="130" r="4" fill="var(--mute)"/><text x="165" y="112" text-anchor="middle">L1</text><circle cx="250" cy="130" r="14" fill="#3b73c4"/><text x="250" y="190" text-anchor="middle">Earth</text><ellipse cx="370" cy="130" rx="30" ry="88" fill="none" stroke="var(--red)" stroke-dasharray="4 5"/><circle cx="370" cy="130" r="4" fill="var(--ink)"/><text x="384" y="124">L2</text><circle r="7" fill="var(--red)"><animateMotion dur="9s" repeatCount="indefinite" path="M370 42a30 88 0 1 1-.1 0"/></circle><text x="370" y="240" text-anchor="middle">Webb's halo orbit (not to scale)</text></svg></div></section>
+
+<style>.lay{cursor:pointer}.lay path{fill:var(--tint);stroke:var(--mute);transition:fill .25s}.lay.on path{fill:var(--pink);stroke:var(--red)}#lbtn{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#lbtn button.on{background:var(--ink);color:var(--bg)}</style>
+<section id="shield"><div class="wrap two">
+<div><p class="k"><b>04</b> Sunshield design <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=300s" target="_blank" rel="noopener">Video 5:00</a></p>
+<h2>Five thin sheets, about a tennis court</h2><p class="it">About 85 °C on one side, minus 233 °C on the other.</p>
+<p>The shield is roughly 21 m by 14 m. One thick blanket would conduct heat straight through. Five separate layers with vacuum between them cannot, and each one runs colder than the one below.</p>
+<p>Layers are slightly smaller going up, so the mirror only sees the coldest one. They are also angled apart, so reflected heat bounces out of the edges into space.</p></div>
+<div><svg id="sh" viewBox="0 0 420 250" aria-label="Five sunshield layers; choose one"></svg><div id="lbtn"></div><p id="linfo" aria-live="polite"></p></div></div></section>
+
+<section id="materials"><div class="wrap"><p class="k"><b>05</b> Material science <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=372s" target="_blank" rel="noopener">Video 6:12</a></p>
+<h2>Why these materials</h2><p class="it">Light, stable when cold, and honest about heat.</p>
+<div class="scroll"><table><tr><th>Material</th><th>Where</th><th>What it does</th></tr>
+<tr><td>Kapton E polyimide film</td><td>All five shield layers</td><td>Strong, light and stable over a huge temperature range; mostly transparent on its own, so it is coated</td></tr>
+<tr><td>Aluminium, about 100 nm</td><td>Every layer</td><td>Reflects radiated heat</td></tr>
+<tr><td>Doped silicon, about 50 nm</td><td>Sun side of layers 1 and 2</td><td>Sheds absorbed heat well and conducts static charge; gives the pink look</td></tr>
+<tr><td>Beryllium</td><td>Mirror segments</td><td>Very stiff for its weight (about 6 times steel) and keeps its shape when cryogenic</td></tr>
+<tr><td>Gold, about 100 nm</td><td>Mirror face</td><td>Excellent infrared reflector that does not tarnish; only about 48 g in total</td></tr></table></div></div></section>
+
+<section id="heat"><div class="wrap two">
+<div><p class="k"><b>06</b> Heat management <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=492s" target="_blank" rel="noopener">Video 8:12</a></p>
+<h2>Three ways heat moves, two that matter</h2><p class="it">Vacuum removes convection for free.</p></div>
+<div><p><b>Conduction</b> travels through touching atoms. Gaps between layers break that path.</p><p><b>Convection</b> needs a moving fluid. There is none in space.</p><p><b>Radiation</b> is the remaining route. Aluminium reflects it, angled layers send it out sideways, and silicon on the two hottest layers radiates absorbed heat away before it can creep into the structure.</p><p>The result: the cold side sits near 40 K with no power spent on cooling it, and the shield cuts solar heat by more than a million times.</p></div></div></section>
+
+<style>#steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}#steps button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;font-size:14px}#steps button.on{border-color:var(--red);color:var(--red)}#dbox{background:var(--tint);border-radius:12px;padding:20px;margin-top:10px;min-height:110px}</style>
+<section id="deploy"><div class="wrap"><p class="k"><b>07</b> Deployment sequence <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=602s" target="_blank" rel="noopener">Video 10:02</a></p>
+<h2>Unfolding in flight</h2><p class="it">344 single points of failure, and no second try.</p>
+<p>About 80% of those points were in release mechanisms. The shield alone had 107 pins that had to let go on command. Membranes and cables are harder to predict than rigid parts, which is why ground testing took years.</p>
+<div id="steps"></div><div id="dbox" aria-live="polite"></div></div></section>
+
+<section id="meteoroids"><div class="wrap two">
+<div><p class="k"><b>08</b> Micrometeoroid protection <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=741s" target="_blank" rel="noopener">Video 12:21</a></p>
+<h2>Hits are certain, so limit the damage</h2><p class="it">A tear should stay a small tear.</p></div>
+<div><p>The shield has rip-stop seams that trap a tear inside one patch, and shaped folds that stiffen the film.</p><p>The mirror has no cover. Between March 2022 and January 2023, 25 impacts were measured. Most could be corrected. One in May 2022, on segment C3, could not, and was far larger than pre-launch models expected for a single segment.</p><p>Webb now limits time spent facing its direction of travel, where impacts are more likely. Mirror damage, not fuel, is the largest unknown in its lifetime.</p></div></div></section>
+
+<section id="cooling"><div class="wrap two">
+<div><p class="k"><b>09</b> Active cooling <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=814s" target="_blank" rel="noopener">Video 13:34</a></p>
+<h2>A cooler that hardly shakes</h2><p class="it">One instrument needs to be below 7 K.</p>
+<p>The mid-infrared instrument, MIRI, cannot work at the shield's passive temperature. A closed-loop helium cryocooler takes it further, reusing the same gas for years.</p>
+<p>A pulse-tube precooler uses pressure waves to move heat, with two opposed pistons that cancel each other's vibration. A second stage (Joule–Thomson expansion, which the video skips) makes the final drop. The whole observatory runs on about 2,000 W.</p></div>
+<svg viewBox="0 0 420 230" role="img" aria-label="Cryocooler flow from warm side to MIRI detector"><g fill="var(--tint)" stroke="var(--mute)"><rect x="8" y="80" width="112" height="64" rx="8"/><rect x="154" y="80" width="112" height="64" rx="8"/><rect x="300" y="80" width="112" height="64" rx="8" stroke="var(--red)"/></g><g text-anchor="middle"><text x="64" y="108">Opposed</text><text x="64" y="126">pistons</text><text x="210" y="108">Pulse-tube</text><text x="210" y="126">precooler</text><text x="356" y="108">JT stage +</text><text x="356" y="126">MIRI, &lt; 7 K</text><text x="210" y="190">Helium goes round a sealed loop</text></g><path d="M120 112H154M266 112H300M356 144v24H64V144" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/></path></svg></div></section>
+
+<section id="mirror"><div class="wrap two">
+<div><p class="k"><b>10</b> Golden mirror <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=1025s" target="_blank" rel="noopener">Video 17:05</a></p>
+<h2>A bigger bucket for faint light</h2><p class="it">For the faintest targets, about one photon a second.</p>
+<p>The 18 hexagons fold to fit the rocket and open into a 6.5 m mirror. Hexagons tile with almost no gaps and make a nearly round collector.</p></div>
+<div><div class="scroll"><table><tr><th></th><th>Webb</th><th>Hubble</th></tr><tr><td>Mirror diameter</td><td>6.5 m</td><td>2.4 m</td></tr><tr><td>Collecting area</td><td>about 25 m²</td><td>about 4.5 m²</td></tr><tr><td>Mirror material</td><td>Gold on beryllium</td><td>Coated glass</td></tr><tr><td>Serviceable</td><td>No</td><td>Yes, by astronauts</td></tr></table></div><p style="margin-top:14px">Webb's primary mirror weighs about 705 kg. Each bare beryllium segment is about 20 kg.</p></div></div></section>
+
+<section id="calibration"><div class="wrap two">
+<div><p class="k"><b>11</b> Mirror calibration <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=1228s" target="_blank" rel="noopener">Video 20:28</a></p>
+<h2>18 mirrors tuned into one</h2><p class="it">The Hubble lesson: build in a way to fix focus.</p></div>
+<div><p>Hubble's mirror was ground about 2 micrometres too flat, and astronauts had to fit corrective optics. Webb cannot be visited, so its optics adjust themselves.</p><p>Each segment has six actuators for position and tilt, plus one that changes its curvature: 126 motors across the primary. The 0.74 m secondary mirror has six of its own. Starlight images show the error, software solves for the moves, and the motors creep in steps of about 1/10,000 the width of a hair. The alignment was rehearsed in a giant cryogenic vacuum chamber on Earth.</p><p><a href="#top">Try the segment demo at the top.</a></p></div></div></section>
+
+<section id="stability"><div class="wrap two">
+<div><p class="k"><b>12</b> Image stabilisation <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=1386s" target="_blank" rel="noopener">Video 23:06</a></p>
+<h2>Holding a star still</h2><p class="it">A correction every 64 milliseconds.</p></div>
+<div><p>Light goes from primary to secondary mirror and into the aft optics behind a black baffle at the centre. The Fine Guidance Sensor locks onto a guide star.</p><p>Small errors are removed by tilting the fine steering mirror. Six reaction wheels in the spacecraft bus turn the whole observatory. Thrusters step in to unload the momentum those wheels build up.</p></div></div></section>
+
+<section id="propulsion"><div class="wrap"><p class="k"><b>13</b> Propulsion and lifespan <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=1560s" target="_blank" rel="noopener">Video 26:00</a></p>
+<h2>The one thing Webb uses up</h2><p class="it">Propellant for its orbit and its pointing.</p>
+<div class="stats"><div><b>168 kg</b><span>hydrazine fuel loaded</span></div><div><b>133 kg</b><span>dinitrogen tetroxide oxidiser loaded</span></div><div><b>20</b><span>thrusters: 4 large, 16 small</span></div><div><b>20+ years</b><span>expected propellant life</span></div></div>
+<div class="scroll"><table><tr><th>Thruster</th><th>Propellant</th><th>Job</th></tr><tr><td>SCAT (4, larger)</td><td>Hydrazine and oxidiser; they ignite on contact</td><td>Course corrections, L2 insertion, station keeping</td></tr><tr><td>MRE-1 (16, in 8 pairs)</td><td>Hydrazine alone, split over a catalyst</td><td>Pointing moves and unloading the reaction wheels</td></tr></table></div>
+<p style="margin-top:18px">The Ariane launch was so accurate that far less fuel was needed for corrections. Sunlight pushing on the huge shield slowly spins up the wheels, which is why hydrazine keeps being spent even when the orbit is fine.</p></div></section>
+
+<section id="future"><div class="wrap two">
+<div><p class="k"><b>14</b> The future of space <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t=1658s" target="_blank" rel="noopener">Video 27:38</a></p>
+<h2>Build the next one to be serviced</h2><p class="it">Design the port before launch, not after.</p></div>
+<div><p>Mike Menzel, Webb's mission systems engineer, hopes the really big telescopes will one day be assembled, tested and adjusted in space. Webb shows what can be done in one launch. Roman shows the next habit: arrive at L2 already able to accept fuel.</p></div></div></section>
+
+<style>#answers details{border-bottom:1px solid var(--line);padding:16px 0}#answers summary{cursor:pointer;font-weight:600;font-size:18px}#answers details p{margin:10px 0 0}#answers ul{padding-left:20px;font-size:15px;color:var(--soft)}</style>
+<section id="answers"><div class="wrap"><h2 style="margin-bottom:20px">Straight answers</h2>
+<details><summary>Can Webb be refuelled today?</summary><p>No. There is no spacecraft ready to do it, and Webb was not built for it.</p></details>
+<details><summary>Will Webb run out of fuel in 10 years, as the video says?</summary><p>No longer the expectation. That was the planning figure. After launch the estimate rose to more than 20 years.</p></details>
+<details><summary>What else in the video needs correcting?</summary><p>Beryllium’s atomic number is 4; its atomic weight is about 9. The video’s count of 20 thrusters is right: 4 large and 16 small, which NASA’s fuelling post groups as 12 units.</p></details>
+<details><summary>Why not send astronauts?</summary><p>Webb is about four times farther away than the Moon, and has no handholds or replaceable modules.</p></details>
+<h3 style="margin-top:44px">Sources</h3><p style="font-size:15px">Our manuscript on Webb's propellant life is in preparation. Its figures here are model estimates.</p><h3 style="font-size:16px;margin:20px 0 6px;letter-spacing:0">Materials</h3><ul>
+<li><a href="https://apps.dtic.mil/sti/pdfs/ADA030320.pdf" target="_blank" rel="noopener">US Air Force: long-term hydrazine compatibility (ADA030320)</a></li>
+<li><a href="https://apps.dtic.mil/sti/pdfs/AD0912388.pdf" target="_blank" rel="noopener">US Air Force: hydrazine properties and materials (AD0912388)</a></li>
+<li><a href="https://ntrs.nasa.gov/api/citations/19930020312/downloads/19930020312.pdf" target="_blank" rel="noopener">NASA: AF-E-332 diaphragm after hydrazine exposure</a></li>
+<li><a href="https://www.northropgrumman.com/what-we-do/space/mission-enabling-products/diaphragm-tanks-data-sheets-sorted-by-part-number" target="_blank" rel="noopener">Northrop Grumman: diaphragm tank data</a></li>
+<li><a href="https://ntrs.nasa.gov/api/citations/19670013948/downloads/19670013948.pdf" target="_blank" rel="noopener">NASA: titanium cracking in N₂O₄, a case history</a></li>
+<li><a href="https://www.researchgate.net/publication/266407886_Review_and_History_of_PSI_Elastomeric_Diaphragm_Tanks" target="_blank" rel="noopener">Ballinger and others: history of diaphragm tanks</a></li>
+</ul><h3 style="font-size:16px;margin:20px 0 6px;letter-spacing:0">Travel and connection</h3><ul>
+<li><a href="https://doi.org/10.1016/j.actaastro.2024.08.031" target="_blank" rel="noopener">Pascarella and others: servicing telescopes at L2 (2024)</a></li>
+<li><a href="https://arxiv.org/pdf/1912.06213" target="_blank" rel="noopener">Origins Space Telescope study: servicing at L2</a></li>
+<li><a href="https://ntrs.nasa.gov/api/citations/20190031787/downloads/20190031787.pdf" target="_blank" rel="noopener">NASA: servicing decals planned for Webb</a></li>
+<li><a href="https://spacepolicyonline.com/news/gao-only-slim-chance-james-webb-space-telescope-will-launch-in-march-2021/" target="_blank" rel="noopener">SpacePolicyOnline: decals added, no grapple fixtures</a></li>
+<li><a href="https://www.stsci.edu/files/live/sites/www/files/home/jwst/science-planning/user-committees/jwst-users-committee/_documents/jstuc-1021-ariane-update-dechambure.pdf" target="_blank" rel="noopener">ESA: Ariane 5 adapter and clamp band for Webb</a></li>
+<li><a href="https://technology.nasa.gov/patent/GSC-TOPS-330" target="_blank" rel="noopener">NASA: Hypergol Refueling Tool</a></li>
+<li><a href="https://aerospaceamerica.aiaa.org/features/servicing-revolution/" target="_blank" rel="noopener">Aerospace America: docking and refuelling through launch valves</a></li>
+<li><a href="https://boeing.mediaroom.com/2007-04-17-Boeing-Orbital-Express-Conducts-First-Autonomous-Spacecraft-to-Spacecraft-Fluid-and-Component-Transfer" target="_blank" rel="noopener">Boeing: Orbital Express hydrazine transfer</a></li>
+<li><a href="https://en.wikipedia.org/wiki/OSAM-1" target="_blank" rel="noopener">OSAM-1 cancellation</a></li>
+<li><a href="https://roman.gsfc.nasa.gov/science/observatory_technical.html" target="_blank" rel="noopener">NASA: Roman observatory</a></li>
+<li><a href="https://www.defensedaily.com/northrop-grummans-mission-robotic-vehicle-launched-into-space-operations-begin-in-2027/space/" target="_blank" rel="noopener">Defense Daily: Mission Robotic Vehicle launch</a></li>
+<li><a href="https://nextgendefense.com/in-space-refueling-guide/" target="_blank" rel="noopener">Next Gen Defense: refuelling demonstrations</a></li>
+</ul><h3 style="font-size:16px;margin:20px 0 6px;letter-spacing:0">Webb's orbit, fuel and the lifetime model</h3><ul>
+<li><a href="https://ntrs.nasa.gov/citations/20230018631" target="_blank" rel="noopener">Logan and others: Webb navigation challenges (2024)</a></li>
+<li><a href="https://ntrs.nasa.gov/citations/20140008865" target="_blank" rel="noopener">Yoon and others: Webb orbit determination (2014)</a></li>
+<li><a href="https://ntrs.nasa.gov/citations/20220010187" target="_blank" rel="noopener">Small and others: orbit determination after launch (2022)</a></li>
+<li><a href="https://ntrs.nasa.gov/citations/20040015287" target="_blank" rel="noopener">Beckman: Webb station-keeping (2004, abstract)</a></li>
+<li><a href="https://ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf" target="_blank" rel="noopener">Richon and others: flight dynamics operations (2022)</a></li>
+<li><a href="https://publications.spaceops.org/2025/download.php?doc=237__ltt13nmd.pdf" target="_blank" rel="noopener">Arvai and others: lessons from operating Webb (2025)</a></li>
+<li><a href="https://doi.org/10.1088/1538-3873/acbb9f" target="_blank" rel="noopener">Menzel and others: Webb design and performance (2023)</a></li>
+<li><a href="https://arxiv.org/abs/2207.05632" target="_blank" rel="noopener">Rigby and others: performance from commissioning</a></li>
+<li><a href="https://www.nationalacademies.org/read/11780/chapter/7" target="_blank" rel="noopener">National Research Council: thruster family mixture ratio</a></li>
+<li><a href="https://doi.org/10.59161/jcgm101-2008" target="_blank" rel="noopener">JCGM 101:2008: Monte Carlo uncertainty</a></li>
+<li><a href="https://doi.org/10.1016/j.envsoft.2016.02.008" target="_blank" rel="noopener">Pianosi and others: sensitivity analysis workflow (2016)</a></li>
+<li><a href="https://doi.org/10.1016/j.cpc.2009.09.018" target="_blank" rel="noopener">Saltelli and others: variance-based sensitivity (2010)</a></li>
+<li><a href="https://doi.org/10.21105/joss.00097" target="_blank" rel="noopener">Herman and Usher: SALib (2017)</a></li>
+</ul><h3 style="font-size:16px;margin:20px 0 6px;letter-spacing:0">How Webb works</h3><ul>
+<li><a href="https://www.youtube.com/watch?v=aICaAEXDJQQ" target="_blank" rel="noopener">Real Engineering: The Insane Engineering of James Webb Telescope</a></li>
+<li><a href="https://science.nasa.gov/?p=485538" target="_blank" rel="noopener">NASA: Webb fully fuelled for launch</a></li>
+<li><a href="https://science.nasa.gov/mission/webb/sunshield-membrane-coatings/" target="_blank" rel="noopener">NASA: sunshield coatings</a></li>
+<li><a href="https://science.nasa.gov/mission/webb/fact-sheet" target="_blank" rel="noopener">NASA: Webb fact sheet</a></li>
+<li><a href="https://appel.nasa.gov/2021/11/24/webbs-deployments-most-complex-ever-attempted/" target="_blank" rel="noopener">NASA APPEL: Webb's deployments</a></li>
+</ul>
+<p style="margin-top:28px;font-size:14px">Independent educational page, not affiliated with NASA, ESA, CSA, Real Engineering or TrenTorch. Diagrams are illustrative and not to scale.</p></div></section>
+
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const root=document.documentElement;
+$('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';draw()};
+addEventListener('scroll',()=>{$('prog').style.width=(scrollY/(root.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+// mirror: 18 hexagons in two rings
+const R=36,segs=[];for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){const d=Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r));if(d<1||d>2)continue;
+const x=R*1.5*q,y=R*Math.sqrt(3)*(r+q/2),p=document.createElementNS(NS,'polygon');p.setAttribute('points',[0,1,2,3,4,5].map(i=>`${x+(R-2)*Math.cos(i*Math.PI/3)},${y+(R-2)*Math.sin(i*Math.PI/3)}`).join(' '));$('mir').appendChild(p);segs.push(p)}
+let off=false;$('align').onclick=()=>{off=!off;segs.forEach((p,i)=>{p.style.transform=off?`translate(${Math.sin(i*7)*16}px,${Math.cos(i*5)*16}px)`:'';p.classList.toggle('on',off)});$('align').textContent=off?'Align the segments':'Knock segments out of line';$('mstat').textContent=off?'Out of line: 18 blurry images':'Aligned: one mirror'};
+// dot wave
+const c=$('wave');function draw(){const w=c.width=c.clientWidth,h=c.height=130,g=c.getContext('2d'),s=getComputedStyle(root);
+for(let row=0;row<9;row++)for(let x=0;x<w;x+=7){const y=30+row*11+Math.sin(x/110+row*.5)*18*Math.cos(x/310);g.fillStyle=s.getPropertyValue(row===2&&x%21===0?'--red':'--mute');g.globalAlpha=row===2&&x%21===0?.9:.28;g.fillRect(x,y,row===2&&x%21===0?4:1.6,row===2&&x%21===0?4:1.6)}}
+draw();addEventListener('resize',draw);
+// sunshield
+const L=[['Layer 1 faces the Sun','0.05 mm Kapton, the thickest. Aluminium coating, plus doped silicon on its Sun side. It takes the full heat load.'],['Layer 2','0.025 mm Kapton with aluminium and doped silicon. One of the two hottest layers.'],['Layer 3','0.025 mm Kapton with aluminium. Middle of the stack.'],['Layer 4','0.025 mm Kapton with aluminium. Much of the heat has already escaped sideways.'],['Layer 5 faces the mirror','0.025 mm Kapton with aluminium. The smallest and coldest layer, the only one the mirror sees.']];
+const lg=[];function pick(i){lg.forEach((g,j)=>g.classList.toggle('on',i===j));[...$('lbtn').children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});$('linfo').innerHTML='<b>'+L[i][0]+'.</b> '+L[i][1]}
+L.forEach((l,i)=>{const y=200-i*36,w=200-i*13,g=document.createElementNS(NS,'g');g.setAttribute('class','lay');g.innerHTML=`<path d="M${210-w} ${y}L210 ${y-20-i*2}L${210+w} ${y}L210 ${y+20}Z" fill-opacity=".92"/>`;g.onclick=()=>pick(i);$('sh').appendChild(g);lg.push(g);const b=document.createElement('button');b.className='round';b.textContent='Layer '+(i+1);b.onclick=()=>pick(i);$('lbtn').appendChild(b)});pick(0);
+// deployment
+const D=[['Launch day','Solar array opens about half an hour after liftoff (25 December 2021). The antenna follows within a day.'],['Days 3 to 4','The two folded shield pallets lower, then the telescope tower rises to separate the optics from the warm bus.'],['Days 5 to 7','Shield covers release and the mid-booms pull the five layers out to full width.'],['Days 9 to 10','Cables and motors tension the layers one by one until they stand apart. Done by 4 January 2022.'],['Days 11 to 14','The secondary mirror swings out, then both primary mirror wings lock into place.'],['Day 30','A burn on 24 January 2022 puts Webb into its orbit around L2.']];
+D.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>{[...$('steps').children].forEach(x=>x.classList.toggle('on',x===b));$('dbox').innerHTML='<h3>'+d[0]+'</h3><p style="margin:0">'+d[1]+'</p>'};$('steps').appendChild(b)});$('steps').firstChild.click();
+// question 1: tank
+const P=[['Shell','Ti-6Al-4V titanium. Holds the pressure and barely reacts with hydrazine.'],['Diaphragm','AF-E-332 rubber. Keeps gas out of the fuel and squeezes the liquid toward the outlet.'],['Hydrazine','N₂H₄, a clear toxic liquid. Kept warm, clean and away from iron, copper and molybdenum.'],['Push gas','Nitrogen or helium. As fuel leaves, the gas expands and keeps pushing.'],['Outlet pipe','304L stainless steel with a filter and shut-off valves, leading to the hose.'],['Heater blanket','Heaters and layered insulation stop the fuel freezing at about 2 °C.']];
+function part(i){document.querySelectorAll('#tank [data-p]').forEach(e=>e.classList.toggle('on',+e.dataset.p===i));[...$('tb').children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});$('ti').innerHTML='<b>'+P[i][0]+'.</b> '+P[i][1]}
+P.forEach((x,i)=>{const b=document.createElement('button');b.className='round';b.textContent=x[0];b.onclick=()=>part(i);$('tb').appendChild(b)});part(0);
+function lvl(){const v=+$('lvl').value,y=150,c=y+(50-v)*3.6;$('lvo').textContent=v+'%';$('dia').setAttribute('d',`M104 ${y}Q210 ${c} 316 ${y}`);$('liq').setAttribute('d',`M104 ${y}Q210 ${c} 316 ${y}V270H104Z`)}
+$('lvl').oninput=lvl;lvl();
+// steppers
+function stepper(k,steps,paint){let n=0;const box=$(k);box.style.gridTemplateColumns=`repeat(${steps.length},minmax(0,1fr))`;
+const go=i=>{n=Math.max(0,Math.min(steps.length-1,i));[...box.children].forEach((b,j)=>{b.classList.toggle('on',j<=n);b.classList.toggle('now',j===n);b.setAttribute('aria-current',j===n?'step':'false')});$(k+'t').textContent=(n+1)+'. '+steps[n][0];$(k+'d').textContent=steps[n][1];$(k+'p').disabled=n===0;$(k+'n').disabled=n===steps.length-1;paint(n)};
+steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1)+': '+s[0]);b.onclick=()=>go(i);box.appendChild(b)});$(k+'p').onclick=()=>go(n-1);$(k+'n').onclick=()=>go(n+1);go(0)}
+const o=(id,v)=>$(id).style.opacity=v?1:0,tf=(id,t,g)=>{$(id).style.transform=t;if(g)$(id).style.transformOrigin=g};
+stepper('s2',[['Launch folded','Solar panels and arm are folded flat against the body, inside the rocket’s nose cone. Both tanks are full, and the fuel valves are locked shut.'],['Separate and open the solar panels','Springs push the tanker off the rocket. The panels open first, because the heaters that stop hydrazine freezing need power.'],['Unfold the antenna and arm','The dish points at Earth. The robot arm unlatches and practises every move it will need, with the tanker still close to home.'],['Cruise for about 100 days','NASA’s Origins telescope study expected a servicer to take roughly this long to reach L2. Small burns correct the path on the way.'],['Join Webb’s orbit','The tanker enters the same wide loop around L2 and stops several kilometres away, on the sunlit side.'],['Move in by hold points','It steps closer, stopping each time for checks. Cameras photograph the ring and the valve covers before anyone approves contact.']],n=>{
+o('d-fair',n===0);tf('d-l',n<1?'scaleX(.05)':'none','198px 125px');tf('d-r',n<1?'scaleX(.05)':'none','282px 125px');tf('d-arm',n<2?'scale(.1)':'none','225px 92px');tf('d-dish',n<2?'scale(.1)':'none','278px 92px');
+o('d-earth',n>0&&n<4);o('d-webb',n>2);o('d-path',n===3);tf('d-t',['none','none','none','translate(20px,26px) scale(.5)','translate(150px,90px) scale(.5)','translate(187px,30px) scale(.4)'][n],'240px 125px')});
+stepper('s3',[['Line up','The tanker uses the decals to match Webb’s position and slow turn. Webb then stops its own thrusters so the two do not fight each other.'],['Grip the ring','It closes at a few centimetres per second or less, and three posts meet the launch ring.'],['Lock together','Clamps tighten so the two craft move as one. The tanker takes over steering and keeps the sunshield facing the Sun.'],['Uncover the valves','The arm folds back the insulation, cuts the lock wire and unscrews the cap. This is the hardest step, because nothing here was made for a robot.'],['Seal and leak test','The refuelling tool seals onto the hydrazine valve. Helium gas checks the joint before any fuel moves.'],['Transfer hydrazine','Gas pressure or a pump moves it slowly. Orbital Express proved both methods in 2007. The fuel line is then purged with gas.'],['Transfer oxidiser','A separate hose and tool, with a different shape, fills the N₂O₄ tank. The two liquids never share a line.'],['Close and back away','The quick-connect stays on the valve, so the next visit is easier. The tanker corrects any drift it caused, lets go and leaves slowly.']],n=>{
+tf('c-t',`translateY(${[76,0,0,0,0,0,0,60][n]}px)`);o('c-cov',n<3);o('c-h1',n===4||n===5);o('c-h2',n===6);$('sc3').classList.toggle('go',n===5||n===6)});
+// push calculator. Webb taken as 6,050 kg
+function push(){const m=+$('tm').value,v=+$('tv').value,d=m*v/(m+6050);$('tmo').textContent=m.toLocaleString('en')+' kg';$('tvo').textContent=v+' cm/s';$('tr').innerHTML=`<b>Webb gets a push of ${d.toFixed(2)} cm/s.</b> An average early orbit burn was 7.8 cm/s, so this is ${Math.round(d/7.8*100)}% of one. `+(d<2?'That is below the 2 cm/s accuracy to which Webb’s speed has to be known.':'That is above the 2 cm/s accuracy to which Webb’s speed has to be known, so slow down.')}
+$('tm').oninput=$('tv').oninput=push;push();
+// life: manuscript Eq. (3). refill: rocket equation, 288.5 s, 0.14 kg/yr of unloading
+function life(){const r=+$('rk').value,f=+$('rf').value/100,T=(109.8-24.29-.7)*(1-f)/r;$('rko').textContent=r.toFixed(1)+' m/s';$('rfo').textContent=$('rf').value+'%';$('rl').textContent=T.toFixed(1)+' years, until about '+Math.floor(2022.07+T);$('rn').textContent=r===2.5?'2.5 m/s a year is NASA’s budget figure.':r<2?'Close to the 2025 report if its 67% figure is read as a rate, which is our interpretation.':r>4.2?'At this rate Webb falls short of 20 years.':'Counted from the last course correction in January 2022.'}
+$('rk').oninput=$('rf').oninput=life;life();
+function fill(){const y=+$('ya').value,x=+$('mx').value,m=6050*(1-Math.exp(-2.5*y/(288.5*9.80665))),h=m/(1+x)+.14*y,ox=m*x/(1+x);$('yao').textContent=y;$('mxo').textContent=x.toFixed(2);$('yl').textContent=`${Math.round(h)} kg hydrazine + ${Math.round(ox)} kg N₂O₄`;$('yn').textContent=(h>168||ox>133?'More than Webb’s tanks held at launch. ':'Fits inside Webb’s launch load of 168 kg and 133 kg. ')+'Assumes 2.5 m/s a year and empty tanks to fill.'}
+$('ya').oninput=$('mx').oninput=fill;fill();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
