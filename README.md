@@ -1,6 +1,6 @@
 # Webb, Refuelled
 
-A website that explains the James Webb Space Telescope to beginners, and a student concept for refuelling it.
+The James Webb Space Telescope explained for beginners in 15 lessons and 3D, plus a student concept for refuelling it with a robot tanker.
 
 By Rudraksha Singh Rathore, Vellore Institute of Technology. Claude, an AI assistant, wrote much of the code and helped with the text.
 
