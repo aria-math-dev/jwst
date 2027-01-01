@@ -76,6 +76,12 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
   </div>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+// say so when the 3D scene cannot start, instead of "Loading" forever
+{const $=i=>document.getElementById(i),wait=$('title').textContent,fail=(h,p)=>{if($('title').textContent!==wait)return;$('title').textContent=h;$('what').textContent=p;for(const e of document.querySelectorAll('button,input')){e.disabled=true;e.style.opacity=.35}};
+const c=document.createElement('canvas');if(!c.getContext('webgl2')&&!c.getContext('webgl'))fail('3D graphics are off in this browser','Turn on hardware acceleration in the browser’s settings, or open this page on another device.');
+const broke=e=>{if(!e.target||e.target===window||e.target.tagName==='SCRIPT')fail('The 3D model could not load','Check your connection, then reload the page.')};addEventListener('error',broke,true);addEventListener('unhandledrejection',broke)}
+</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
