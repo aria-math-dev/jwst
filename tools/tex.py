@@ -5,7 +5,8 @@ import numpy as np
 from PIL import Image
 
 E = str(Path(os.environ["TEXTURE_ASSET_DIR"]).expanduser()) + os.sep
-OUT = str(Path(os.environ.get("TEXTURE_OUTPUT_DIR", Path(__file__).resolve().parents[1] / "site")).expanduser()) + os.sep
+SITE = Path(__file__).resolve().parents[1] / "site"
+OUT = str(Path(os.environ.get("TEXTURE_OUTPUT_DIR", SITE)).expanduser()) + os.sep
 Path(OUT).mkdir(parents=True, exist_ok=True)
 Image.open(E + "img/earth-blue-marble.jpg").save(OUT + "earth.webp", quality=82)
 c = Image.open(E + "clouds/clouds.png").convert("RGBA")

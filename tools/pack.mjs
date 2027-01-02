@@ -349,5 +349,8 @@ const head = {
   parts: parts.map(q => [q.g, q.m, q.c, q.i.length]),
   data: gzipSync(B, { level: 9 }).toString('base64'),
 };
-writeFileSync(process.env.WEBB_MODEL_OUTPUT ?? new URL('../site/webb.json', import.meta.url), JSON.stringify(head));
+writeFileSync(
+  process.env.WEBB_MODEL_OUTPUT ?? new URL('../site/webb.json', import.meta.url),
+  JSON.stringify(head),
+);
 console.log('parts', parts.length, 'tris', T, 'raw', B.length, 'file', JSON.stringify(head).length);
