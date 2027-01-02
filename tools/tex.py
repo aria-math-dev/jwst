@@ -1,8 +1,12 @@
+import os
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 
-E = "/home/claude/assets/npm/package/example/"
-OUT = "/home/claude/webb/"
+E = str(Path(os.environ["TEXTURE_ASSET_DIR"]).expanduser()) + os.sep
+OUT = str(Path(os.environ.get("TEXTURE_OUTPUT_DIR", Path(__file__).resolve().parents[1] / "site")).expanduser()) + os.sep
+Path(OUT).mkdir(parents=True, exist_ok=True)
 Image.open(E + "img/earth-blue-marble.jpg").save(OUT + "earth.jpg", quality=86)
 c = Image.open(E + "clouds/clouds.png").convert("RGBA")
 a = np.asarray(c).astype(float)
