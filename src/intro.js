@@ -9,7 +9,7 @@ box.style.cssText='position:fixed;inset:0;z-index:9999;background:radial-gradien
 box.innerHTML='<canvas aria-hidden="true" style="display:block;width:100%;height:100%"></canvas><button type="button" style="position:absolute;right:18px;bottom:18px;background:none;color:#dfe9f6;border:1px solid #ffffff55;border-radius:99px;padding:9px 20px;font:600 14px sans-serif;cursor:pointer">Skip</button>';
 box.tabIndex=-1;box.style.outline='none';document.body.appendChild(box);
 const root=document.documentElement,before=root.style.overflow;root.style.overflow='hidden';
-const cv=box.firstChild,c=cv.getContext('2d');let W,H,dots=[],start=0,done=false;
+const cv=box.firstChild,c=cv.getContext('2d');let W,H,dots=[],start=0,was=0,done=false;
 const line=(pts,col=EDGE,w=1.5,close,fill)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(col){c.strokeStyle=col;c.lineWidth=w;c.stroke()}};
 const hex=r=>[0,1,2,3,4,5].map(i=>[r*Math.cos(i*Math.PI/3),r*Math.sin(i*Math.PI/3)]);
 const dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
@@ -45,7 +45,7 @@ c.fillText('Could we refuel the Webb telescope?',W/2,H*.54+Math.min(W*(W<700?.86
 };
 const close=()=>{if(done)return;done=true;root.style.overflow=before;box.style.opacity=0;box.style.pointerEvents='none';removeEventListener('keydown',key);removeEventListener('resize',place);setTimeout(()=>box.remove(),650)};
 const key=e=>{if(e.key==='Escape')close()};
-const tick=now=>{if(done)return;start=start||now;const t=(now-start)/LEN;draw(Math.min(t,1));if(t>1.12)close();else requestAnimationFrame(tick)};
+const tick=now=>{if(done)return;start=start||now;const t=(now-start)/LEN;if(typeof SFX!=='undefined')SFX.step('intro',was,t);was=t;draw(Math.min(t,1));if(t>1.12)close();else requestAnimationFrame(tick)};
 box.lastChild.onclick=close;addEventListener('keydown',key);addEventListener('resize',place);
 place();box.focus({preventScroll:true});requestAnimationFrame(tick);
 };
