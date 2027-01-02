@@ -14,7 +14,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A student concept for refuelling the James Webb Space Telescope, with a full course on how Webb works. The home screen is the telescope&#39;s gold hexagon mirror on a blue grid, where each of 19 panels opens a lesson. A scrolling diagram follows one particle of light through the telescope. Engraved gold cards group 15 beginner lessons into chapters, plus four pages on the tanker with 3D docking and a mass, fuel and cost estimate. NASA&#39;s 3D model of Webb unfolds step by step. Lessons have diagrams, sliders and quick checks. A searchable research paper library has summaries and ten step-by-step paper guides with key terms, worked examples and short Python code.">
 <link href="lib/fonts/fonts.css" rel="stylesheet">
 <script>{
   let v;
@@ -4270,7 +4269,7 @@ tanker moves: 7.1 kg</pre></details></div>
 <li><a href="https://science.nasa.gov/mission/webb/fact-sheet" target="_blank" rel="noopener">NASA: Webb fact sheet</a></li>
 <li><a href="https://appel.nasa.gov/2021/11/24/webbs-deployments-most-complex-ever-attempted/" target="_blank" rel="noopener">NASA APPEL: Webb's deployments</a></li>
 </ul>
-<p style="margin-top:28px;font-size:14px">By Rudraksha Singh Rathore, Vellore Institute of Technology. The manuscript on propellant life is written with a co-author. Claude, an AI assistant, wrote much of the code and helped with the text. Independent educational page, not affiliated with NASA, ESA, CSA, Real Engineering or TrenTorch. Flat diagrams are not to scale. The 3D scenes show NASA’s model at true size, with our own tanker concept beside it.</p><p><button type="button" class="round" id="replay">Replay intro</button></p></div></section>
+<p style="margin-top:28px;font-size:14px">By Rudraksha Singh Rathore, Vellore Institute of Technology. The manuscript on propellant life is written with a co-author. Independent educational page, not affiliated with NASA, ESA, CSA, Real Engineering or TrenTorch. Flat diagrams are not to scale. The 3D scenes show NASA’s model at true size, with our own tanker concept beside it.</p><p><button type="button" class="round" id="replay">Replay intro</button></p></div></section>
 </main>
 <script src="lib/three.min.js"></script>
 <script src="lib/js/controls/OrbitControls.js"></script>
@@ -10512,64 +10511,6 @@ scene(
 }
 // Everything is loaded: open the page named in the address.
 route(true);
-</script>
-<script type="module">
-// Puts sliders and ticks back after the page is updated while open as a Claude artifact. Does nothing elsewhere.
-const h = self.claude?.hot,
-  $ = i => document.getElementById(i),
-  v = e => (/checkbox|radio/.test(e.type) ? e.checked : e.value),
-  was = {},
-  t = {},
-  L = new Promise(r => addEventListener('DOMContentLoaded', r)).then(() =>
-    document.querySelectorAll('input,textarea,select').forEach(e => {
-      if (
-        /^[cr]|-o/.test(e.type) ||
-        !/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(
-          [
-            '',
-            e.type,
-            e.id,
-            e.name,
-            e.autocomplete,
-            e.ariaLabel,
-            e.placeholder,
-            e.labels?.[0]?.textContent,
-            '',
-          ]
-            .join()
-            .replace(/[A-Z]+/g, c => ' ' + c),
-        )
-      )
-        was[e.id] = v(e);
-    }),
-  );
-let n = 0;
-for (const x of ['keydown', 'pointerdown']) addEventListener(x, e => e.isTrusted && (n = 0), true);
-addEventListener(
-  'input',
-  e => {
-    t[e.target.id] = 1;
-    h?.snapshot(() => ({
-      _: Object.keys(t)
-        .filter(i => i in was && $(i))
-        .map(i => [i, was[i], v($(i))]),
-      n: n + 1,
-    }));
-  },
-  true,
-);
-h?.ready(async d => {
-  await L;
-  if ((n = d.n | 0) < 9)
-    d._?.forEach(([i, a, b]) => {
-      const e = $(i),
-        c = e && v(e);
-      if (e && was[i] === a && c !== b)
-        if (b === !!b) e.click();
-        else if (((e.value = b), e.value !== b)) e.value = c;
-        else for (const x of ['input', 'change']) e.dispatchEvent(new Event(x, { bubbles: true }));
-    });
-});
 </script>
 <script>
 {
