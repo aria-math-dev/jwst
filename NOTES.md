@@ -1,6 +1,6 @@
 # Working notes
 
-## Before asking an AI for a change
+## Before making a change
 
 1. One job per message.
 2. Say what "done" looks like. Example: "Done means the label fits on a phone."
