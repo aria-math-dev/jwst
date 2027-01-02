@@ -1,0 +1,105 @@
+# Lesson 4: Destination and orbit
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "orbit"
+panel = "Orbit"
+title = "Destination and orbit"
+headline = "Parked around L2"
+subtitle = "Sun, Earth and Moon all stay behind the shield."
+summary = "Where Webb lives, why it was sent there, and what it costs to stay."
+picture_it = "Picture two runners on a circular track. The one on the outside normally falls behind. At L2, Earth's pull gives the outside runner just enough help to keep up."
+question = "Why is L2 better than L1 for Webb?"
+answer = "At L2 the Sun, Earth and Moon are all in the same direction, so a single sunshield can block all of them."
+
+[common_mixup]
+wrong = "L2 is a place where gravity is zero."
+right = "Gravity still pulls there. The Sun and Earth together pull just enough to keep Webb in step with Earth."
+
+[photo]
+caption = "The last view of Webb, from a camera on its rocket. It was on its way to L2."
+credit = "NASA, ESA"
+
+[at_a_glance]
+title = "the five points"
+columns = ["Point", "Where it is", "Who uses it"]
+rows = [
+  ["L1", "Between Earth and the Sun", "Spacecraft that watch the Sun"],
+  ["L2", "Beyond Earth, away from the Sun", "Webb, Euclid and Roman"],
+  ["L3", "Behind the Sun", "Nobody"],
+  [
+  "L4 and L5",
+  "On Earth’s path, ahead of it and behind it",
+  "Jupiter’s own pair holds thousands of asteroids",
+],
+]
+
+[then_and_now]
+film_second = 244
+film_said = "Lagrange points are like parking spots, where a craft sits quite steadily."
+we_know_now = "That is only half true. At L2 a small drift keeps growing, so Webb has to correct it. In practice it burns fuel only about every six weeks."
+link_text = "Webb user guide"
+link = "https://jwst-docs.stsci.edu/jwst-observatory-characteristics/jwst-orbit"
+
+[[numbers]]
+value = "1.5 million km"
+text = "from Earth, four times as far as the Moon"
+
+[[numbers]]
+value = "6 months"
+text = "for one loop around L2"
+
+[[numbers]]
+value = "1.5 m/s"
+text = "speed change of the last burn, a brisk walk"
+
+[[numbers]]
+value = "297 seconds"
+text = "how long that burn lasted"
+
+[[points]]
+title = "What a Lagrange point is"
+text = "At five places near the Sun and Earth, the pull of both bodies lets a small craft keep pace with Earth using little fuel. They are called L1 to L5."
+
+[[points]]
+title = "Why L2 and not L1"
+text = "L1 sits between the Sun and Earth, which suits Sun-watchers. At L2, 1.5 million km beyond Earth, the Sun, Earth and Moon are all on one side, so one shield blocks all three."
+
+[[points]]
+title = "A loop, not a fixed spot"
+text = "Webb circles around L2 in a wide loop. That keeps it out of Earth's shadow, so its solar panel always has light and its temperature stays steady."
+
+[[points]]
+title = "Keeping station"
+text = "L2 is unstable, so small errors grow. Webb makes small correction burns. They were planned about every three weeks and now come about every six."
+
+[[points]]
+title = "Staying in touch"
+text = "Seen from L2, Earth is always on the same side. So one antenna can keep pointing home. A radio signal takes about 5 seconds to cross the gap."
+
+[[go_deeper]]
+title = "How can you orbit nothing?"
+text = "There is no object at L2. Webb is pulled back toward the line between the Sun and Earth by Earth’s gravity. With a sideways push, that pull bends its path into a loop. The loop goes around an empty point."
+
+[[go_deeper]]
+title = "A loop wider than the Moon’s orbit"
+text = "Webb’s distance from L2 changes between about 250,000 and 832,000 km. The Moon is about 400,000 km from us. A wide loop is easier to enter, and it keeps Webb out of Earth’s shadow, so its solar panel always has light."
+
+[[go_deeper]]
+title = "Five special points"
+text = "Every pair of large bodies has five Lagrange points. L1, L2 and L3 are like the middle of a saddle: you roll off. L4 and L5 can hold things for a very long time. Jupiter has collected thousands of asteroids there."
+
+[[go_deeper]]
+title = "Worked out on paper"
+text = "Leonhard Euler found the first three points in the 1700s and Joseph-Louis Lagrange added the other two in 1772. Nobody could use them for two hundred years."
+
+[[words]]
+word = "Gravity"
+meaning = "The pull between all things that have mass."
+
+[[words]]
+word = "L2"
+meaning = "A point 1.5 million km from Earth, on the side away from the Sun."
+
+[[words]]
+word = "Station-keeping"
+meaning = "Small burns that stop Webb from drifting away."

@@ -1,0 +1,9 @@
+{% import "ui.html" as ui %}
+<section id="q2" class="t">{{ ui.back() }}<div class="wrap" style="padding-top:24px">{{ ui.lead("Question 2", "Deployment", "How is it deployed in space?", "Fold it, open it near Earth, then go.", ui.plate("q2", "silver")) }}
+<div class="sim m3" id="ship3"></div>{% include "refuelling/scene-note.html" %}
+<p>The tanker unfolds while it is still close to home. If a solar panel or an arm jams, the mission stops there, and Webb is never at risk.</p>
+<h3 class="sub">Why the sunlit side</h3>
+<p>Webb's tanks, valves and rocket ring are on the warm side of the sunshield. The mirror side sits near minus 233 °C, and anything warm or dirty there could spoil it. The tanker must also stay small enough, and close enough to the middle, that it never bounces sunlight past the shield.</p>
+{{ papers_behind("q2") }}
+
+{{ ui.next_links("topic") }}</div></section>

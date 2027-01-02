@@ -1,0 +1,101 @@
+# Lesson 10: Active cooling system
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "cooling"
+panel = "Cooling"
+title = "Active cooling system"
+headline = "A fridge that runs on sound"
+subtitle = "One instrument has to be below 7 K."
+summary = "How helium and pressure waves cool a detector to within 7 degrees of absolute zero."
+picture_it = "Use a bicycle pump and it gets warm, because squeezed air heats up. Let air out of a tyre and it feels cold. Webb's cooler does both again and again and throws the warm part away."
+question = "Why are there two pistons facing each other?"
+answer = "Their movements cancel out, so the cooler does not shake the telescope."
+
+[common_mixup]
+wrong = "Space is already cold enough for every camera."
+right = "Most of Webb is near 40 K, but one instrument needs to be below 7 K, so it has its own fridge."
+
+[photo]
+caption = "The cooler for Webb’s coldest instrument, after testing in 2016."
+credit = "NASA/JPL-Caltech"
+
+[at_a_glance]
+title = "steps toward zero"
+columns = ["Step", "Kelvin", "Celsius"]
+rows = [
+  ["MIRI in the shade of the shield", "about 90 K", "−183 °C"],
+  ["First helium loop", "about 15 K", "−258 °C"],
+  ["After the narrow opening", "6.4 K", "−267 °C"],
+  ["Absolute zero, the coldest possible", "0 K", "−273 °C"],
+]
+
+[then_and_now]
+film_second = 827
+film_said = "A cooler that cost 150 million dollars would bring MIRI below 7 K."
+we_know_now = "On 7 April 2022 it did. MIRI reached 6.4 K, just 6.4 degrees above the coldest temperature possible."
+link_text = "NASA JPL, April 2022"
+link = "https://www.jpl.nasa.gov/news/webb-telescopes-coldest-instrument-reaches-operating-temperature/"
+
+[[numbers]]
+value = "below 7 K"
+text = "where MIRI works, about −266 °C"
+
+[[numbers]]
+value = "2"
+text = "pistons moving in opposite directions"
+
+[[numbers]]
+value = "2,000 W"
+text = "all the power Webb has, for everything"
+
+[[numbers]]
+value = "0"
+text = "gas used up, because the loop is sealed"
+
+[[points]]
+title = "Why one part needs more"
+text = "The shield cools most of Webb to about 40 K. The mid-infrared instrument, MIRI, sees longer wavelengths and has to be below 7 K, or about minus 266 °C. So it gets its own machine, a cryocooler."
+
+[[points]]
+title = "Cooling with sound"
+text = "Sound is a pressure wave. Squeezed gas heats up and expanding gas cools down. The cooler takes heat away at the squeezed end each time, so the other end gets colder."
+
+[[points]]
+title = "No shaking"
+text = "Two pistons face each other and move in opposite directions, so their vibration cancels. Any shaking would blur the pictures."
+
+[[points]]
+title = "A sealed loop"
+text = "The same helium goes round for years, so nothing runs out. Older telescopes carried a tank of liquid helium instead. When it had boiled away, their coldest cameras stopped."
+
+[[points]]
+title = "The last big drop"
+text = "The first loop of helium brings MIRI to about 15 K. Then valves push the helium through a narrow opening. It expands on the other side and falls to about 6 K. It then cools a palm-sized copper block on the back of MIRI’s detectors."
+
+[[go_deeper]]
+title = "A standing wave of sound"
+text = "In a closed tube, sound squeezes and stretches the gas many times a second. Squeezed gas is hot, so a metal part at the warm end lets that heat out. The gas then slips through a porous block, which soaks up its leftover warmth. At the far end it stretches, turns cold and draws in heat there. On the way back it picks its warmth up again."
+
+[[go_deeper]]
+title = "The hot end is far away"
+text = "The pumps sit in the spacecraft on the warm side. Only thin pipes carry the cold helium up to MIRI, so the warm machinery stays away from the mirror."
+
+[[go_deeper]]
+title = "The coldest job is the hardest to shake-proof"
+text = "Any shaking would smear pictures of things billions of light-years away. So the two pistons always mirror each other."
+
+[[go_deeper]]
+title = "The pinch point"
+text = "Near 15 K the cooler is at its weakest, and it has to switch from one way of cooling to another. The team practised the valve steps many times. In April 2022 Webb passed this point and reached 6.4 K."
+
+[[words]]
+word = "Kelvin (K)"
+meaning = "A temperature scale that starts at the coldest possible point. 0 K is minus 273 °C."
+
+[[words]]
+word = "Helium"
+meaning = "A light gas that stays a gas even when it is extremely cold."
+
+[[words]]
+word = "Detector"
+meaning = "The chip that records the light, like the sensor in a phone camera."

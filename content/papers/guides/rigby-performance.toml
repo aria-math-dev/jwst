@@ -1,0 +1,95 @@
+# Step-by-step guide to one paper: The Science Performance of JWST as Characterized in Commissioning
+
+id = "rigby-performance"
+chapter = "arch"
+key = "2207.05632"
+icon = "future"
+caption = "Better than promised"
+topics = ["webb", "meteoroids", "propulsion", "stability", "need"]
+made_from = "Full text read in part"
+lead = "The report card after six months of testing in space. Almost everything beat the plan."
+know_first = ["diffraction limited", "wavefront error", "single point failure", "station-keeping"]
+code = '''
+def sharp_from(error_nm):          # shortest sharp wavelength, micrometres
+    return 14 * error_nm / 1000
+
+for name, nm in [("required", 150), ("correct at", 80), ("achieved", 70)]:
+    print(f"{name:11} {nm:3} nm -> sharp from {sharp_from(nm):.2f} um")
+
+print("hits per month:", round(25 / (307 / 30.44), 1))'''
+
+[example]
+title = "From error to sharpness"
+steps = [
+  "A telescope counts as sharp when its wavefront error is below the colour's wavelength divided by 14.",
+  "At 150 nm: 14 × 150 = 2,100 nm, so sharp from about 2 micrometres.",
+  "At 80 nm, the level that triggers a correction: 14 × 80 = 1,120 nm, so sharp from 1.1 micrometres. That matches the paper.",
+]
+
+[[sections]]
+title = "The verdict"
+where = "Abstract"
+short = "Webb can do what it was built for, and usually faster than expected."
+paragraphs = [
+  "The paper compares Webb in space with what was promised before launch. All 17 ways of using its instruments were approved.",
+]
+
+[[sections]]
+title = "How long will it last?"
+where = "Sections 2.2 and 2.3"
+short = "Fuel is not the likely limit. Nobody knows yet what is."
+paragraphs = [
+  "There is fuel for more than 20 years. The authors give four reasons: an accurate launch, a good launch day, three accurate course corrections, and tanks filled to the top with spare mass.",
+  "Fuel has two jobs: [[station-keeping]] burns use both liquids, and clearing the wheels uses hydrazine only.",
+  "The largest unknown is slow damage to the mirror from tiny impacts.",
+]
+
+[[sections]]
+title = "What can still break"
+where = "Section 2.7"
+short = "Most of the scary parts are behind it."
+paragraphs = [
+  "Of the 344 [[single point failure]]s at launch, only 49 remained after unfolding. Most space missions share those, such as having one set of fuel tanks.",
+]
+
+[[sections]]
+title = "Sharper than required"
+where = "Section 4"
+short = "The mirror is about twice as accurate as it had to be."
+paragraphs = [
+  "The requirement was a [[wavefront error]] of 150 nanometres. Webb reached 65 to 70 in its main camera.",
+  "That makes it [[diffraction limited]] at 1.1 micrometres instead of 2.",
+]
+
+[[sections]]
+title = "Impacts"
+where = "Section 4.7"
+short = "Small hits are normal. One was not."
+paragraphs = [
+  "From 11 March 2022 to 12 January 2023, 25 hits left marks that could be measured.",
+  "A hit in May 2022 on segment C3 raised the best possible error from about 50 to 59 nanometres. The effect on the whole telescope was small.",
+]
+
+[[uses]]
+part = "Section 2.2"
+covers = "Fuel left"
+explains = "The fuel life slider"
+page = "need"
+
+[[uses]]
+part = "Section 2.3"
+covers = "What may end the mission"
+explains = "Long-term mirror damage"
+page = "meteoroids"
+
+[[uses]]
+part = "Section 3"
+covers = "Pointing"
+explains = "Guide stars and steering"
+page = "stability"
+
+[[uses]]
+part = "Section 4"
+covers = "Image quality"
+explains = "Alignment of the segments"
+page = "calibration"

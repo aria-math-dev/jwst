@@ -1,0 +1,117 @@
+# Lesson 1: The James Webb telescope
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "webb"
+panel = "Webb"
+title = "The James Webb telescope"
+headline = "A telescope built to see the first stars"
+subtitle = "Old light arrives stretched into infrared."
+summary = "Why light from the early universe is invisible to our eyes, and what Webb looks for."
+picture_it = "Think of an old letter that took years to arrive. When you open it, you read about the past. Starlight is like that: when it reaches us, it shows the star as it was when the light left."
+question = "Why can't an ordinary visible-light telescope see the first galaxies?"
+answer = "Their light has been stretched out of the visible range and into infrared by the expansion of space."
+
+[common_mixup]
+wrong = "Webb looks at things happening now, far away."
+right = "It sees them as they were long ago. The farther it looks, the older the light."
+
+[photo]
+caption = "Webb’s first deep field. Nearly every dot without spikes is a whole galaxy."
+credit = "NASA, ESA, CSA, STScI"
+
+[at_a_glance]
+title = "the four instruments"
+columns = ["Instrument", "Think of it as", "What it does"]
+rows = [
+  [
+  "NIRCam",
+  "The main camera",
+  "Takes pictures in near infrared. It was also used to line up the mirrors.",
+],
+  [
+  "NIRSpec",
+  "A machine with 250,000 tiny doors",
+  "Opens doors only for chosen objects and splits their light into colours, for many at once.",
+],
+  [
+  "NIRISS and the guide sensor",
+  "The steady eye",
+  "Keeps Webb locked on a star, and can split the light of everything in view.",
+],
+  [
+  "MIRI",
+  "The heat camera",
+  "Sees the longest waves, from cool dust. It has to be colder than all the others.",
+],
+]
+
+[then_and_now]
+film_second = 96
+film_said = "Webb would give us our first detailed look at the early universe."
+we_know_now = "It has. The farthest galaxy confirmed so far, called MoM-z14, is one of its finds. We see it as it was only 280 million years after the Big Bang."
+link_text = "Space.com, December 2026"
+link = "https://www.space.com/astronomy/the-top-10-astronomical-discoveries-of-2026"
+
+[[numbers]]
+value = "13.5 billion years"
+text = "how long the oldest light has travelled"
+
+[[numbers]]
+value = "0.6 to 28 µm"
+text = "the light it sees, from red to far beyond"
+
+[[numbers]]
+value = "4"
+text = "science instruments"
+
+[[numbers]]
+value = "100 times"
+text = "more powerful than Hubble, NASA’s goal"
+
+[[points]]
+title = "The first light"
+text = "The early universe was filled with a fog of hydrogen gas. The first bright stars burned through it. Some of that light has been travelling for about 13.5 billion years and is only now reaching us."
+
+[[points]]
+title = "Why it has to be infrared"
+text = "Space has expanded while that light was travelling, and the light stretched with it. What left as ultraviolet or visible light arrives as infrared, which our eyes cannot see. Webb is built for it."
+
+[[points]]
+title = "Looking far is looking back"
+text = "Light takes time to cross space. We see the Sun as it was 8 minutes ago, and a distant galaxy as it was billions of years ago. A telescope that sees farther also sees earlier."
+
+[[points]]
+title = "What Webb studies"
+text = "The first galaxies, stars and planets forming inside dust clouds, the air of planets around other stars, and objects in our own solar system."
+
+[[points]]
+title = "It also watches the neighbours"
+text = "Webb also studies planets and moons close to home. One is Titan, Saturn’s largest moon, where it follows changes in the thick, hazy air."
+
+[[go_deeper]]
+title = "A telescope is a time machine"
+text = "Light from the Andromeda galaxy takes about 2.5 million years to reach us. So we see it as it was before modern humans existed."
+
+[[go_deeper]]
+title = "Seeing through dust"
+text = "Stars form inside thick clouds of dust. Visible light is blocked by the grains. Infrared has longer waves that slip past them, so Webb can look inside."
+
+[[go_deeper]]
+title = "Reading the air of another planet"
+text = "When a planet passes in front of its star, a little starlight shines through its air. Each gas removes its own colours. The missing colours show Webb which gases are there."
+
+[[go_deeper]]
+title = "Why the pictures have colours"
+text = "Infrared has no colour for our eyes. Scientists give the shortest waves blue and the longest waves red. The shapes are real, and the colours are a translation."
+
+[[words]]
+word = "Infrared"
+meaning = "Light with longer waves than red. We cannot see it, but we can feel strong infrared as heat."
+
+[[words]]
+word = "Galaxy"
+meaning = "A huge group of stars held together by gravity."
+
+[[words]]
+word = "Light-year"
+meaning = "How far light travels in a year: about 9.5 trillion km."

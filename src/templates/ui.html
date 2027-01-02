@@ -1,0 +1,50 @@
+{# Small pieces that several pages share. #}
+
+{% macro back(text="All panels", to="top", extra="") -%}
+<div class="wrap {{ extra }}crumb"><a href="#{{ to }}">{{ text }}</a></div>
+{%- endmacro %}
+
+{% macro engraving(id) -%}
+<use href="#a-{{ id }}" x="-92" y="-82" width="184" height="128"/>
+{%- endmacro %}
+
+{# An engraved metal plate. metal: gold, silver or quiet. #}
+{% macro plate(id, metal) -%}
+<span class="plate {{ metal }}" aria-hidden="true"><svg viewBox="-92 -82 184 128" preserveAspectRatio="xMidYMid slice">{{ engraving(id) }}</svg></span>
+{%- endmacro %}
+
+{% macro photo(id, photo) -%}
+<figure><img src="photos/{{ id }}.jpg" alt="" loading="lazy" width="1120" height="770"><figcaption>{{ photo.caption }} <span>Photo: {{ photo.credit }}</span></figcaption></figure>
+{%- endmacro %}
+
+{# The top of a page: a small label, the title, one line of text and a picture. #}
+{% macro lead(label, kind, title, text, picture) -%}
+<div class="led"><div><p class="k"><b>{{ label }}</b>{{ kind }}</p><h2 tabindex="-1">{{ title }}</h2><p class="it">{{ text }}</p></div>{{ picture }}</div>
+{%- endmacro %}
+
+{# Webb's 19 panels as a tiny map that lights up as pages are opened. #}
+{% macro mini_mirror(panels, links=false) -%}
+<svg class="mm" viewBox="-40 -44 80 88" aria-hidden="true">
+{%- for p in panels -%}
+{% if links %}<a href="#{{ p.id }}" tabindex="-1">{% endif %}<polygon data-i="{{ p.id }}" points="{{ p.mini }}"/>{% if links %}</a>{% endif %}
+{%- endfor -%}
+</svg>
+{%- endmacro %}
+
+{% macro card(page, label, metal, big=false, highlights=[]) -%}
+<a class="lc{{ " top1" if big }}" href="#{{ page.id }}">{{ plate(page.id, metal) }}<span class="lt"><small>{{ label }}</small><b>{{ page.title }}</b><span>{{ page.summary }}</span>
+{%- if big %}<em>{{ highlights | join(". ") }}</em>{% endif %}</span></a>
+{%- endmacro %}
+
+{# One big card with a column of small ones, or a pair of big ones. #}
+{% macro chapter(title, text, cards) -%}
+<div class="chap"><div class="ct"><h2>{{ title }}</h2><p>{{ text }}</p></div>
+{%- if cards | length > 2 %}<div class="lcs">{{ cards[0] }}<div class="rows">{{ cards[1:] | join }}</div></div>
+{%- else %}<div class="lcs pair">{{ cards | join }}</div>
+{%- endif %}</div>
+{%- endmacro %}
+
+{# Filled in by js/topics.js with the page before and the page after. #}
+{% macro next_links(kind) -%}
+<nav class="pn" aria-label="Next and previous {{ kind }}"></nav>
+{%- endmacro %}

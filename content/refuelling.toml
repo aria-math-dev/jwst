@@ -1,0 +1,34 @@
+# The five pages of the refuelling plan, as their cards show them.
+# The pages themselves are in src/templates/refuelling/.
+
+
+[[pages]]
+id = "build"
+panel = "Tanker"
+title = "The tanker, taken apart"
+summary = "Watch the launch, then see every part of the tanker and what it is made of."
+highlights = ["On the launch pad", "The nose cone opens", "All 26 parts", "What each one is made of"]
+
+[[pages]]
+id = "q1"
+panel = "Tank"
+title = "What material carries the hydrazine?"
+summary = "A titanium tank, a rubber diaphragm and steel pipes that hydrazine leaves alone."
+
+[[pages]]
+id = "q2"
+panel = "Journey"
+title = "How is it deployed in space?"
+summary = "From folded inside a rocket to a stop beside Webb, in seven steps."
+
+[[pages]]
+id = "q3"
+panel = "Docking"
+title = "How does it connect to Webb?"
+summary = "Grip the launch ring, open the fill valve, test for leaks, then pump."
+
+[[pages]]
+id = "need"
+panel = "Fuel needed"
+title = "How much fuel, and when?"
+summary = "Webb's fuel life, the size of a refill, and a first estimate of the tanker."

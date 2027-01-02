@@ -1,0 +1,101 @@
+# Lesson 11: Golden mirror technology
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "mirror"
+panel = "Mirror"
+title = "Golden mirror technology"
+headline = "A bigger bucket for faint light"
+subtitle = "For the faintest targets, about one photon a second."
+summary = "Why the mirror is huge, made of hexagons, built from beryllium and coated in gold."
+picture_it = "Put a cup and a bucket out in the rain. The bucket catches more. A telescope mirror is a bucket for light, and a bigger one can catch fainter light."
+question = "Gold covers the front of the mirror. What gives the mirror its shape?"
+answer = "Beryllium. The gold is only a very thin reflective coat."
+
+[common_mixup]
+wrong = "The mirror is made of solid gold."
+right = "It is beryllium. The gold coat weighs about as much as a golf ball."
+
+[photo]
+caption = "The finished mirror at NASA Goddard. The gold is real."
+credit = "NASA/Chris Gunn"
+
+[at_a_glance]
+title = "Webb and Hubble"
+columns = ["", "Webb", "Hubble"]
+rows = [
+  ["Mirror width", "6.5 m", "2.4 m"],
+  ["Collecting area", "about 25 m²", "about 4.5 m²"],
+  ["Made of", "Gold on beryllium", "Aluminium on glass"],
+  ["Pieces", "18", "1"],
+]
+
+[then_and_now]
+film_second = 1133
+film_said = "Gold is a poor mirror for the lower frequencies of visible light."
+we_know_now = "It is the other way round. Gold is poor at the high frequencies, which are blue and violet. It reflects red, yellow and infrared well. That is why it looks golden."
+link_text = "NASA on Webb’s mirrors"
+link = "https://science.nasa.gov/mission/webb/webbs-mirrors/"
+
+[[numbers]]
+value = "18"
+text = "gold hexagons"
+
+[[numbers]]
+value = "25 m²"
+text = "of light collecting area"
+
+[[numbers]]
+value = "5.5 times"
+text = "the area of Hubble’s mirror"
+
+[[numbers]]
+value = "62%"
+text = "lighter than Hubble’s mirror"
+
+[[points]]
+title = "Why so big"
+text = "Think of light as rain and the mirror as a bucket. A bigger bucket catches more. Webb collects about 5.5 times as much light as Hubble."
+
+[[points]]
+title = "Why hexagons"
+text = "Hexagons fit together with almost no gaps and make a nearly round shape. They also let the two sides fold back for launch. Each piece is 1.32 m from one flat side to the other."
+
+[[points]]
+title = "Why beryllium"
+text = "It is very light and about six times stiffer than steel for its weight. It also keeps its shape when extremely cold."
+
+[[points]]
+title = "Why gold"
+text = "Gold reflects infrared very well and does not tarnish. The coat is about 100 nanometres thick and uses only about 48 g in total. A thin glassy layer on top protects it, because pure gold is soft."
+
+[[points]]
+title = "The small mirror matters too"
+text = "Light from the big mirror goes to a second mirror, 0.74 m wide, held out in front on three long arms. It bulges outward and sends the light back through a hole in the middle of the big mirror."
+
+[[go_deeper]]
+title = "How faint is faint?"
+text = "Imagine a child’s 5 watt night light on the Moon, seen from Earth. Webb looks for things about 20 times fainter than that."
+
+[[go_deeper]]
+title = "Three shapes, eighteen pieces"
+text = "The hexagons are not all identical. There are three slightly different curves, used six times each. Three spare mirrors were enough to cover any loss. The pieces at different distances from the centre need different curves, as in a bowl."
+
+[[go_deeper]]
+title = "Light, but not weak"
+text = "For each square metre, Hubble’s mirror has a mass of about 240 kg. Webb’s target was under 26.5 kg. The back of each piece was cut into thin ribs, like a honeycomb, which took away 92% of the metal. About 20 kg is left, like a packed suitcase."
+
+[[go_deeper]]
+title = "Why gold looks gold"
+text = "Gold is a poor mirror for blue light, which is why it looks yellow. For infrared it is almost perfect."
+
+[[words]]
+word = "Photon"
+meaning = "The smallest possible piece of light."
+
+[[words]]
+word = "Beryllium"
+meaning = "A very light, very stiff metal."
+
+[[words]]
+word = "Hexagon"
+meaning = "A shape with six equal sides. Hexagons fit together without gaps."

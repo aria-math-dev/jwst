@@ -1,0 +1,76 @@
+# Step-by-step guide to one paper: A Year of Wavefront Sensing with JWST in Flight: Cycle 1 Telescope Monitoring and Maintenance Summary
+
+id = "lajoie"
+chapter = "wf"
+key = "2307.11179"
+icon = "calibration"
+caption = "Checked every two days"
+topics = ["calibration", "stability", "meteoroids"]
+made_from = "Full text read in part"
+lead = "A year of checking Webb's mirror every two days. The telescope got steadier, not worse."
+know_first = ["phase retrieval", "tilt event", "tip, tilt and piston", "wavefront error"]
+code = '''
+import math
+
+fixed, limit = 59, 70          # nanometres
+drift = math.sqrt(limit**2 - fixed**2)
+print("allowed drift:", round(drift), "nm")'''
+
+[example]
+title = "How much drift can Webb allow?"
+steps = [
+  "Errors combine like the sides of a right triangle.",
+  "The fixed part that cannot be corrected is about 59 nm (from the performance paper).",
+  "Limit 70 nm: √(70² − 59²) = about 38 nm of drift before a correction is needed.",
+]
+
+[[sections]]
+title = "Measure, compare, decide"
+where = "Section 1"
+short = "Every two days Webb looks at a bright star, slightly out of focus on purpose."
+paragraphs = [
+  "Blurred star images reveal the shape of the mirror through [[phase retrieval]].",
+  "Each segment's error is split into [[tip, tilt and piston]] and compared with a limit. If it is too large, the mirrors are moved.",
+]
+
+[[sections]]
+title = "Small jumps that faded away"
+where = "Section 2.1"
+short = "The structure was still relaxing after it cooled down."
+paragraphs = [
+  "Early on there were several sudden [[tilt event]]s. Large ones then stopped, and small ones became rarer.",
+  "The side wings moved the most.",
+]
+
+[[sections]]
+title = "Twelve corrections in a year"
+where = "Section 2"
+short = "Most were in the first four months."
+paragraphs = [
+  "The limit was tightened from 80 to 70 nanometres during the year.",
+  "From November 2022 the [[wavefront error]] stayed below 70 nanometres about 85% of the time. Corrections are now one to two months apart.",
+]
+
+[[sections]]
+title = "Impacts in the first year"
+where = "Section 2"
+short = "They had almost no effect on science."
+paragraphs = ["The hits seen that year matched what was expected before launch."]
+
+[[uses]]
+part = "Section 1"
+covers = "Star images every two days"
+explains = "How Webb checks its focus"
+page = "calibration"
+
+[[uses]]
+part = "Section 2.1"
+covers = "Sudden small jumps"
+explains = "Why alignment is never finished"
+page = "calibration"
+
+[[uses]]
+part = "Impacts"
+covers = "First-year hits"
+explains = "Living with micrometeoroids"
+page = "meteoroids"

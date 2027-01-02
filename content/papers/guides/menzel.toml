@@ -1,0 +1,88 @@
+# Step-by-step guide to one paper: The Design, Verification, and Performance of the James Webb Space Telescope
+
+id = "menzel"
+chapter = "arch"
+key = "10.1088/1538-3873/acbb9f"
+icon = "challenges"
+caption = "218,000 W in, a cold telescope out"
+topics = ["challenges", "shield", "deploy", "stability", "propulsion", "need"]
+made_from = "Read through a summary of the first 100,000 characters"
+lead = "The engineering description of the whole observatory: what it had to do, how it was designed and how it performed."
+know_first = ["Kapton E", "field of regard", "reaction wheel", "single point failure"]
+code = '''
+SUN_AT_EARTH = 1361            # watts per square metre
+L2_DISTANCE = 1.01              # times the Earth-Sun distance
+
+flux = SUN_AT_EARTH / L2_DISTANCE**2
+area = 218_000 / flux           # watts on the shield, from the paper
+print(round(flux), "W/m2 ->", round(area), "m2")'''
+
+[example]
+title = "Does 218,000 W fit the size of the shield?"
+steps = [
+  "Sunlight near L2 carries about 1,334 watts per square metre.",
+  "218,000 ÷ 1,334 = about 163 m².",
+  "NASA's navigation papers give the shield's sunlit area as 161 to 163 m². The two sources agree.",
+]
+
+[[sections]]
+title = "The sunshield sets everything"
+where = "Section 4.1.3"
+short = "Five thin films do the cooling. Their size comes from how much sky Webb must see."
+paragraphs = [
+  "218,000 watts of sunlight land on the Sun side, which can reach about 400 K.",
+  "Layer 1 is [[Kapton E]] with silicon on the Sun side and aluminium behind. Layer 2 is a copy of layer 1, as a backup. Layers 3 to 5 are thinner, with aluminium on both sides.",
+  "Webb can lean 5° toward the Sun and 45° away. That gives a [[field of regard]] of 39% of the sky at any moment; the requirement was 35%.",
+]
+
+[[sections]]
+title = "Unfolding without a second chance"
+where = "Sections 4.2 and 5.3"
+short = "About 285 release devices had to work over about two weeks."
+paragraphs = [
+  "The sunshield had 107 release devices. About 178 more held the rest of the telescope.",
+  "Unfolding began 31 minutes after launch. The solar panel came first because the batteries would last only about 13 hours.",
+  "In flight the solar panel opened in 39 seconds, against 42 in the ground test.",
+]
+
+[[sections]]
+title = "Turning without fuel"
+where = "Section 4.5"
+short = "Six wheels point the telescope. Sunlight slowly fills them up."
+paragraphs = [
+  "Six [[reaction wheel]]s turn Webb. With all six, they can store 95 newton metre seconds of [[momentum]]; with one failed, 70.",
+  "A small adjustable flap on the back of the shield balances some of the push from sunlight. Thrusters clear the rest.",
+]
+
+[[sections]]
+title = "Propellant"
+where = "Section 4.1.4 and Table 3"
+short = "Better than expected, because the launch was accurate."
+paragraphs = [
+  "Webb carried 301 kg of propellant. Because launch errors were well inside the limits, the reserves support more than 20 years.",
+  "<b>Check this:</b> the summary we read gives tank figures of 178 kg of hydrazine and 132 kg of oxidiser, while NASA's fuelling post says 168 and 133. The second pair adds up to 301.",
+]
+
+[[uses]]
+part = "Section 4.1.3"
+covers = "The five layers"
+explains = "The layer explorer in chapter 5"
+page = "shield"
+
+[[uses]]
+part = "Section 4.2"
+covers = "The order of unfolding"
+explains = "The timeline in chapter 8"
+page = "deploy"
+
+[[uses]]
+part = "Section 4.5"
+covers = "Wheels and pointing"
+explains = "Steady images in chapter 13"
+page = "stability"
+
+[[uses]]
+part = "Section 4.1.4"
+covers = "Tanks and thrusters"
+explains = "The fuel in chapter 14"
+page = "propulsion"

@@ -1,0 +1,150 @@
+# Key terms in the paper guides. In a guide, [[term]] makes a button that shows the meaning.
+
+
+[[terms]]
+term = "deployable"
+meaning = "Folded for launch and opened in space."
+
+[[terms]]
+term = "Kapton E"
+meaning = "A tough plastic film that keeps its size well as the temperature changes."
+
+[[terms]]
+term = "field of regard"
+meaning = "The part of the sky Webb can point at without letting sunlight past its shield."
+
+[[terms]]
+term = "passive cooling"
+meaning = "Getting cold by radiating heat to space, with no machine doing the work."
+
+[[terms]]
+term = "reaction wheel"
+meaning = "A heavy spinning wheel. Change its speed and the spacecraft turns the other way."
+
+[[terms]]
+term = "momentum"
+meaning = "Here, the spin stored in the wheels. It builds up because sunlight pushes unevenly on the shield."
+
+[[terms]]
+term = "single point failure"
+meaning = "One part whose failure could end the mission, with no backup."
+
+[[terms]]
+term = "wavefront error"
+meaning = "How far the light waves are from arriving in step. Lower is sharper. Measured in nanometres."
+
+[[terms]]
+term = "diffraction limited"
+meaning = "As sharp as physics allows for a mirror of that size at that colour."
+
+[[terms]]
+term = "Strehl ratio"
+meaning = "Sharpness on a scale from 0 to 1. Above 0.8 counts as nearly perfect."
+
+[[terms]]
+term = "hexapod"
+meaning = "Six motors in a ring that can move and tilt a mirror in any direction."
+
+[[terms]]
+term = "cryo-polishing"
+meaning = "Measure the mirror cold, then polish in the opposite error while it is warm, so it is right when cold."
+
+[[terms]]
+term = "phase retrieval"
+meaning = "Working out the mirror's shape from a deliberately blurred picture of a star."
+
+[[terms]]
+term = "tilt event"
+meaning = "A tiny sudden jump of a mirror segment as stress in the structure lets go."
+
+[[terms]]
+term = "tip, tilt and piston"
+meaning = "Lean one way, lean the other way, and move straight in or out."
+
+[[terms]]
+term = "zodiacal light"
+meaning = "Sunlight scattered by dust between the planets, plus that dust's own heat glow."
+
+[[terms]]
+term = "stray light"
+meaning = "Light that reaches the detector from outside the picture."
+
+[[terms]]
+term = "self-emission"
+meaning = "Infrared given off by the telescope itself because it is not at absolute zero."
+
+[[terms]]
+term = "MJy/sr"
+meaning = "Megajansky per steradian, a unit for how bright a patch of sky is."
+
+[[terms]]
+term = "pulse tube"
+meaning = "A cooler that moves heat with pressure waves in helium and has no moving parts at the cold end."
+
+[[terms]]
+term = "Joule-Thomson stage"
+meaning = "Helium squeezed through a tiny opening. It expands and gets colder."
+
+[[terms]]
+term = "pinch point"
+meaning = "The hardest moment of cooling down, near 15 K, when the last stage has to take over."
+
+[[terms]]
+term = "regenerator"
+meaning = "A porous block that stores heat on one half of each pressure wave and returns it on the other."
+
+[[terms]]
+term = "hypergolic"
+meaning = "Ignites on contact, with no spark."
+
+[[terms]]
+term = "ullage"
+meaning = "The gas space above the liquid in a tank."
+
+[[terms]]
+term = "adiabatic"
+meaning = "So fast that heat has no time to escape."
+
+[[terms]]
+term = "propellant management device"
+meaning = "Metal vanes or screens that use surface tension to hold liquid at the outlet."
+
+[[terms]]
+term = "equilibrium current"
+meaning = "A tiny electric current that shows how fast a metal is breaking hydrazine down."
+
+[[terms]]
+term = "passivation"
+meaning = "A cleaning treatment that leaves a thin protective surface on a metal."
+
+[[terms]]
+term = "pitting"
+meaning = "Small deep holes eaten into a metal."
+
+[[terms]]
+term = "non-cooperative"
+meaning = "In this paper, a target that stays still while the tanker does all the moving."
+
+[[terms]]
+term = "cooperative"
+meaning = "In this paper, both the tanker and the target move to meet each other."
+
+[[terms]]
+term = "critical mass ratio"
+meaning = "The balance point where both ways of meeting use the same fuel."
+
+[[terms]]
+term = "Lagrange point"
+meaning = "A place where a small craft can keep pace with Earth around the Sun using little fuel."
+
+[[terms]]
+term = "descope"
+meaning = "Cutting the size or ability of a project so that it fits the budget."
+
+[[terms]]
+term = "segment"
+meaning = "One of the 18 hexagons that make up Webb's main mirror."
+
+[[terms]]
+term = "station-keeping"
+meaning = "Small burns that stop Webb drifting away from its orbit around L2."

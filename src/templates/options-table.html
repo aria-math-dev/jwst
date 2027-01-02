@@ -1,0 +1,28 @@
+{% macro row(name) -%}
+<tr><th scope="row">{{ name }}</th>{% for o in results.options %}<td data-o="{{ o.id }}">{{ caller(o) }}</td>{% endfor %}</tr>
+{%- endmacro %}
+<table id="tt"><thead><tr><td></td>
+{%- for o in results.options %}<th scope="col" data-o="{{ o.id }}">{{ o.name }}</th>{% endfor -%}
+</tr></thead><tbody>
+{% call(o) row("Propellant for 15 years") -%}
+{{ num(o.propellant.likely) }} kg{% if o.propellant.worst - o.propellant.likely > 1 %}, or {{ num(o.propellant.worst) }} kg at worst{% endif %}
+{%- endcall %}
+{% call(o) row("Comes from") %}{{ o.source }}{% endcall %}
+{% call(o) row("Mass at launch") -%}
+{% if o.launch_kg == 0 %}Nothing to launch{% elif o.launch_kg is none %}Not worked out{% else %}About {{ num(round_to(o.launch_kg, 10)) }} kg{% endif %}
+{%- endcall %}
+{% call(o) row("Webb turns") -%}
+{% if o.slew_factor == 1 %}As easily as today{% else %}Up to {{ num(100 * (o.slew_factor - 1)) }}% harder than today{% endif %}
+{%- endcall %}
+{% call(o) row("Wheels full at the steepest tilt, worst case") -%}
+{% if o.fill_days_worst is none %}No change{% else %}After {{ num(o.fill_days_worst) }} days{% endif %}
+{%- endcall %}
+{% call(o) row("Must keep working for") -%}
+{{ "No new craft" if o.id == "none" else "15 years" if o.stays_years else "Months" }}
+{%- endcall %}
+{% call(o) row("Never done before") -%}
+{% if o.new_steps %}<ul>{% for s in o.new_steps %}<li>{{ s }}</li>{% endfor %}</ul>{% else %}Nothing{% endif %}
+{%- endcall %}
+{% call(o) row("For") %}{{ o.good }}{% endcall %}
+{% call(o) row("Against") %}{{ o.bad }}{% endcall %}
+</tbody></table>

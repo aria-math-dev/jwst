@@ -1,0 +1,19 @@
+{% import "ui.html" as ui %}
+<section id="paper-{{ guide.id }}" class="t guide">{{ ui.back("All papers", "papers") }}<div class="wrap"><div class="gh"><div><p class="k"><b>{{ guide.year }}</b> {{ guide.venue | e }}, {{ guide.chapter_title }}</p><h2 tabindex="-1">{{ guide.title | e }}</h2><p class="pa">{{ guide.authors | authors(9 if guide.authors | length < 10 else 4) | e }}</p><p>{{ guide.lead }}</p>
+<div class="acts"><a class="pri" href="{{ guide.url | e }}" target="_blank" rel="noopener">Read the original</a><button class="kb" aria-expanded="false">Know these first ({{ guide.know_first | length }})</button><button class="mk" data-s="{{ guide.id }}" aria-pressed="false">Mark as read</button></div><div class="kn" hidden>
+{%- for term in guide.know_first %}<div><b>{{ term | sentence_case }}.</b> {{ glossary[term] }}</div>{% endfor -%}
+</div></div><div class="gf"><svg aria-hidden="true"><use href="#a-{{ guide.icon }}"/></svg><span>{{ guide.caption }}</span></div></div>
+{% set headings = guide.sections | map(attribute="title") | list + ["Worked example", "What it explains on this site", "Code the core idea"] %}
+<div class="gb"><div class="gn"><small>{{ headings | length }} sections</small><div class="gp"><i></i></div>{% for h in headings %}<button>{{ h }}</button>{% endfor %}</div><div class="gc">
+{%- for s in guide.sections -%}
+<div class="gs"><h3>{{ s.title }}</h3><p class="ref">{{ s.where }}</p><div class="short"><b>In short</b><p>{{ s.short }}</p></div>{% for p in s.paragraphs %}<p>{{ p | key_terms }}</p>{% endfor %}</div>
+{%- endfor -%}
+<div class="gs"><h3>Worked example</h3><div class="ex"><p style="color:var(--ink);font-weight:600">{{ guide.example.title }}</p><ol>{% for step in guide.example.steps %}<li>{{ step | key_terms }}</li>{% endfor %}</ol></div></div>
+<div class="gs"><h3>What it explains on this site</h3><div class="scroll"><table><tr><th>Part of the paper</th><th>What it covers</th><th>What it explains here</th></tr>
+{%- for u in guide.uses %}<tr><td>{{ u.part }}</td><td>{{ u.covers }}</td><td><a href="#{{ u.page }}">{{ u.explains }}</a></td></tr>{% endfor -%}
+</table></div></div>
+<div class="gs"><h3>Code the core idea</h3><p>Plain Python, nothing to install.</p><pre class="cd">{{ guide.code | e }}</pre><button class="round cp">Copy the code</button><details><summary>Show the result</summary><pre class="cd">{{ guide.result | e }}</pre></details></div>
+<p style="font-size:14px">How this guide was made: {{ guide.made_from[0] | lower }}{{ guide.made_from[1:] }}. Check any number against the original before citing it.</p><nav class="pn" aria-label="Other guides">
+{%- if before is defined %}<a href="#paper-{{ before.id }}"><span>Previous guide</span>{{ before.title | e }}</a>{% endif -%}
+{%- if after is defined %}<a href="#paper-{{ after.id }}" class=nxt><span>Next guide</span>{{ after.title | e }}</a>{% endif -%}
+</nav></div><aside class="tc" aria-live="polite"><small>Key term</small><b>{{ guide.know_first[0] | sentence_case }}</b><p>{{ glossary[guide.know_first[0]] }}</p></aside></div></div></section>

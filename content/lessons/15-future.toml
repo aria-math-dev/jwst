@@ -1,0 +1,101 @@
+# Lesson 15: The future of space
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "future"
+panel = "Future"
+title = "The future of space"
+headline = "Build the next one to be serviced"
+subtitle = "Plan the repair visit before launch."
+summary = "Refuelling, building in orbit, and the telescopes that follow Webb."
+picture_it = "When you buy a car you expect to refuel it and change its tyres. Until now, most spacecraft were used once and left behind. That is starting to change."
+question = "What can Roman do that Webb cannot?"
+answer = "It was designed to be refuelled by a robot."
+
+[common_mixup]
+wrong = "Webb will be refuelled soon."
+right = "There is no such mission today. Webb has fuel for more than 20 years."
+
+[photo]
+caption = "The Roman telescope, fully built, in 2025. It was designed so that robots could refuel it."
+credit = "NASA/Jolearra Tshiteya"
+
+[at_a_glance]
+title = "four telescopes"
+columns = ["Telescope", "Where", "Can it be serviced?"]
+rows = [
+  ["Hubble", "Close to Earth", "Yes. Astronauts came five times"],
+  ["Webb", "Around L2", "No. It was not built for it"],
+  ["Roman", "Around L2", "A robot could refuel it"],
+  ["Habitable Worlds, 2040s", "Planned for L2", "Planned for robot visits from the start"],
+]
+
+[then_and_now]
+film_second = 1674
+film_said = "NASA was rumoured to be working on a way to refuel Webb."
+we_know_now = "No such mission exists. NASA cancelled its refuelling test, OSAM-1, in 2024. Roman, launched in 2026, is the first large telescope at L2 that a robot could refuel."
+link_text = "NASA on cancelling OSAM-1"
+link = "https://www.nasa.gov/missions/update-on-status-of-nasas-osam-1-project"
+
+[[numbers]]
+value = "2007"
+text = "first robot to move hydrazine in orbit"
+
+[[numbers]]
+value = "2026"
+text = "launch of Roman, which a robot could refuel"
+
+[[numbers]]
+value = "0"
+text = "ships ready to refuel Webb today"
+
+[[numbers]]
+value = "5"
+text = "repair visits astronauts made to Hubble"
+
+[[points]]
+title = "No way to refuel yet"
+text = "Webb was not designed to be refuelled, and no spacecraft is ready to try. The refuelling topics on this site explore how it might be done."
+
+[[points]]
+title = "Robots that refuel"
+text = "Orbital Express moved hydrazine between two spacecraft in 2007. New tests in high Earth orbit are planned for 2027."
+
+[[points]]
+title = "Build in space"
+text = "Mike Menzel, Webb's mission systems engineer, hopes very large telescopes will one day be built, tested and adjusted in space, not folded into a rocket."
+
+[[points]]
+title = "Roman, the next step"
+text = "The Roman telescope launched in August 2026 and also works at L2. Unlike Webb, it was designed so that a robot could refuel it."
+
+[[points]]
+title = "Why astronauts cannot go"
+text = "Webb is about four times farther away than the Moon. No crewed spacecraft has ever been that far. Any helper would have to be a robot."
+
+[[go_deeper]]
+title = "What we still do not know"
+text = "Every big telescope has found things nobody thought to look for. Planets around other stars were unknown when Hubble was designed, and Hubble went on to study their air."
+
+[[go_deeper]]
+title = "Hubble showed that it works"
+text = "Astronauts visited Hubble five times. They fixed its blurred view and fitted better cameras. Because of them, it has worked for more than 35 years."
+
+[[go_deeper]]
+title = "A rescue that failed"
+text = "In July 2026 a robot called LINK was launched to lift NASA’s Swift telescope to a safer orbit. Two of its three wheels failed, so it never took hold. Swift fell back to Earth on 4 November 2026. Servicing is still hard, even close to home. <a href=\"https://earthsky.org/space/swift-spacecraft-boost-plunging-back-to-earth/\">Read the story</a>"
+
+[[go_deeper]]
+title = "Ready for robots from the start"
+text = "NASA’s next large telescope is the Habitable Worlds Observatory. It will look for signs of life on planets like Earth. It is also meant for L2, and NASA wants it built so that robots can service it. It is planned for the 2040s."
+
+[[words]]
+word = "Servicing"
+meaning = "Repairing, refuelling or upgrading a spacecraft in space."
+
+[[words]]
+word = "Docking"
+meaning = "Two spacecraft joining together."
+
+[[words]]
+word = "Roman"
+meaning = "A NASA telescope launched in 2026 that a robot could refuel."

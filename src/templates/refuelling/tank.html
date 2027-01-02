@@ -1,0 +1,28 @@
+{% import "ui.html" as ui %}
+<section id="q1" class="t">{{ ui.back() }}<div class="wrap" style="padding-top:24px">{{ ui.lead("Question 1", "Material", "What material carries the hydrazine?", "Titanium outside, rubber inside, no copper anywhere.", ui.plate("q1", "silver")) }}
+
+<div class="two"><div>
+<p>Hydrazine is a fuel that breaks down when it touches the wrong metal. Iron, copper, molybdenum and their oxides all set it off. So the question is less about strength and more about which surfaces leave it alone.</p>
+<p>A US Air Force study of eight metals found the best balance in <b>304L stainless steel</b> and the titanium alloy <b>Ti-6Al-4V</b>. Aluminium destroyed even less fuel, but it pitted badly. Titanium is far lighter for the same strength, so it makes the tank. 304L makes the pipes and valves.</p>
+<p>Liquid floats around in weightlessness, so something has to push it to the outlet. A flexible rubber sheet splits the tank: nitrogen or helium gas on one side, hydrazine on the other.</p>
+<div class="miss"><p><b>A tank like this already exists.</b> Northrop Grumman's 80263-1 holds up to 454 kg of hydrazine, weighs 34.5 kg empty and flew on TDRSS, SOHO and EOS. Webb's full hydrazine load was 168 kg, so one would carry 2.7 refills.</p></div></div>
+<div><svg id="tank" viewBox="0 0 420 330" role="img" aria-label="Cutaway of a hydrazine tank with a rubber diaphragm"><defs><clipPath id="cp"><circle cx="210" cy="150" r="106"/></clipPath></defs>
+<g clip-path="url(#cp)"><rect id="gas" x="100" y="40" width="220" height="220"/><path id="liq"/></g>
+<circle class="p" data-p="5" cx="210" cy="150" r="130" stroke-width="5" stroke-dasharray="9 6"/><circle class="p" data-p="0" cx="210" cy="150" r="110" stroke-width="9"/><path class="p" data-p="1" id="dia" stroke-width="5"/>
+<path class="p" data-p="4" d="M210 262V318" stroke-width="10"/><path class="p" data-p="3" d="M210 38V6" stroke-width="6"/>
+<text class="hl" data-p="3" x="210" y="80" text-anchor="middle">Push gas</text><text class="hl" data-p="2" x="210" y="244" text-anchor="middle">Hydrazine</text></svg>
+<label class="sl" for="lvl">Hydrazine left: <b id="lvo">70%</b><input type="range" id="lvl" min="5" max="95" value="70"></label>
+<div class="chips" id="tb"></div><p id="ti" aria-live="polite"></p></div></div>
+<h3 class="sub">Full materials list</h3>
+<div class="scroll"><table><tr><th>Part</th><th>Material</th><th>Why</th><th>Status</th></tr>
+<tr><td>Tank shell</td><td>Ti-6Al-4V titanium alloy</td><td>Light, strong, and breaks down little hydrazine. Its surface must be passivated (cleaned and oxidised) first</td><td><span class="tag f">Flown</span></td></tr>
+<tr><td>Diaphragm</td><td>AF-E-332, an ethylene-propylene rubber</td><td>Reports show no effect after up to 10 years in hydrazine</td><td><span class="tag f">Flown</span></td></tr>
+<tr><td>Pipes, valves, filter</td><td>304L stainless steel, welded</td><td>Forms its own protective surface. Chosen over 316, which contains molybdenum</td><td><span class="tag f">Flown type</span></td></tr>
+<tr><td>Coupling seals</td><td>PTFE and ethylene-propylene rubber</td><td>Two different seal materials, so one fault does not defeat both</td><td><span class="tag">Our choice</span></td></tr>
+<tr><td>Hose to Webb</td><td>PTFE liner with stainless braid</td><td>Bends with the robot arm without cracking</td><td><span class="tag">Our choice</span></td></tr>
+<tr><td>Heaters and blanket</td><td>Foil heaters under layered insulation</td><td>Hydrazine freezes at about 2 °C</td><td><span class="tag f">Flown type</span></td></tr>
+<tr><td>Oxidiser tank</td><td>Ti-6Al-4V with metal vanes, no rubber</td><td>Carries N₂O₄ with about 3% nitric oxide added (MON-3). Purer N₂O₄ cracked titanium tanks in the 1960s</td><td><span class="tag f">Flown type</span></td></tr></table></div>
+<p style="margin-top:16px"><b>The weak point:</b> this rubber can leach traces of silicon into the fuel, which can wear down thruster performance. For a trip of months the exposure is short, but a rubber-free tank with metal vanes is the fallback if testing shows a problem.</p>
+{{ papers_behind("q1") }}
+
+{{ ui.next_links("topic") }}</div></section>

@@ -1,0 +1,4 @@
+<div class="rel"><h3>Papers behind this topic</h3><ul>
+{%- for g in guides %}<li><a href="#paper-{{ g.id }}">{{ g.title | e }}</a> ({{ g.year }}). Step-by-step guide.</li>{% endfor -%}
+{%- for p in others %}<li><a href="{{ p.url | e }}" target="_blank" rel="noopener">{{ p.title | e }}</a> ({{ p.year }}). {{ p.covers | e }}</li>{% endfor -%}
+</ul><p style="font-size:16px"><a href="#papers">See all {{ total }} papers</a></p></div>

@@ -1,0 +1,90 @@
+# Step-by-step guide to one paper: A review of in-space propellant transfer capabilities and challenges for missions involving propellant resupply
+
+id = "pierce"
+chapter = "ref"
+title = "A review of in-space propellant transfer capabilities and challenges for missions involving propellant resupply"
+authors = ["C. W. Pierce", "P. S. McRight", "J. Stephens", "W. Johnson", "B. Nufer", "B. Reed"]
+year = 2020
+venue = "NASA/TM-20205007997"
+url = "https://ntrs.nasa.gov/citations/20205007997"
+icon = "q3"
+caption = "1984, 2007, and then?"
+topics = ["q3", "q1", "future"]
+made_from = "Read through a summary of the first 100,000 characters"
+lead = "NASA's own review of moving fuel between spacecraft in orbit, and what still has to be solved."
+know_first = ["hypergolic", "ullage", "adiabatic", "propellant management device"]
+code = '''
+def max_pressure_rise(gamma, start_c=20, limit_c=66):
+    T1, T2 = start_c + 273.15, limit_c + 273.15
+    return (T2 / T1) ** (gamma / (gamma - 1))
+
+print("helium:  ", round(max_pressure_rise(5/3), 2), "times")
+print("nitrogen:", round(max_pressure_rise(1.4), 2), "times")'''
+
+[example]
+title = "How fast is too fast?"
+steps = [
+  "Start with helium at 20 °C and a limit of 66 °C.",
+  "If the squeeze is [[adiabatic]], the temperature limit is reached when the pressure rises only about 1.44 times.",
+  "For nitrogen it is about 1.67 times.",
+  "So a tanker must fill Webb slowly, or vent some gas first.",
+]
+
+[[sections]]
+title = "It has been done before"
+where = "Section 2"
+short = "Hydrazine was moved between tanks in space in 1984 and between spacecraft in 2007."
+paragraphs = [
+  "On the Space Shuttle in 1984, astronauts ran six tank-to-tank transfers of hydrazine, of up to 142 kg.",
+  "Orbital Express in 2007 ran 15 transfers between two craft. 13 were judged successful.",
+]
+
+[[sections]]
+title = "Ways to move the liquid"
+where = "Section 2"
+short = "Push it with gas, or pump it. Either way, the liquid must stay at the outlet."
+paragraphs = [
+  "Gas can push liquid across, or a pump can do it. The receiving tank's own gas, the [[ullage]], gets squeezed as the tank fills.",
+  "In weightlessness the liquid drifts, so tanks use a rubber diaphragm or a [[propellant management device]].",
+]
+
+[[sections]]
+title = "The danger: squeezing gas too fast"
+where = "Section 2"
+short = "Hot gas can set off hydrazine."
+paragraphs = [
+  "Squeezed gas heats up. Above about 200 °F (93 °C) hydrazine can break down and release more heat.",
+  "The 1984 test kept the gas below 150 °F (66 °C). The gas stayed cooler than feared, because heat had time to escape.",
+]
+
+[[sections]]
+title = "Questions every team should ask"
+where = "Section 2.2.4"
+short = "Sometimes the best transfer is no transfer."
+paragraphs = [
+  "The authors ask whether swapping a whole module could avoid moving fluid at all, how to measure what was transferred, and how long the seals will last.",
+]
+
+[[uses]]
+part = "1984 Shuttle test"
+covers = "Six transfers, up to 142 kg"
+explains = "Proof that Webb-size amounts are possible"
+page = "q3"
+
+[[uses]]
+part = "Orbital Express"
+covers = "Pressure and pump"
+explains = "The transfer step"
+page = "q3"
+
+[[uses]]
+part = "Heating hazard"
+covers = "Gas temperature limit"
+explains = "Why step 6 says slowly"
+page = "q3"
+
+[[uses]]
+part = "Section 2.2.4"
+covers = "Avoid fluid transfer"
+explains = "The simpler alternative: stay attached"
+page = "need"

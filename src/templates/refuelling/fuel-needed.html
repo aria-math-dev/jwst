@@ -1,0 +1,53 @@
+{% import "ui.html" as ui %}
+<section id="need" class="t">{{ ui.back() }}<div class="wrap" style="padding-top:24px">{{ ui.lead("Reality check", "From our manuscript's model", "How much fuel, and when?", "Hydrazine alone may not be enough.", ui.plate("need", "silver")) }}
+
+<p>Webb holds its orbit with thrusters that burn hydrazine <b>and</b> an oxidiser, N₂O₄. If Webb runs at the mixture published for its thruster family (0.95 to 1.6), the oxidiser runs out first and about 28 kg of hydrazine is left over. Webb's actual mixture is not public. Until it is, the tanker should carry both.</p>
+<div class="two" style="margin-top:28px;gap:24px"><div class="cal"><h3>When does Webb run low?</h3>
+<label class="sl" for="rk">Orbit upkeep per year: <b id="rko"></b><input type="range" id="rk" min="1.5" max="5" step="0.1" value="2.5"></label>
+<label class="sl" for="rf">Fuel kept in reserve: <b id="rfo"></b><input type="range" id="rf" min="0" max="30" value="0"></label><div aria-live="polite"><p class="big" id="rl"></p><p id="rn"></p></div></div>
+<div class="cal"><h3>How much would a refill need?</h3>
+<label class="sl" for="ya">Years to add: <b id="yao"></b><input type="range" id="ya" min="5" max="30" step="5" value="20"></label>
+<label class="sl" for="mx">Oxidiser to fuel mixture: <b id="mxo"></b><input type="range" id="mx" min="0.55" max="1.6" step="0.05" value="0.95"></label><div aria-live="polite"><p class="big" id="yl"></p><p id="yn"></p></div></div></div>
+<div class="two sub"><div><h3>What the full model says</h3><p>With 200,000 random trials around NASA's budget, Webb's propellant lasts 25.8 to 35.6 years from January 2022 (the middle 80% of results), with a median of 30.6. That puts the need for a tanker around 2048 to 2057. These are model estimates, not mission data, and something else may end the mission first.</p></div>
+<div><h3>What drives the uncertainty</h3><div class="bar"><span>Yearly upkeep</span><i style="width:92%"></i><span>92%</span></div><div class="bar"><span>Reserve kept</span><i style="width:6%"></i><span>6%</span></div><div class="bar"><span>Total budget</span><i style="width:2%"></i><span>2%</span></div><div class="bar"><span>Early burns</span><i style="width:0"></i><span>0%</span></div><p style="font-size:15px">Share of the variation in lifetime (Sobol indices, baseline case). Measuring the real yearly upkeep matters more than anything else.</p></div></div>
+<h3 class="sub" id="tanker">A first estimate of the tanker</h3><p>We built this from ranges, not single guesses, and ran it 200,000 times. The ranges are our own assumptions, checked against real spacecraft. It is a starting point for an engineer to correct, not a design.</p>
+<div class="scroll"><table class="tk"><tr><th>Quantity</th><th>Our estimate (middle 80% of runs)</th><th>Checked against</th></tr>
+<tr><td>Fuel delivered to Webb, for 20 more years</td><td><b>109 kg</b><br>57 kg hydrazine, 52 kg N₂O₄</td><td>Webb launched with 301 kg</td></tr>
+<tr><td>Tanker without fuel</td><td><b>1,310 to 1,860 kg</b><br>was 1,100 to 1,650 kg with one arm</td><td>Orbital Express, a refuelling craft with one arm: about 900 kg. A Mission Extension Vehicle: 2,326 kg at launch, with its fuel</td></tr>
+<tr><td>Speed changes the tanker makes itself</td><td><b>126 to 183 m/s</b><br>course fixes, joining the loop, closing in, holding, leaving</td><td>Includes 15 to 35% margin</td></tr>
+<tr><td>Fuel the tanker burns itself</td><td><b>72 to 123 kg</b></td><td>Follows from the two rows above</td></tr>
+<tr><td>Spare fuel, gas and trapped liquid</td><td><b>21 to 32 kg</b><br>liquid stuck in tanks and hoses, pointing jets, helium</td><td>We let 3 to 6% of all liquid stay stuck. NASA’s <a href="https://arxiv.org/abs/1809.09642" target="_blank" rel="noopener">Lynx telescope study</a> assumes 5%. The jets, helium and hoses are our guesses</td></tr>
+<tr><td>Total at launch</td><td><b>1,520 to 2,110 kg</b><br>1,300 to 1,890 kg with one arm</td><td>A Falcon 9 sent Euclid to L2 at 1,988 kg. Our tanker is lighter in about three quarters of runs</td></tr>
+<tr><td>Cost</td><td><b>Roughly US$0.5 to 2 billion</b></td><td>Low end: a NASA rule-of-thumb example for small science craft plus a US$74 million launch. High end: OSAM-1, budgeted at US$2.05 billion before NASA cancelled it</td></tr></table></div>
+<h3 class="sub" id="added">What the new parts weigh</h3><p>The second arm and the other fixes add about <b>210 kg</b> (181 to 238 kg in the middle 80% of runs). Only the arm is checked against real hardware. The rest are our guesses.</p>
+<div class="scroll"><table class="tk" style="min-width:0"><tr><th>Added</th><th>Middle 80% of runs</th><th>Based on</th></tr>
+<tr><td>Second arm with its gripper</td><td>52 to 77 kg</td><td>DARPA’s FREND arm weighs 78 kg. A newer design, STAARK, aims for 40 kg at most without a gripper</td></tr>
+<tr><td>Tool rack and tools</td><td>17 to 37 kg</td><td>Our guess</td></tr>
+<tr><td>Hose reels, motors and guides</td><td>12 to 24 kg</td><td>Our guess</td></tr>
+<tr><td>Flow meters, valves and vents</td><td>5 to 10 kg</td><td>Our guess</td></tr>
+<tr><td>Jaw springs and force sensors</td><td>5 to 12 kg</td><td>Our guess</td></tr>
+<tr><td>Extra electronics and cables</td><td>12 to 24 kg</td><td>Our guess</td></tr>
+<tr><td>Brackets and a stronger deck</td><td>15 to 28 kg</td><td>10 to 20% of the parts above</td></tr>
+<tr><td>Safety margin</td><td>34 to 57 kg</td><td>20 to 35%, because this is an early design</td></tr></table></div>
+<p style="font-size:15px;margin-top:18px">Sources: <a href="https://core.ac.uk/download/492524902.pdf" target="_blank" rel="noopener">a robot arm study that gives FREND’s mass</a>, <a href="https://robotics.estec.esa.int/ASTRA/Astra2023/2023%20PAPERS/71_Dentler_STAARK%20-%20Affordable%20and%20Mission-Agnostic%20Robotic%20Arm.pdf" target="_blank" rel="noopener">the STAARK arm paper</a> and <a href="https://www.eoportal.org/satellite-missions/stp-1" target="_blank" rel="noopener">eoPortal on Orbital Express</a>.</p>
+<p style="font-size:15px">The launch mass depends almost entirely on the empty tanker, so that is the number to pin down first. The cost range is wide because nobody has built one of these.</p><h3 class="sub" id="steer">What we found: steering costs more fuel but opens no valve</h3><p>The tanker could stay attached and do the steering for Webb, with no fuel transfer at all. A Mission Extension Vehicle steered the Intelsat 901 satellite this way from 2020 to 2025. It skips the riskiest part, which is opening valves that were never meant to be opened in space.</p>
+<div class="scroll"><table class="tk" style="min-width:0"><tr><th>Propellant needed</th><th>Refill Webb</th><th>Stay attached and steer</th></tr><tr><td>For 15 years</td><td>82 kg</td><td><b>101 kg</b></td></tr><tr><td>For 20 years</td><td>109 kg</td><td><b>135 kg</b></td></tr></table></div>
+<p style="margin-top:18px">By the simple rule, steering needs about <b>24% more</b>, because the tanker has to push its own weight too. That uses NASA’s budget rate and a 1,660 kg tanker: 1,585 kg empty, about 26 kg left over, and about 51 kg of steering fuel on average. Across our whole range of tankers and engines, it is 18 to 29% more in the middle 80% of runs. With our lighter first design it was 21%.</p>
+<p>The simple rule assumes the pair needs the same yearly nudge as Webb alone. Our orbit model says a heavier pair needs less, because sunlight shoves it about less. Then the gap is only <b>about 7%</b>. If the extra weight fills Webb’s wheels as fast as it can, the gap is <b>about 33%</b>. <a href="#model">The engineering page</a> shows the sums and lets you change the inputs.</p>
+<h3 class="sub">Three hard questions about steering</h3>
+<div class="scroll"><table class="tk"><tr><th>Question</th><th>Our answer</th><th>How sure we are</th></tr>
+<tr><td>Would the tanker last long enough?</td><td>Mission Extension Vehicles are designed for 15 years. So 15 years is a fair target, and 20 is a stretch.</td><td>Fairly sure, but those craft work near Earth, not at L2</td></tr>
+<tr><td>Would it upset Webb’s balance?</td><td>Yes. The shared balance point moves about 1 m towards the Sun, so sunlight twists Webb more. At its steepest tilt, the extra twist could fill Webb’s wheels in about 3 to 6 days if it always pushed the same way. Today they are emptied about every six weeks. Over 15 years that adds about 3 kg of propellant with a good mix of targets, and about 22 kg at worst.</td><td>Rough. Webb’s exact balance point is not public, so we assumed a range</td></tr>
+<tr><td>Would the pictures stay sharp?</td><td>We do not know. Our first sum says fast shakes hardly matter, but shakes near one a second must be almost nothing.</td><td>Open. This needs an engineer’s vibration study and could rule the idea out</td></tr></table></div>
+<p style="font-size:15px;margin-top:18px">Sources: <a href="https://www.eoportal.org/satellite-missions/mev-1">eoPortal on the Mission Extension Vehicles</a> and <a href="https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-attitude-control-subsystem/jwst-momentum-management">the Webb user guide on emptying the wheels</a>.</p>
+<h3 class="sub">Who has done what so far</h3>
+<div class="scroll"><table><tr><th>When</th><th>Event</th></tr>
+<tr><td>1984</td><td>Space Shuttle astronauts run six tank-to-tank hydrazine transfers, of up to 142 kg</td></tr>
+<tr><td>2007</td><td>Orbital Express moves 14.5 kg of hydrazine between two spacecraft built for it. Webb's full load is nearly 12 times that</td></tr>
+<tr><td>2020</td><td>A Mission Extension Vehicle docks to a satellite and takes over its steering</td></tr>
+<tr><td>2024</td><td>NASA cancels OSAM-1, its mission to refuel a satellite not built for it. A University of Illinois team publishes flight paths for a servicer to reach Webb</td></tr>
+<tr><td>July to Nov 2026</td><td>A robot called LINK is sent to lift NASA’s Swift telescope to a safer orbit. Two of its three reaction wheels fail and it never takes hold. Swift falls back to Earth</td></tr><tr><td>2026</td><td>The Roman telescope launches to L2, able to be refuelled by robot. Northrop's refuellable Mission Robotic Vehicle also launches</td></tr>
+<tr><td>Planned 2027</td><td>Astroscale's tanker to pass hydrazine to a US Space Force satellite</td></tr></table></div>
+{{ papers_behind("need") }}
+
+{{ ui.next_links("topic") }}</div></section>

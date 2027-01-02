@@ -1,0 +1,101 @@
+# Lesson 9: Micrometeorite protection
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "meteoroids"
+panel = "Impacts"
+title = "Micrometeorite protection"
+headline = "Hits are certain, so limit the damage"
+subtitle = "A tear should stay a small tear."
+summary = "Tiny fast particles hit Webb every month. See how the shield and mirror cope."
+picture_it = "Driving on a gravel road, small stones sometimes chip the windscreen. You cannot avoid them all, so you use glass that does not shatter."
+question = "What does a rip-stop seam do?"
+answer = "It stops a tear from spreading beyond one section of the shield."
+
+[common_mixup]
+wrong = "One tiny hole would ruin the sunshield."
+right = "Small holes are expected. Seams stop them from growing."
+
+[photo]
+caption = "Webb photographs its own mirror, February 2022. Three months later a large speck hit one segment."
+credit = "NASA"
+
+[at_a_glance]
+title = "the May 2022 hit"
+columns = ["How far the mirror is from perfect", "Average error"]
+rows = [
+  ["Best before the hit", "about 50 nanometres"],
+  ["Best after the hit", "about 59 nanometres"],
+  ["The most that is allowed", "150 nanometres"],
+  ["After about ten more hits like this one", "Close to the limit"],
+]
+
+[then_and_now]
+film_second = 749
+film_said = "The main worry was a tear running across the thin sunshield."
+we_know_now = "The surprise came from the mirror. In May 2022 one particle damaged segment C3 for good. The mirror as a whole is still much better than it has to be."
+link_text = "Webb commissioning report"
+link = "https://arxiv.org/pdf/2207.05632"
+
+[[numbers]]
+value = "2.5 a month"
+text = "small hits measured on the mirror at first"
+
+[[numbers]]
+value = "18"
+text = "segments, so one bad hit is not the end"
+
+[[numbers]]
+value = "C3"
+text = "the segment that was hit hardest"
+
+[[numbers]]
+value = "75°"
+text = "width of the cone of sky Webb tries to avoid"
+
+[[points]]
+title = "Hits are normal"
+text = "Space is full of dust moving very fast. From March 2022 to January 2023, 25 hits on the mirror were measured, about 2.5 a month."
+
+[[points]]
+title = "Rip-stop seams"
+text = "A stretched film can rip from edge to edge. Seams across the shield stop a tear and keep it inside one patch."
+
+[[points]]
+title = "The May 2022 hit"
+text = "One particle left damage on mirror segment C3 that could not be fully corrected. It was more than ten times the average hit expected for one segment."
+
+[[points]]
+title = "Turning away"
+text = "Webb now spends less time facing the direction it travels, where hits are more likely. Long-term mirror damage is the biggest unknown in its lifetime."
+
+[[points]]
+title = "How a hit is noticed"
+text = "Nobody sees the dust arrive. Every couple of days Webb looks at a star and measures the shape of its mirror. If one segment suddenly has a new bump, something hit it."
+
+[[go_deeper]]
+title = "A mirror that can hide a dent"
+text = "If a hit bends one segment, its motors can shift it and change its curve a little. That cancels part of the damage. A single large mirror could not do that."
+
+[[go_deeper]]
+title = "Head-on hits are worse"
+text = "Run through rain and more drops hit your front. Dust that meets Webb head-on can arrive twice as fast, and that means four times the energy. So Webb avoids a cone of sky 75 degrees wide in the direction it travels."
+
+[[go_deeper]]
+title = "Would a hole ruin the shield?"
+text = "No. The five layers do not touch, so light that gets through one hole still meets the next layer. The fifth layer was added partly for this."
+
+[[go_deeper]]
+title = "Expected, but not this big"
+text = "Engineers knew small hits would add up over the years. The hit in May 2022 did more damage than their computer models predicted for one particle. That is why the rules for pointing changed."
+
+[[words]]
+word = "Micrometeoroid"
+meaning = "A speck of space dust moving faster than a bullet."
+
+[[words]]
+word = "Seam"
+meaning = "A line where sheets are joined. Here it also stops a tear."
+
+[[words]]
+word = "Segment C3"
+meaning = "The mirror piece that took the hardest hit, in May 2022."

@@ -1,0 +1,101 @@
+# Lesson 2: Launch and overview
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "launch"
+panel = "Launch"
+title = "Launch and overview"
+headline = "One rocket, one chance"
+subtitle = "Everything had to fit inside a nose cone."
+summary = "How a 10 billion dollar telescope got off the ground, and why the launch doubled its life."
+picture_it = "Imagine moving a wide table through a narrow door. You fold the legs and tip it sideways. Webb is the table, and the rocket's nose cone is the door."
+question = "How did a good rocket launch make the telescope last longer?"
+answer = "Webb used less of its own fuel to fix its path, so more was left for the mission."
+
+[common_mixup]
+wrong = "Webb flew to space in its final shape."
+right = "It flew folded up, and opened on the way."
+
+[photo]
+caption = "Webb leaves Earth on an Ariane 5 rocket, 25 December 2021."
+credit = "NASA/Chris Gunn"
+
+[at_a_glance]
+title = "the first half hour"
+columns = ["Time", "What happened"]
+rows = [
+  ["Lift-off", "25 December 2021, in the morning in French Guiana"],
+  ["2 min 14 s", "The two side boosters drop away"],
+  ["3 min 19 s", "The nose cone opens and falls away"],
+  ["27 min", "The rocket lets go of Webb"],
+]
+
+[then_and_now]
+film_second = 123
+film_said = "Launch was set for 24 December, from a spaceport on the equator."
+we_know_now = "Webb left a day later, on 25 December 2021. Kourou is close to the equator, but not on it. It is about 5 degrees north."
+link_text = "ESA on the launch"
+link = "https://www.esa.int/Newsroom/Press_Releases/Webb_liftoff_on_Ariane_5_to_unlock_secrets_of_the_Universe"
+
+[[numbers]]
+value = "25 Dec 2021"
+text = "launch from French Guiana"
+
+[[numbers]]
+value = "$10 billion"
+text = "about what it cost"
+
+[[numbers]]
+value = "50"
+text = "large parts that had to unfold"
+
+[[numbers]]
+value = "20+ years"
+text = "fuel life after a very accurate launch"
+
+[[points]]
+title = "The rocket"
+text = "Webb launched on 25 December 2021 on an Ariane 5, a European heavy rocket. NASA built Webb with the European and Canadian space agencies at a cost of about 10 billion dollars."
+
+[[points]]
+title = "Why French Guiana"
+text = "The spaceport at Kourou is close to the equator, where the ground moves fastest as Earth spins. The rocket gets that speed for free."
+
+[[points]]
+title = "Folded to fit"
+text = "The mirror is 6.5 m across, wider than the space inside the nose cone. So the mirror, its support and the sunshield all had to fold."
+
+[[points]]
+title = "An accurate launch"
+text = "Ariane 5 put Webb so close to the right path that it needed less of its own fuel to correct course. Its expected fuel life went from about 10 years to more than 20."
+
+[[points]]
+title = "A gentle ride"
+text = "A sudden drop in air pressure could have hurt the folded sunshield. So the nose cone got better vents, which let the air out slowly. After the cone fell away, the rocket kept rolling so the Sun could not overheat one side of Webb."
+
+[[go_deeper]]
+title = "Aimed slightly short, on purpose"
+text = "The rocket deliberately gave Webb a little too little speed. Webb could add speed with its own engines, but it could not turn round and brake, because that would point its cold side at the Sun."
+
+[[go_deeper]]
+title = "Three small course corrections"
+text = "Two burns on the way and one on arrival finished the job. Because the rocket was so accurate, these burns needed less fuel than planned. That saved fuel is why Webb should last more than 20 years."
+
+[[go_deeper]]
+title = "The last close look"
+text = "The team expected Webb to open its solar panel out of sight. It opened so soon that the camera on the rocket filmed it. Nobody has seen Webb up close since."
+
+[[go_deeper]]
+title = "A project for three agencies"
+text = "Europe supplied the rocket and helped build two of the four instruments. Canada supplied the guide sensor and one instrument. In return, their astronomers share the observing time."
+
+[[words]]
+word = "Nose cone"
+meaning = "The shell at the top of a rocket that protects what it carries."
+
+[[words]]
+word = "Equator"
+meaning = "The line around Earth's middle, where the ground moves fastest as Earth turns."
+
+[[words]]
+word = "Course correction"
+meaning = "A small engine burn that fixes the path after launch."

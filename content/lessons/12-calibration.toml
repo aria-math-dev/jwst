@@ -1,0 +1,101 @@
+# Lesson 12: Mirror calibration
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "calibration"
+panel = "Alignment"
+title = "Mirror calibration"
+headline = "18 mirrors tuned into one"
+subtitle = "Built so that focus can be fixed from Earth."
+summary = "How 18 blurry images became one sharp one. Try it yourself."
+picture_it = "Ask 18 friends to shine small mirrors at one spot on a wall. At first you see 18 spots. Each friend tilts a little until all the spots land on top of each other."
+question = "Each segment has seven motors. What is the seventh one for?"
+answer = "It changes the curve of the segment. The other six move and tilt it."
+
+[common_mixup]
+wrong = "Webb was in focus as soon as it opened."
+right = "At first it saw 18 blurry copies of each star. Lining up took about three months."
+
+[photo]
+caption = "One star, seen 18 times. Each dot comes from a different mirror segment."
+credit = "NASA"
+
+[at_a_glance]
+title = "from 18 dots to one star"
+columns = ["Stage", "What the team did"]
+rows = [
+  ["1", "Found which segment made which dot"],
+  ["2 and 3", "Sharpened each dot, then stacked all 18"],
+  ["4 and 5", "Matched the heights of the segments, first roughly, then finely"],
+  ["6 and 7", "Checked every camera and made the last corrections"],
+]
+
+[then_and_now]
+film_second = 1437
+film_said = "After launch, each mirror would adjust itself until all 18 lined up."
+we_know_now = "People on Earth planned every move. The work began in February 2022 and ended on 28 April. The pictures came out sharper than required."
+link_text = "NASA on the seven stages"
+link = "https://science.nasa.gov/blogs/webb/2022/02/03/photons-incoming-webb-team-begins-aligning-the-telescope"
+
+[[numbers]]
+value = "132"
+text = "motors on the mirrors"
+
+[[numbers]]
+value = "10 nm"
+text = "steps they can make, or finer"
+
+[[numbers]]
+value = "20 mm"
+text = "how far the same motor can travel"
+
+[[numbers]]
+value = "3 months"
+text = "to line everything up"
+
+[[points]]
+title = "Hubble's lesson"
+text = "Hubble's mirror was polished about 2 micrometres too flat, and its first pictures were blurred. Astronauts had to fit corrective optics. Nobody can do that for Webb."
+
+[[points]]
+title = "Seven motors each"
+text = "Every segment has six motors to move and tilt it and one to change its curve. The small secondary mirror has six of its own."
+
+[[points]]
+title = "Tiny steps"
+text = "The motors move in steps about 1/10,000 the width of a human hair. Webb looked at a star, saw the error and corrected it, over and over."
+
+[[points]]
+title = "Tested cold on Earth"
+text = "The mirrors were checked in a giant vacuum chamber cooled to the temperature of space, because metal changes shape as it cools."
+
+[[points]]
+title = "Seven stages, three months"
+text = "First the team worked out which segment made which dot. Then they stacked the dots and matched the heights of the segments. Last, they checked the view of every instrument. They finished on 28 April 2022."
+
+[[go_deeper]]
+title = "One motor, two gears"
+text = "Each mirror motor does two jobs. Turning one way or back a little moves only the fine part. Keep turning and a pin catches the coarse part, which moves the mirror much farther. Try it with the slider."
+
+[[go_deeper]]
+title = "Out of focus, on purpose"
+text = "To find tiny errors, the team blurred the star by exact amounts. A computer worked backwards from the blur to the position of each mirror. An optician does something similar when swapping lenses."
+
+[[go_deeper]]
+title = "Check-ups every two days"
+text = "The structure still relaxes by tiny amounts. Every couple of days Webb measures a star again. Small corrections are made when they are needed."
+
+[[go_deeper]]
+title = "Practised on a small copy"
+text = "The team first tried the whole process on a one-sixth scale telescope in Colorado. They said the real one was easier."
+
+[[words]]
+word = "Focus"
+meaning = "When light comes together at one sharp point."
+
+[[words]]
+word = "Motor"
+meaning = "Here, a tiny device that moves a mirror by a few nanometres."
+
+[[words]]
+word = "Secondary mirror"
+meaning = "The small mirror in front of the big one."

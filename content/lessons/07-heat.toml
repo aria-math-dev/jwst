@@ -1,0 +1,101 @@
+# Lesson 7: Heat management
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "heat"
+panel = "Heat"
+title = "Heat management"
+headline = "Three ways heat moves"
+subtitle = "Space removes one of them for free."
+summary = "Conduction, convection and radiation, and how Webb shuts each one down."
+picture_it = "Touch a hot pan: that is conduction. Feel warm air from a heater: that is convection. Feel the Sun on your face: that is radiation. Only the last one can cross empty space."
+question = "Which kind of heat transfer still works in a vacuum without contact?"
+answer = "Radiation."
+
+[common_mixup]
+wrong = "Space is cold, so things cool down quickly there."
+right = "With no air, a warm object can only lose heat by radiating it. That can be slow."
+
+[photo]
+caption = "Test equipment for Webb, wrapped in gold blankets inside a cold vacuum chamber, 2012."
+credit = "NASA/Chris Gunn"
+
+[at_a_glance]
+title = "stopping the heat"
+columns = ["Way", "Works in space?", "How Webb stops it"]
+rows = [
+  ["Conduction", "Yes, where parts touch", "Gaps between layers, and thin supports"],
+  ["Convection", "No, there is no air", "Nothing needed"],
+  ["Radiation", "Yes", "Shiny layers set at an angle"],
+  ["Heat made on board", "Yes", "Warm machines stay on the Sun side"],
+]
+
+[then_and_now]
+film_second = 358
+film_said = "Of about 200,000 watts arriving, less than 1 watt should get through."
+we_know_now = "NASA now speaks of milliwatts, which are thousandths of a watt. That is far below the target."
+link_text = "NASA’s Webb blog, February 2022"
+link = "https://science.nasa.gov/blogs/webb/2022/02/10/webb-is-chilling-out"
+
+[[numbers]]
+value = "3"
+text = "ways heat can move"
+
+[[numbers]]
+value = "2"
+text = "still work in space"
+
+[[numbers]]
+value = "85 °C"
+text = "on the Sun side"
+
+[[numbers]]
+value = "−233 °C"
+text = "on the cold side"
+
+[[points]]
+title = "Conduction"
+text = "Heat passes between atoms that touch. Gaps between the layers break the path, and the few parts that do cross are made to carry very little. Long, thin supports pass heat slowly, as a narrow straw passes water slowly."
+
+[[points]]
+title = "Convection"
+text = "Heat is carried by moving gas or liquid. Space is a vacuum, so there is nothing to carry it."
+
+[[points]]
+title = "Radiation"
+text = "Every warm object gives off infrared, even across empty space. This is the one that matters most. Aluminium reflects it and angled layers send it sideways."
+
+[[points]]
+title = "Emissivity"
+text = "This is how well a surface gives off heat. Silicon has a high value, so the hottest layers shed heat before it can creep into the structure."
+
+[[points]]
+title = "Where the heat goes"
+text = "Everything on the cold side glows its heat away into deep space. Webb kept cooling until the heat glowing out matched the small amount leaking in. Then its temperature settled."
+
+[[go_deeper]]
+title = "What about the hot engines?"
+text = "All thrusters sit on the warm, Sun side. Hot exhaust on the cold side would warm the mirror, and the gas could freeze onto it. The computers and the radio sit there too, for the same reason."
+
+[[go_deeper]]
+title = "Why cooling took months"
+text = "With no air around it, Webb could only lose heat by glowing. The thinner the glow gets, the slower it cools, so the last few degrees took weeks."
+
+[[go_deeper]]
+title = "Hot things glow far more"
+text = "Heat glow rises very fast with temperature. A surface at 85 °C gives off more than 6,000 times as much heat as the same surface at minus 233 °C. That is why the hot side matters so much."
+
+[[go_deeper]]
+title = "Warmed on purpose"
+text = "Traces of water from Earth’s air travel with every spacecraft. If the instruments had cooled first, that water would have frozen onto them. So heaters kept them warm for weeks, until the water had drifted away."
+
+[[words]]
+word = "Conduction"
+meaning = "Heat moving through things that touch."
+
+[[words]]
+word = "Convection"
+meaning = "Heat carried by moving air or liquid."
+
+[[words]]
+word = "Radiation"
+meaning = "Heat travelling as light, mostly infrared."

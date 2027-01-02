@@ -1,0 +1,101 @@
+# Lesson 5: The sunshield design
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "shield"
+panel = "Sunshield"
+title = "The sunshield design"
+headline = "Five thin sheets, about a tennis court"
+subtitle = "About 85 °C on one side, minus 233 °C on the other."
+summary = "How five sheets thinner than a hair stop 200,000 watts of sunlight."
+picture_it = "Sit under one umbrella on a hot day and its cloth gets warm. Now stack five umbrellas with gaps between them. Each one is cooler than the one above, and the last one hardly warms you at all."
+question = "Why are the layers separated by gaps?"
+answer = "Heat cannot conduct across empty space, and the angled gaps let it escape sideways."
+
+[common_mixup]
+wrong = "A thicker sheet would work better."
+right = "A thick sheet carries heat through itself. Thin sheets with empty gaps do not."
+
+[photo]
+caption = "A full-size test shield in 2014. The people beside it show how big it is."
+credit = "NASA/Chris Gunn"
+
+[at_a_glance]
+title = "the five layers"
+columns = ["Layer", "Thickness", "What is special"]
+rows = [
+  ["1, facing the Sun", "0.05 mm", "Pink silicon coat. Could reach about 110 °C"],
+  ["2", "0.025 mm", "Also has the silicon coat"],
+  ["3 and 4", "0.025 mm", "Aluminium coat only"],
+  ["5, under the mirror", "0.025 mm", "The coldest. Can fall to about −237 °C"],
+]
+
+[then_and_now]
+film_second = 310
+film_said = "The dark side had to reach about minus 233 °C, or 40 K."
+we_know_now = "It did. With only the shade to cool them, three of the four instruments settled between about 34 and 39 K."
+link_text = "NASA’s Webb blog, April 2022"
+link = "https://science.nasa.gov/blogs/webb/2022/04/06/webbs-mid-infrared-instrument-cooldown-continues"
+
+[[numbers]]
+value = "21 × 14 m"
+text = "about a tennis court"
+
+[[numbers]]
+value = "0.025 mm"
+text = "thickness of layers 2 to 5"
+
+[[numbers]]
+value = "200,000 W"
+text = "of sunlight arriving"
+
+[[numbers]]
+value = "under 1 W"
+text = "allowed through to the telescope"
+
+[[points]]
+title = "Five layers, not one"
+text = "One thick blanket would carry heat straight through. Five separate layers have empty space between them, and each one is colder than the one before."
+
+[[points]]
+title = "Angled gaps"
+text = "The layers are not parallel. They spread apart toward the edges, so heat bouncing between them is steered out sideways into space."
+
+[[points]]
+title = "Shrinking layers"
+text = "Each layer is a little smaller than the one below it. The mirror only ever faces the last and coldest one."
+
+[[points]]
+title = "Made to stay in shape"
+text = "Thin film does not hold a shape by itself. The sheets have moulded ridges to stiffen them, and seams that stop a small tear from running across the whole shield."
+
+[[points]]
+title = "The heat budget"
+text = "About 200,000 watts of sunlight hits the shield. Webb's engineers wanted less than 1 watt to reach the telescope. That is like taking the heat of 100 kettles and letting through less than a child’s night light."
+
+[[go_deeper]]
+title = "What is the brightest thing left?"
+text = "The shield hides the Sun, Earth and Moon. After that, the brightest source of stray light for Webb is Jupiter. It is a planet hundreds of millions of kilometres away, yet Webb is sensitive enough to notice."
+
+[[go_deeper]]
+title = "Four would probably have done"
+text = "Engineers say four layers could have kept Webb cold enough. The fifth is a safety margin, for small mistakes and for holes made by space dust."
+
+[[go_deeper]]
+title = "Folded like a paper fan"
+text = "For launch, people folded each layer by hand in a zigzag. Then the stacked layers were folded up against the two sides of the telescope."
+
+[[go_deeper]]
+title = "Every layer has its own shape"
+text = "Layer 1, facing the Sun, is the largest and almost flat. Layer 5, under the mirror, is the smallest and the most curved. The differences guide the heat outward."
+
+[[words]]
+word = "Layer"
+meaning = "One of the five thin plastic sheets."
+
+[[words]]
+word = "Watt"
+meaning = "How fast energy flows. A kettle uses about 2,000 watts."
+
+[[words]]
+word = "Vacuum"
+meaning = "Empty space with almost no air in it."

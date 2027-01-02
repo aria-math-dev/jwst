@@ -1,0 +1,101 @@
+# Lesson 8: Deployment: how Webb opens
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "deploy"
+panel = "Deployment"
+title = "Deployment: how Webb opens"
+headline = "Open Webb yourself"
+subtitle = "344 single points of failure, and no second try."
+summary = "Unfold a 3D Webb yourself, in the order it really happened, and see what opens, where and why."
+picture_it = "Think of a pop-up tent with hundreds of folds that must open by itself, in the right order, with nobody nearby to pull a stuck corner."
+question = "Why is a thin film harder to unfold than a hinged panel?"
+answer = "Films and cables can take many shapes, so their movement is hard to predict."
+
+[common_mixup]
+wrong = "Everything opened at once."
+right = "It took about two weeks for the big parts, one careful step at a time."
+
+[photo]
+caption = "The first part to open: the solar panel, just after Webb left its rocket."
+credit = "NASA, ESA"
+
+[at_a_glance]
+title = "the key dates"
+columns = ["Date", "What opened"]
+rows = [
+  ["25 December 2021", "The solar panel, minutes after release"],
+  ["31 December 2021", "Both side arms, which pulled out the shield"],
+  ["4 January 2022", "All five layers tight"],
+  ["8 January 2022", "The last mirror wing"],
+]
+
+[then_and_now]
+film_second = 703
+film_said = "Opening the shield would start on day 7 and take 3 days."
+we_know_now = "It started on 28 December, day 3, and ended on 4 January. That is eight days, with two short pauses. The film says over 300 parts could have failed. NASA’s count is 344."
+link_text = "NASA’s Webb blog, January 2022"
+link = "https://blogs.nasa.gov/webb/2022/page/9"
+
+[[numbers]]
+value = "107"
+text = "pins holding the folded sunshield"
+
+[[numbers]]
+value = "90"
+text = "cables that pull it tight"
+
+[[numbers]]
+value = "400"
+text = "pulleys, roughly"
+
+[[numbers]]
+value = "14 days"
+text = "from launch to the last mirror wing"
+
+[[points]]
+title = "Why it folds"
+text = "The open sunshield is about 21 m by 14 m. The rocket had room for something less than 5 m wide."
+
+[[points]]
+title = "Pins and cables"
+text = "107 pins held the folded shield. Each had to let go on command before motors, pulleys and cables could pull the layers out."
+
+[[points]]
+title = "Films are hard to predict"
+text = "A hinge moves the same way every time. A thin film does not: push a string and you cannot say what shape it will take. And like a parachute, the shield would open only as well as its very last folding."
+
+[[points]]
+title = "Strip, corner, corner, tighten"
+text = "The sheets start as a narrow strip. The left boom pulls one corner out, then the right boom pulls the other. Last, cables pull the five layers flat and apart, one by one."
+
+[[points]]
+title = "344 ways to fail"
+text = "That is the number of single parts whose failure could have ended the mission. About 80% were release devices. All of them worked, and only 49 such parts remained afterwards."
+
+[[go_deeper]]
+title = "Slower than you think"
+text = "After the big parts opened, the 18 mirror pieces still had to move off their launch supports. At full speed they moved about 1 mm a day, roughly as fast as grass grows."
+
+[[go_deeper]]
+title = "The switch that stayed silent"
+text = "On 31 December 2021, switches should have shown that a cover had rolled up. They did not. The team checked temperatures and tiny movements of the spacecraft instead. Both said the cover had moved, so they carried on."
+
+[[go_deeper]]
+title = "Two pauses"
+text = "On 1 January the team rested. On 2 January they adjusted the power system and turned Webb a little, because the motors that tighten the shield were warmer than they liked."
+
+[[go_deeper]]
+title = "No cameras on board"
+text = "Webb cannot film itself. Engineers said switches, motor readings and temperatures tell them more than a camera would. A camera would also need light, power and wires on the cold side."
+
+[[words]]
+word = "Deployment"
+meaning = "Opening or unfolding something after launch."
+
+[[words]]
+word = "Boom"
+meaning = "A long arm that pushes or pulls something into place."
+
+[[words]]
+word = "Release pin"
+meaning = "A small lock that holds a part still until it gets a command."

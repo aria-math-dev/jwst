@@ -1,0 +1,38 @@
+{% import "ui.html" as ui %}
+<section id="q3" class="t">{{ ui.back() }}<div class="wrap" style="padding-top:24px">{{ ui.lead("Question 3", "Connection", "How does it connect to Webb?", "Hold the ring first. Touch the valve second.", ui.plate("q3", "silver")) }}
+<div class="sim m3" id="dock3"></div>{% include "refuelling/scene-note.html" %}
+<div class="miss" style="margin-bottom:20px"><p>{% include "refuelling/paper-and-plan.html" %}</p></div><div class="miss"><p><b>Webb has no docking port, no refuelling port and no grapple fixture.</b> Everything below uses parts that were there for launch. We found no public drawings of their exact position or clearance, so this needs Northrop Grumman's drawings before it is more than a concept.</p></div>
+<div class="ln"><div><h3>To find Webb</h3><p>NASA added decals to the spacecraft bus so a future robot could judge distance and angle. Cameras and laser ranging do the rest.</p></div>
+<div><h3>To hold Webb</h3><p>A clamp band held Webb to its Ariane 5 adapter by a ring. Our tanker grips that ring with three jaws. The tugs flying today also brace against a ring, but they hold on with a probe inside the satellite’s main engine. Webb has no single engine in the middle, so the jaws must do all the holding.</p></div>
+<div><h3>To pass fuel</h3><p>Ground crews filled Webb through fill-and-drain valves. In 2013 a robot on the Space Station cut the wires, took off the caps and passed a little alcohol through an ordinary satellite fuel valve. NASA also designed a tool for hydrazine, which has only been lab tested.</p></div></div>
+<div class="two sub"><div><h3>How gentle does the touch have to be?</h3>
+<p>Webb floats at a point where small pushes grow. In our model of L2, a small drift gets 2.5 times bigger in 21 days. NASA's navigation papers add a catch: corrections toward the Sun are inefficient for Webb, and a tanker arriving from the sunlit side pushes it the other way.</p>
+<p>So the tanker coasts in slowly, lands on springs, and cancels any drift by firing away from Webb before it lets go.</p></div>
+<div><label class="sl" for="tm">Tanker mass: <b id="tmo"></b><input type="range" id="tm" min="800" max="5000" step="100" value="2000"></label>
+<label class="sl" for="tv">Closing speed: <b id="tvo"></b><input type="range" id="tv" min="0.5" max="10" step="0.5" value="2"></label><p id="tr" aria-live="polite"></p></div></div>
+
+<h3 class="sub" id="fixes">What we changed after checking our own design</h3>
+<p>Our first tanker would not have worked well enough. We compared it with NASA’s plans for OSAM-1, a mission to refuel a satellite that was never built for it, which NASA cancelled in 2024. Then we measured our model against NASA’s model of Webb.</p>
+<div class="scroll"><table><tr><th>Part</th><th>Problem in the first design</th><th>Now</th></tr>
+<tr><td>Hose vents</td><td>Hoses were unplugged while still full</td><td>Each liquid has its own vent, facing away from Webb. NASA planned a small vent thruster for this</td></tr>
+<tr><td>Braking jets</td><td>Exhaust passed within 19° of the sunshield when docked</td><td>All braking ends 5 m out, where the nearest part of Webb is about 45° away from the jet. Then they lock</td></tr>
+<tr><td>Solar wings</td><td>Docked, their shadow covered 11 to 25% of Webb’s own solar panel</td><td>Turned a quarter turn. The shadow drops to 3% at worst, and to none at most tilts</td></tr>
+<tr><td>Arms</td><td>One arm, no spare</td><td>Two. One works, one holds the camera and can take over. OSAM-1 also had two</td></tr>
+<tr><td>Tools</td><td>One simple gripper for every job</td><td>A rack of swap-on tools. We show four; OSAM-1 planned eleven tools and adapters</td></tr>
+<tr><td>Fuel meter</td><td>None</td><td>A flow meter, pressure sensor and cut-off valve on each line, as NASA planned</td></tr>
+<tr><td>Jaws</td><td>Rigid</td><td>Springs and force sensors spread the touch over about 5 cm</td></tr>
+<tr><td>Hoses</td><td>Loose on the deck</td><td>On motor-driven reels with roller guides</td></tr></table></div>
+<p style="font-size:15px;margin-top:18px">The angles, shadow and 5 m rule are our own rough geometry, not a gas-flow study. The new parts add about 210 kg, <a href="#need">listed in our tanker estimate</a>. Sources: <a href="https://ntrs.nasa.gov/api/citations/20205004116/downloads/FinalVersion-NExIS%20OSAM-1%20PTS%20Progress%20AIAA%20Prop%202020_7-1-20.pdf" target="_blank" rel="noopener">NASA on the OSAM-1 fuel system</a> and <a href="https://www.universetoday.com/155863/nasa-is-building-a-mission-that-will-refuel-and-repair-satellites-in-orbit/" target="_blank" rel="noopener">Universe Today on its arms and tools</a>.</p>
+<h3 class="sub">What could go wrong</h3>
+<div class="scroll"><table><tr><th>Risk</th><th>Why it matters</th><th>What we would do</th></tr>
+<tr><td>Jet exhaust hits the sunshield</td><td>The film is as thin as a hair and the optics are cold enough to freeze exhaust onto</td><td>Do all braking more than 5 m out, then lock those jets and coast. Leave on springs</td></tr>
+<tr><td>Fuel leak</td><td>Toxic, and it ignites on contact with the oxidiser</td><td>Gas leak test first; one liquid at a time; couplings that cannot fit the wrong valve; empty each hose before unplugging</td></tr>
+<tr><td>Too much fuel, or too fast</td><td>A stuck valve or a wrong count could overfill Webb, and nobody on Earth can react in time</td><td>A flow meter and pressure sensors, with automatic stops for amount, time and pressure</td></tr>
+<tr><td>An arm jams</td><td>With one arm the job would end half done, with a valve uncovered</td><td>A second arm with the same gripper can finish or close up</td></tr>
+<tr><td>Lock wire or cap will not come off</td><td>It was fastened by hand and never meant for a robot</td><td>Practise on a full-size copy; if it fails, stay attached and steer Webb instead</td></tr>
+<tr><td>Webb’s tanks push back</td><td>Trapped gas squeezes Webb’s fuel out of its tanks. Filling them squeezes that gas again, so the pressure climbs with every kilogram</td><td>Pump slowly, watch the pressure and stop well below the tanks’ limit. We found no public figure for that limit</td></tr>
+<tr><td>Shadow on Webb’s solar panel</td><td>Our first layout put a tanker wing under it. On NASA’s model that shaded 11 to 25% of the panel</td><td>Turn the wings to point across Webb. On the same model the shadow drops to 3% at worst, and to none at most tilts</td></tr>
+<tr><td>Signal delay</td><td>About 5 seconds each way</td><td>The tanker docks itself and waits for approval at each hold point</td></tr></table></div>
+{{ papers_behind("q3") }}
+
+{{ ui.next_links("topic") }}</div></section>

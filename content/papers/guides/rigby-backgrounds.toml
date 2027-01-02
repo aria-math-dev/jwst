@@ -1,0 +1,83 @@
+# Step-by-step guide to one paper: How dark the sky: the JWST backgrounds
+
+id = "rigby-backgrounds"
+chapter = "heat"
+key = "2211.09890"
+icon = "heat"
+caption = "Limited by the sky, not by itself"
+topics = ["heat", "shield", "webb"]
+made_from = "Full text read in part"
+lead = "Is Webb cold and dark enough? This paper measures the unwanted glow in its pictures and finds out where it comes from."
+know_first = ["zodiacal light", "stray light", "self-emission", "MJy/sr"]
+code = '''
+import math
+h, c, k = 6.626e-34, 2.998e8, 1.381e-23
+
+def glow(wavelength, T):           # Planck's law
+    x = h * c / (wavelength * k * T)
+    return 2 * h * c**2 / wavelength**5 / math.expm1(x)
+
+for T in (300, 40):
+    print(T, "K peaks at", round(2898 / T, 1), "um")
+print(f"300 K vs 40 K at 10 um: {glow(1e-5, 300) / glow(1e-5, 40):.0e} times")'''
+
+[example]
+title = "Why cold matters so much"
+steps = [
+  "A warm object glows brightest at 2,898 ÷ temperature, in micrometres.",
+  "At 300 K (room temperature): about 10 micrometres, right where Webb is looking.",
+  "At 40 K: about 72 micrometres, well outside Webb's range.",
+  "At 10 micrometres, a surface at 300 K glows more than ten trillion times brighter than one at 40 K.",
+]
+
+[[sections]]
+title = "Four kinds of unwanted light"
+where = "Section 1"
+short = "Two come from the sky and cannot be removed. Two depend on how well Webb was built."
+paragraphs = [
+  "From the sky: [[zodiacal light]] from dust between the planets, and dust in our own galaxy.",
+  "From outside the picture or the telescope: [[stray light]] that bounces off dust or structure, and [[self-emission]], the telescope's own heat glow.",
+]
+
+[[sections]]
+title = "The main result"
+where = "Abstract and Section 6"
+short = "Below 12.5 micrometres, the sky is the limit, not Webb."
+paragraphs = [
+  "For almost every use at wavelengths shorter than 12.5 micrometres, the glow of space is stronger than anything Webb adds.",
+  "The authors say this was not guaranteed, because Webb has no tube around it.",
+]
+
+[[sections]]
+title = "Darker than expected in the near infrared"
+where = "Section 6.1"
+short = "Five test fields all told the same story."
+paragraphs = [
+  "At almost all wavelengths from 1 to 4.5 micrometres the measured glow was below the prediction, so deep pictures need less time.",
+]
+
+[[sections]]
+title = "Steady in the mid infrared"
+where = "Later sections"
+short = "At long wavelengths Webb's own warmth matters, and it barely changes."
+paragraphs = [
+  "At 25 micrometres the background varied by only about 7% and did not clearly follow the angle to the Sun. The shield keeps temperatures steady.",
+]
+
+[[uses]]
+part = "Section 1"
+covers = "Sources of unwanted light"
+explains = "Why Webb has to be cold"
+page = "challenges"
+
+[[uses]]
+part = "Section 6"
+covers = "Measured against predicted"
+explains = "Proof that the sunshield works"
+page = "shield"
+
+[[uses]]
+part = "Mid infrared results"
+covers = "Glow from warm parts"
+explains = "Radiation in chapter 7"
+page = "heat"

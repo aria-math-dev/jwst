@@ -1,0 +1,101 @@
+# Lesson 3: Engineering challenges
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "challenges"
+panel = "Challenges"
+title = "Engineering challenges"
+headline = "Five problems that fight each other"
+subtitle = "Solving one usually made another harder."
+summary = "The five demands behind every design choice on Webb."
+picture_it = "Try to pack a suitcase that must be huge, light, unbreakable and ice cold, and that nobody can ever reopen. Fixing one problem makes another one worse."
+question = "Why does an infrared telescope have to be cold?"
+answer = "Warm objects give off infrared, so a warm telescope would drown out the faint signal with its own glow."
+
+[common_mixup]
+wrong = "If Webb breaks, astronauts can go and fix it."
+right = "It is about four times farther than the Moon. Nobody can reach it today."
+
+[photo]
+caption = "Webb in Houston in 2017, going into a chamber for three months of tests at the cold of space."
+credit = "NASA"
+
+[at_a_glance]
+title = "Hubble and Webb"
+columns = ["", "Hubble", "Webb"]
+rows = [
+  ["Distance from Earth", "About 500 km", "1.5 million km"],
+  ["Mirror", "2.4 m, one piece", "6.5 m, 18 pieces"],
+  ["Mostly sees", "Visible and ultraviolet light", "Infrared"],
+  ["Repairs", "Five visits by astronauts", "None possible today"],
+]
+
+[then_and_now]
+film_second = 125
+film_said = "The launch was a 10 billion dollar gamble."
+we_know_now = "It paid off. Testing in space ended on 10 July 2022. Two years later, Webb’s pictures were still about twice as sharp as the plan asked for."
+link_text = "NASA engineer’s talk, 2024"
+link = "https://ntrs.nasa.gov/citations/20240003698"
+
+[[numbers]]
+value = "−233 °C"
+text = "how cold the telescope side must be"
+
+[[numbers]]
+value = "6.5 m"
+text = "mirror width, in a nose cone under 5 m"
+
+[[numbers]]
+value = "344"
+text = "single parts that could end the mission"
+
+[[numbers]]
+value = "0"
+text = "repair visits possible"
+
+[[points]]
+title = "Stay cold"
+text = "Anything warm glows in infrared. If Webb were warm it would be blinded by its own glow, so the telescope side runs at about minus 233 °C."
+
+[[points]]
+title = "Be big but light"
+text = "Faint light needs a large mirror. A large mirror is heavy, and the rocket limits both weight and width. Every kilogram saved on the mirror could be used somewhere else."
+
+[[points]]
+title = "Work first time"
+text = "Hundreds of release devices had to work in order, in space, with nobody there to free a stuck one."
+
+[[points]]
+title = "No repair visits"
+text = "Hubble orbits close to Earth and astronauts fixed it. Webb is about four times farther than the Moon, so it has to adjust itself."
+
+[[points]]
+title = "Hold still"
+text = "Some pictures take hours. Even a tiny shake smears them, so Webb has as few moving parts as possible, and the ones it has are carefully balanced."
+
+[[go_deeper]]
+title = "Why not just put it in a tube?"
+text = "Hubble and Spitzer sit inside tubes that block stray light. A tube also traps heat. Webb is open so its heat can escape, and it uses black edges around the mirror and a shaped opening to stop stray light."
+
+[[go_deeper]]
+title = "Bigger, because infrared is blurry"
+text = "Longer waves give blurrier pictures in a mirror of the same size. Webb needs its 6.5 m just to be about as sharp in infrared as Hubble’s 2.4 m mirror is in visible light."
+
+[[go_deeper]]
+title = "Hubble’s warmth is a problem"
+text = "Hubble is close to Earth and about as warm. That is fine for visible light, but in deep infrared it would be looking past its own glow."
+
+[[go_deeper]]
+title = "Ten inventions first"
+text = "When the plan was made, ten of the technologies it needed were not ready. They included the folding mirror, the shield film, the 7 K cooler and the 250,000 tiny doors. Each had to be proved before building could start."
+
+[[words]]
+word = "Trade-off"
+meaning = "Giving up a little of one thing to get more of another."
+
+[[words]]
+word = "Backup"
+meaning = "A second part that takes over if the first one fails."
+
+[[words]]
+word = "Minus 233 °C"
+meaning = "Webb's working temperature, colder than any place on Earth."

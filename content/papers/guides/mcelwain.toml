@@ -1,0 +1,88 @@
+# Step-by-step guide to one paper: The James Webb Space Telescope Mission: Optical Telescope Element Design, Development, and Performance
+
+id = "mcelwain"
+chapter = "mir"
+key = "2301.01779"
+icon = "mirror"
+caption = "18 mirrors acting as one"
+topics = ["mirror", "calibration", "deploy", "meteoroids"]
+made_from = "Full text read in part"
+lead = "The full story of Webb's telescope: what it needed, how it was made, how it was tested and how well it works."
+know_first = ["segment", "hexapod", "cryo-polishing", "Strehl ratio"]
+code = '''
+import math
+
+def strehl(error_nm, wavelength_nm):
+    return math.exp(-(2 * math.pi * error_nm / wavelength_nm) ** 2)
+
+print("allowed  150 nm:", round(strehl(150, 2000), 2))
+print("in flight 70 nm:", round(strehl(70, 2000), 2))'''
+
+[example]
+title = "Turn mirror error into sharpness"
+steps = [
+  "Sharpness (Strehl) is about e to the power of −(2π × error ÷ wavelength)².",
+  "With the allowed 150 nm error at 2,000 nm: 0.80, exactly the requirement.",
+  "With about 70 nm in flight: 0.95.",
+]
+
+[[sections]]
+title = "Why segments"
+where = "Sections 1 to 3"
+short = "One large mirror would not fit in the rocket, so the mirror folds and adjusts itself."
+paragraphs = [
+  "The mirror has 18 hexagons: 12 in the middle and three on each of two folding wings. There is no centre [[segment]], because that space holds other optics.",
+  "Each one has a [[hexapod]] for position and one more motor for its curve.",
+]
+
+[[sections]]
+title = "Beryllium, polished for the cold"
+where = "Section 4"
+short = "A mirror that is perfect when warm is wrong when cold, so the errors were polished in on purpose."
+paragraphs = [
+  "Beryllium was chosen because it hardly changes size at Webb's working temperature, and because it is light.",
+  "Each mirror was measured cold and then polished again. This is [[cryo-polishing]]. Gold came next, with a thin clear layer on top so it could be cleaned.",
+]
+
+[[sections]]
+title = "Tested through a hurricane"
+where = "Section 4.3"
+short = "The full telescope spent about 100 days in a cold vacuum chamber in 2017."
+paragraphs = [
+  "Hurricane Harvey hit Houston in the middle of the test, and the team kept it running.",
+  "The test also showed small jumps in the mirrors as the structure settled. The same thing was later seen in space.",
+]
+
+[[sections]]
+title = "How well it works"
+where = "Section 5"
+short = "Better than the requirement in every area measured."
+paragraphs = [
+  "The light-collecting area is 25.44 square metres; 25 was needed.",
+  "The mirror passes 79% of light at 0.8 micrometres and 93% at 28.",
+  "The [[Strehl ratio]] requirement was 0.8 at 2 micrometres. Webb is well above it.",
+]
+
+[[uses]]
+part = "Section 3"
+covers = "Segments and wings"
+explains = "The folding mirror"
+page = "mirror"
+
+[[uses]]
+part = "Section 4"
+covers = "Beryllium and gold"
+explains = "Why these materials"
+page = "mirror"
+
+[[uses]]
+part = "Section 5"
+covers = "Lining up the mirrors"
+explains = "Knock the segments out of line"
+page = "calibration"
+
+[[uses]]
+part = "Section 6"
+covers = "Changes over time"
+explains = "Impacts and small jumps"
+page = "meteoroids"

@@ -1,0 +1,101 @@
+# Lesson 13: Image stabilization
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "stability"
+panel = "Steadying"
+title = "Image stabilization"
+headline = "Holding a star still"
+subtitle = "A correction every 64 milliseconds."
+summary = "Guide stars, a tilting mirror and spinning wheels keep the picture sharp."
+picture_it = "Take a photo at night while your hand shakes and the lights turn into lines. Webb's photos can take hours, so it must hold extremely still."
+question = "How can Webb turn without using fuel?"
+answer = "It speeds up or slows down its reaction wheels and turns the opposite way."
+
+[common_mixup]
+wrong = "Webb fires thrusters to aim at each target."
+right = "It turns with spinning wheels, which use electricity and no fuel."
+
+[photo]
+caption = "The same telescope, lined up and held still: one sharp star, March 2022."
+credit = "NASA, STScI"
+
+[at_a_glance]
+title = "who keeps Webb still"
+columns = ["Part", "Its job", "Uses fuel?"]
+rows = [
+  ["Guide sensor", "Watches one star", "No"],
+  ["Steering mirror", "Cancels tiny movements", "No"],
+  ["Reaction wheels", "Turn the whole telescope", "No"],
+  ["Small thrusters", "Slow the wheels when they spin too fast", "Yes"],
+]
+
+[then_and_now]
+film_second = 1540
+film_said = "Webb would correct its aim every 64 milliseconds."
+we_know_now = "It does, and it works better than planned. The guide sensor is about four times as precise as it had to be."
+link_text = "Webb commissioning report"
+link = "https://arxiv.org/pdf/2207.05632"
+
+[[numbers]]
+value = "16 a second"
+text = "corrections by the steering mirror"
+
+[[numbers]]
+value = "6"
+text = "heavy wheels that turn Webb"
+
+[[numbers]]
+value = "4"
+text = "mirrors the light meets on its way"
+
+[[numbers]]
+value = "39%"
+text = "of the sky in reach on any one day"
+
+[[points]]
+title = "Lock onto a guide star"
+text = "A sensor watches one known star. If the star drifts in its view, the telescope has moved."
+
+[[points]]
+title = "The fine steering mirror"
+text = "A small mirror inside the telescope tilts to cancel tiny movements. It gets a new correction every 64 milliseconds."
+
+[[points]]
+title = "Reaction wheels"
+text = "Six heavy wheels turn the whole telescope. Speed one up and Webb slowly turns the other way, with no fuel used."
+
+[[points]]
+title = "Emptying the wheels"
+text = "Sunlight pushing on the shield makes the wheels spin faster over time. Small thrusters slow them down again, and that uses fuel."
+
+[[points]]
+title = "Only part of the sky at once"
+text = "Webb has to keep its back to the Sun, so it can only tip and turn so far. On any one day it can reach about 39% of the sky. As it goes round the Sun, the whole sky comes into reach within six months."
+
+[[go_deeper]]
+title = "Four mirrors, not two"
+text = "Light hits the main mirror, then the small one in front. Two more sit inside: a third mirror that sharpens the whole picture, and the flat steering mirror that keeps it still."
+
+[[go_deeper]]
+title = "A camera just for guiding"
+text = "The Fine Guidance Sensor does not take science pictures. It stares at one chosen star and reports the smallest drift. Canada built it, in the same box as one of the science instruments."
+
+[[go_deeper]]
+title = "Why Webb must keep a clean grip"
+text = "Sunlight pushes on the shield all the time. The wheels soak up that push by spinning faster, until a thruster lets them slow down. Before launch, the team expected to empty the wheels several times a month. In practice it is needed about every six weeks."
+
+[[go_deeper]]
+title = "Steadier than Hubble"
+text = "Webb’s picture wobbles by about 1 milliarcsecond. That is the width of a coin seen from 5,000 km away. Hubble’s usual wobble is two to three times larger."
+
+[[words]]
+word = "Guide star"
+meaning = "A star Webb watches to check that it is not moving."
+
+[[words]]
+word = "Reaction wheel"
+meaning = "A heavy wheel. Spin it one way and Webb turns the other way."
+
+[[words]]
+word = "Exposure"
+meaning = "How long the camera collects light for one picture."

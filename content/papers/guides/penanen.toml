@@ -1,0 +1,84 @@
+# Step-by-step guide to one paper: Mid-Infrared Instrument cryocooler on James Webb Space Telescope: cooldown, commissioning, and initial performance
+
+id = "penanen"
+chapter = "cool"
+title = "Mid-Infrared Instrument cryocooler on James Webb Space Telescope: cooldown, commissioning, and initial performance"
+authors = ["Penanen", "Banks", "Breda", "Moore", "Naylor", "Petach", "Schneider", "Sukhatme", "Weilert"]
+year = 2022
+venue = "Cryocoolers 22"
+url = "https://cryocooler.org/resources/Documents/C22/021.pdf"
+icon = "cooling"
+caption = "From 300 K to 5.9 K"
+topics = ["cooling", "stability"]
+made_from = "Read through a summary of the full paper"
+lead = "How MIRI's cooler was switched on in space and brought its instrument to within 6 degrees of absolute zero."
+know_first = ["pulse tube", "Joule-Thomson stage", "pinch point", "regenerator"]
+code = '''
+T_hot, T_cold = 265, 6.2       # kelvin
+heat = 0.068                     # watts to remove
+used = 145                       # watts drawn in flight
+
+ideal = heat * (T_hot - T_cold) / T_cold
+print("least possible:", round(ideal, 1), "W")
+print("share of ideal:", f"{ideal / used:.0%}")'''
+
+[example]
+title = "How good is this cooler?"
+steps = [
+  "Physics sets a minimum: to remove heat at 5.9 K and release it near 265 K takes at least 44 watts for each watt removed.",
+  "An earlier test paper gives a cooling need of 0.068 W at 6.2 K. The minimum for that is about 2.8 W.",
+  "The real cooler uses about 145 W, so it reaches about 2% of the ideal. Part of that power cools a warmer shield too, so this is a rough comparison.",
+]
+
+[[sections]]
+title = "Four stages spread across the telescope"
+where = "Introduction"
+short = "The warm machinery stays on the Sun side. Only cold helium crosses to the instrument."
+paragraphs = [
+  "A three-stage [[pulse tube]] does the first part of the cooling. One [[Joule-Thomson stage]] does the last.",
+  "The compressors sit in the spacecraft bus near room temperature. Helium lines run from there to the instrument, and part of the line was folded for launch.",
+]
+
+[[sections]]
+title = "Cooling down without icing up"
+where = "Cooldown sections"
+short = "Going too fast would have frozen water onto the detectors."
+paragraphs = [
+  "The cooler's electronics were turned on 10 days after launch. Heaters kept the detectors warm while water vapour left the telescope.",
+]
+
+[[sections]]
+title = "The pinch point"
+where = "Pinch point section"
+short = "The one step that could stall."
+paragraphs = [
+  "Near 15 K the cooler has to hand over to its last stage. This is the [[pinch point]]. A valve closes and the pump works harder to push helium through a tiny opening.",
+  "The team practised it 25 times on the ground. In space it went as rehearsed and reached about 5.9 K.",
+]
+
+[[sections]]
+title = "No shaking, less power"
+where = "Vibration and power sections"
+short = "It used less than half its power limit and did not blur the pictures."
+paragraphs = [
+  "The pumps vibrate at about 30 and 90 times a second. Measurements in orbit showed no effect on the images.",
+  "It normally uses about 145 watts, against a limit of 400.",
+]
+
+[[uses]]
+part = "Introduction"
+covers = "Where each stage sits"
+explains = "The flow diagram in chapter 10"
+page = "cooling"
+
+[[uses]]
+part = "Pinch point"
+covers = "The last handover"
+explains = "Why it has two kinds of cooling"
+page = "cooling"
+
+[[uses]]
+part = "Vibration"
+covers = "No effect on images"
+explains = "Two pistons that cancel out"
+page = "stability"

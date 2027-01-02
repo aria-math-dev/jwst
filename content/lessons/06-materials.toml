@@ -1,0 +1,101 @@
+# Lesson 6: Material science
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "materials"
+panel = "Materials"
+title = "Material science"
+headline = "The right material for each job"
+subtitle = "Light, stable when cold, and hard to heat."
+summary = "Kapton, aluminium and silicon: what each layer of the shield is made of and why."
+picture_it = "Think of a shiny emergency blanket. The plastic makes it strong, and the thin metal coat makes it reflect heat. Webb's shield uses the same idea."
+question = "Kapton is mostly see-through. What makes it block sunlight?"
+answer = "The thin aluminium coating, which reflects light and heat."
+
+[common_mixup]
+wrong = "The sunshield is made of metal."
+right = "It is plastic film. The metal coat is hundreds of times thinner than the plastic."
+
+[photo]
+caption = "The real foil. The purple sheets are the ones coated with silicon."
+credit = "NASA/Chris Gunn"
+
+[at_a_glance]
+title = "what is made of what"
+columns = ["Material", "Where", "Why"]
+rows = [
+  ["Kapton film", "All five shield layers", "Tough, light and steady in size"],
+  ["Aluminium and silicon", "Coats on the film", "Aluminium reflects heat. Silicon gives it off"],
+  ["Beryllium and gold", "The mirror", "Beryllium holds the shape. Gold reflects infrared"],
+  ["Carbon fibre", "The frame behind the mirror", "Stiff, light and steady in the cold"],
+]
+
+[then_and_now]
+film_second = 1077
+film_said = "Beryllium has an atomic weight of 4."
+we_know_now = "That is its number in the list of elements. Its atomic weight is about 9. It is still one of the lightest metals, so the point holds."
+link_text = "Royal Society of Chemistry"
+link = "https://periodic-table.rsc.org/element/4/Beryllium"
+
+[[numbers]]
+value = "100 nm"
+text = "of aluminium on every layer"
+
+[[numbers]]
+value = "50 nm"
+text = "of silicon on the two hottest layers"
+
+[[numbers]]
+value = "48 g"
+text = "of gold on the whole mirror, like a golf ball"
+
+[[numbers]]
+value = "6 times"
+text = "stiffer than steel for its weight: beryllium"
+
+[[points]]
+title = "The shopping list"
+text = "The shield film has to be light, strong, reflective, steady in size from hot to very cold, and able to survive years of sunlight."
+
+[[points]]
+title = "Kapton"
+text = "A tough plastic film that meets most of that list. Layer 1 is 0.05 mm thick and the other four are 0.025 mm. On its own it is mostly see-through, so it needs a coating."
+
+[[points]]
+title = "Aluminium coat"
+text = "Every layer has about 100 nanometres of aluminium. It acts as a mirror for heat and gives the shield its silver look."
+
+[[points]]
+title = "Silicon coat"
+text = "The Sun side of the two hottest layers has about 50 nanometres of treated silicon. It gives off absorbed heat well, carries away static charge, and looks pink."
+
+[[points]]
+title = "A carbon frame"
+text = "The frame that holds the mirror is made of carbon fibre set in plastic. It carries more than 2.4 tonnes, yet it was built to stay steady to about 32 nanometres, thousands of times less than the width of a hair."
+
+[[go_deeper]]
+title = "Made the wrong size on purpose"
+text = "Everything shrinks when it gets cold. Engineers built the mirrors and frame slightly off, so that they would shrink into the right shape in space."
+
+[[go_deeper]]
+title = "The 100 K trick"
+text = "Beryllium stops shrinking once it is colder than about 100 K. Webb’s mirrors stay between about 35 and 50 K, so small temperature changes no longer bend them."
+
+[[go_deeper]]
+title = "Stiff is not the same as strong"
+text = "Beryllium breaks more easily than steel. But it is much harder to bend for its weight, and a mirror has to keep its shape, not carry a load."
+
+[[go_deeper]]
+title = "Made for extremes"
+text = "Kapton was invented in the 1960s. It stays stable from minus 269 °C to plus 400 °C. Webb’s shield needs only part of that range, so there is room to spare."
+
+[[words]]
+word = "Kapton"
+meaning = "A tough, golden-coloured plastic film used on many spacecraft."
+
+[[words]]
+word = "Nanometre"
+meaning = "One billionth of a metre. A hair is about 80,000 nanometres wide."
+
+[[words]]
+word = "Coating"
+meaning = "A very thin layer put on top of another material."

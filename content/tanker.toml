@@ -1,0 +1,296 @@
+# The tanker, taken apart: the tour and the 26 parts.
+# "said" is also what the recorded voice says, so changing it means recording that step again (see site/voice/).
+
+[[tour]]
+title = "On the launch pad"
+button = "Launch pad"
+said = "This is our robot tanker, folded up inside the nose of a rocket. It has one job. Fly one and a half million kilometres to the Webb telescope, and give it more fuel."
+reason = "One side of the nose cone is left out here, so that you can see in. The tanker has to fit inside it with room to spare."
+has_it_flown = "Rockets like this fly often"
+status = "ok"
+reason_heading = "Look closer:"
+
+[[tour]]
+title = "Lift-off"
+button = "Lift-off"
+said = "Lift-off. The engines burn for only a few minutes. In that time the rocket climbs out of the air, and pushes the tanker faster than any jet."
+reason = "This is the roughest part of the whole trip. The shaking is why every part is clamped and every valve is locked."
+has_it_flown = "Routine"
+status = "ok"
+
+[[tour]]
+title = "The nose cone opens"
+button = "Nose cone"
+said = "Above the air, the first stage drops away. The nose cone is no longer needed, so it splits in two. For the first time, the tanker is in open space."
+reason = "With no air there is no wind, so the shell would only be dead weight."
+has_it_flown = "Routine"
+status = "ok"
+
+[[tour]]
+title = "Flying alone"
+button = "Free"
+said = "Springs push the tanker free. Two solar wings unfold to make power. It now flies on its own, for about one hundred days."
+reason = "The next page shows that journey step by step."
+has_it_flown = "Routine"
+status = "ok"
+reason_heading = "And then?"
+
+[[tour]]
+title = "Taken apart"
+button = "Apart"
+said = "Now let us take it to pieces. Every part you see hanging here has a number, a name and a reason to be on board. There are twenty-six of them."
+reason = "Press any label to read what the part does and what it is made of."
+has_it_flown = "Our own concept"
+status = "mid"
+reason_heading = "Try it:"
+
+[[tour]]
+title = "The tools on top"
+button = "Tools"
+said = "On top are the tools. Three sprung jaws hold on to Webb. One robot arm works with tools from a rack, and a second arm is the spare. Cameras and a laser guide every move. Two hoses carry the fuel across."
+reason = "They all sit on one side, the side that faces Webb. So the tanker never has to turn round once it is close."
+has_it_flown = "Most of these tools have been tested in space, but never together"
+status = "mid"
+
+[[tour]]
+title = "The fuel inside"
+button = "Fuel"
+said = "Inside are the tanks. One holds hydrazine, with a rubber sheet that pushes it out. The other holds the oxidiser. If these two liquids ever meet, they catch fire, so they never share a pipe. A meter on each line stops the flow when Webb has enough."
+reason = "Liquids float about when nothing has weight. The rubber sheet keeps gas on one side and fuel on the other, so only fuel reaches the pipe."
+has_it_flown = "Tanks like these have flown for decades"
+status = "ok"
+
+[[tour]]
+title = "Power and brain"
+button = "Power, brain"
+said = "These parts keep it alive. The solar wings charge the battery. The computer decides. Star cameras tell it where it is pointing, and four heavy wheels turn it without using fuel."
+reason = "Three wheels are enough to aim. The fourth is a spare. In 2026 a rescue robot called LINK lost two of its three wheels, and its mission failed."
+has_it_flown = "Flown on most large spacecraft"
+status = "ok"
+reason_heading = "Why four wheels?"
+
+[[tour]]
+title = "Engines and skin"
+button = "Engines"
+said = "Twelve small thrusters move it gently, and one big engine does the long push. Two vents empty the hoses. Gold blankets keep the heat in, because hydrazine freezes at about two degrees."
+reason = "The blankets are plastic film with a thin metal coat. The plastic gives the golden colour. There is no gold in them."
+has_it_flown = "Routine"
+status = "ok"
+reason_heading = "Is it real gold?"
+
+[[tour]]
+title = "Back together"
+button = "Together"
+said = "Back together, its body is about as tall as a person. No robot has ever refuelled a space telescope. That is what this machine would have to prove."
+reason = "Every single part has a relative that has flown. The hard part is making all of them work together, far from home."
+has_it_flown = "Never flown"
+status = "no"
+reason_heading = "So what is new?"
+
+[[parts]]
+id = "jaws"
+name = "Docking jaws"
+job = "Grip the ring that once joined Webb to its rocket"
+made_of = "Aluminium legs, steel jaws, springs, and force sensors under soft pads"
+flown = "Not in this form"
+step = 5
+
+[[parts]]
+id = "arm"
+name = "Two robot arms"
+job = "One works on the fuel valves. The other holds a camera, and takes over if the first one jams"
+made_of = "Each has two hollow tubes, electric motors and cables"
+flown = "Yes"
+step = 5
+
+[[parts]]
+id = "tool"
+name = "Two grippers"
+job = "Hold the tools and the hoses"
+made_of = "Steel fingers and a small camera"
+flown = "Tested at the Space Station"
+step = 5
+
+[[parts]]
+id = "hose"
+name = "Two hoses on reels"
+job = "Carry the two liquids to Webb, with no loose loops"
+made_of = "Flexible liner inside a steel braid, wound on motor-driven reels"
+flown = "Tested at the Space Station"
+step = 5
+
+[[parts]]
+id = "eyes"
+name = "Cameras and laser"
+job = "Measure the distance to Webb"
+made_of = "Two cameras and a laser rangefinder"
+flown = "Yes"
+step = 5
+
+[[parts]]
+id = "deck"
+name = "Top deck"
+job = "Holds every tool"
+made_of = "Aluminium plate with a honeycomb core"
+flown = "Yes"
+step = 5
+
+[[parts]]
+id = "hyd"
+name = "Hydrazine tank"
+job = "Holds the fuel"
+made_of = "Titanium alloy, Ti-6Al-4V"
+flown = "Yes"
+step = 6
+
+[[parts]]
+id = "oxy"
+name = "Oxidiser tank"
+job = "Holds the liquid that lets the fuel burn"
+made_of = "Titanium, with thin metal vanes to guide the liquid"
+flown = "Yes"
+step = 6
+
+[[parts]]
+id = "rub"
+name = "Rubber sheet"
+job = "Pushes the hydrazine out of its tank"
+made_of = "AF-E-332 rubber, made to live in hydrazine"
+flown = "Yes"
+step = 6
+
+[[parts]]
+id = "bot"
+name = "Helium bottles"
+job = "Store the gas that does the pushing"
+made_of = "Carbon fibre wound over a thin metal shell"
+flown = "Yes"
+step = 6
+
+[[parts]]
+id = "pipe"
+name = "Pipes and valves"
+job = "Send each liquid the right way, and shut it off"
+made_of = "304L stainless steel"
+flown = "Yes"
+step = 6
+
+[[parts]]
+id = "frame"
+name = "Frame"
+job = "The skeleton that everything bolts to"
+made_of = "Aluminium beams"
+flown = "Yes"
+step = 8
+
+[[parts]]
+id = "wing"
+name = "Solar wings"
+job = "Make electricity"
+made_of = "Solar cells on carbon-fibre panels"
+flown = "Yes"
+step = 7
+
+[[parts]]
+id = "bat"
+name = "Battery"
+job = "Gives power when the wings are in shadow"
+made_of = "Lithium-ion cells in a metal box"
+flown = "Yes"
+step = 7
+
+[[parts]]
+id = "cpu"
+name = "Computer"
+job = "Flies the tanker and talks to Earth"
+made_of = "Chips built to survive radiation"
+flown = "Yes"
+step = 7
+
+[[parts]]
+id = "whl"
+name = "Four reaction wheels"
+job = "Turn the tanker without fuel"
+made_of = "Heavy steel wheels and motors"
+flown = "Yes"
+step = 7
+
+[[parts]]
+id = "track"
+name = "Star cameras"
+job = "Work out where the tanker is pointing"
+made_of = "Two cameras behind dark tubes"
+flown = "Yes"
+step = 7
+
+[[parts]]
+id = "dish"
+name = "Radio dish"
+job = "Sends pictures home and gets commands"
+made_of = "Carbon-fibre dish on a boom"
+flown = "Yes"
+step = 7
+
+[[parts]]
+id = "rad"
+name = "Radiator"
+job = "Gives off spare heat"
+made_of = "Metal panel covered with small mirror tiles"
+flown = "Yes"
+step = 8
+
+[[parts]]
+id = "skin"
+name = "Gold blankets"
+job = "Keep the inside warm and the sunlight out"
+made_of = "Layers of plastic film with a metal coat"
+flown = "Yes"
+step = 8
+
+[[parts]]
+id = "pods"
+name = "Small thrusters"
+job = "Move the tanker a few centimetres at a time"
+made_of = "Twelve metal nozzles in four groups. They burn hydrazine alone"
+flown = "Yes"
+step = 8
+
+[[parts]]
+id = "main"
+name = "Main engine"
+job = "Does the one long push towards L2"
+made_of = "A heat-proof metal nozzle. It burns both liquids"
+flown = "Yes"
+step = 8
+
+[[parts]]
+id = "base"
+name = "Launch ring"
+job = "Joins the tanker to its rocket"
+made_of = "Aluminium ring"
+flown = "Yes"
+step = 8
+
+[[parts]]
+id = "rack"
+name = "Tool rack"
+job = "Holds the swap-on tools: blanket hook, wire cutter, cap socket and valve key"
+made_of = "Steel tools on a carbon-fibre rack"
+flown = "Tools like these were tested at the Space Station"
+step = 5
+
+[[parts]]
+id = "meter"
+name = "Flow meters"
+job = "Measure the fuel, and stop the flow at a set amount, time or pressure"
+made_of = "A meter, a pressure sensor and a cut-off valve on each line"
+flown = "Yes, on other craft"
+step = 6
+
+[[parts]]
+id = "vent"
+name = "Hose vents"
+job = "Empty each hose, away from Webb, before it is unplugged"
+made_of = "Two small metal nozzles, one for each liquid"
+flown = "Designed by NASA, never flown"
+step = 8

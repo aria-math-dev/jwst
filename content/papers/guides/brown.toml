@@ -1,0 +1,85 @@
+# Step-by-step guide to one paper: Determination of long-term compatibility of hydrazine with selected materials of construction
+
+id = "brown"
+chapter = "hyd"
+title = "Determination of long-term compatibility of hydrazine with selected materials of construction"
+authors = ["C. T. Brown"]
+year = 1976
+venue = "AFRPL-TR-76-33"
+url = "https://apps.dtic.mil/sti/pdfs/ADA030320.pdf"
+icon = "q1"
+caption = "Ten years tested in weeks"
+topics = ["q1"]
+made_from = "Read through a summary of the full report"
+lead = "Which metal can hold hydrazine for ten years? This report found a way to test it in a few weeks."
+know_first = ["equilibrium current", "passivation", "pitting"]
+code = '''
+import math
+
+litres, rate = 461, 1.00         # tank size; mg lost per cm2 per year (titanium)
+r = (3 * litres * 1000 / (4 * math.pi)) ** (1 / 3)   # cm
+area = 4 * math.pi * r**2
+per_year = area * rate / 1000    # grams
+print(round(area), "cm2,", round(per_year), "g a year,",
+      round(per_year * 100 / 365, 1), "g in 100 days")'''
+
+[example]
+title = "How much fuel would our tank lose?"
+steps = [
+  "A round 461-litre tank has about 28,900 cm² of inside surface.",
+  "At 1.00 mg per cm² a year, titanium would destroy about 29 g a year.",
+  "On a 100-day trip that is about 8 g out of 168 kg. Fuel loss is not the problem. Gas build-up and metal damage are what must be checked.",
+]
+
+[[sections]]
+title = "A shortcut for a ten-year test"
+where = "Method"
+short = "Measure a tiny electric current and work out how fast the metal destroys the fuel."
+paragraphs = [
+  "A metal in hydrazine carries a small [[equilibrium current]]. Basic chemistry turns that current into milligrams of hydrazine lost each year.",
+  "Running a larger current copies years of contact in three to four weeks.",
+]
+
+[[sections]]
+title = "Eight metals compared"
+where = "Results"
+short = "The metal that lost the least fuel was not the winner."
+paragraphs = [
+  "Aluminium 6061 destroyed the least hydrazine, about 0.19 mg per square centimetre a year. But it suffered bad [[pitting]], which could make a tank leak.",
+  "304L steel (0.93) and titanium Ti-6Al-4V (1.00) lost a little more fuel but hardly dissolved at all.",
+]
+
+[[sections]]
+title = "Cleaning decides the result"
+where = "Cleaning section"
+short = "The same metal can pass or fail depending on how it was prepared."
+paragraphs = [
+  "304L steel protects itself. Titanium does not: it needs a nitric acid [[passivation]] first. Four titanium samples pitted, and none of them had been given that treatment.",
+  "316L steel had an unstable surface.",
+]
+
+[[sections]]
+title = "The conclusion"
+where = "Conclusions"
+short = "304L and Ti-6Al-4V give the best balance, and no metal is perfect."
+paragraphs = [
+  "Water and other impurities raised the loss in the steel and titanium group, so fuel must be very pure.",
+]
+
+[[uses]]
+part = "Results"
+covers = "Loss rates for eight metals"
+explains = "Titanium tank, 304L pipes"
+page = "q1"
+
+[[uses]]
+part = "Cleaning section"
+covers = "Nitric acid treatment"
+explains = "The passivation note in our materials list"
+page = "q1"
+
+[[uses]]
+part = "Impurities"
+covers = "Water and metals in the fuel"
+explains = "Why the tanker needs a filter"
+page = "q1"

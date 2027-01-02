@@ -1,0 +1,38 @@
+{% import "ui.html" as ui %}
+<section id="{{ lesson.id }}" class="t">{{ ui.back(extra="lw ") }}<div class="wrap lw lg">
+<aside class="rail" aria-label="Lessons in this chapter">{{ ui.mini_mirror(panels, links=true) }}<p class="mn"></p><b>{{ chapter.title }}</b><ul>
+{%- for other in chapter.lessons -%}
+<li><a href="#{{ other.id }}"{{ " aria-current=page" if other is sameas lesson }}>{{ other.title.split(":")[0] }}</a></li>
+{%- endfor -%}
+</ul></aside><div>
+{%- set picture = ui.photo(lesson.id, lesson.photo) if "photo" in lesson else ui.plate(lesson.id, "gold") -%}
+{{ ui.lead("Lesson " ~ lesson.number, lesson.title, lesson.headline, lesson.subtitle, picture) }}
+<div class="nums">
+{%- for n in lesson.numbers %}<div><b>{{ n.value }}</b><span>{{ n.text }}</span></div>{% endfor -%}
+</div>
+{{ lesson.stage }}
+<div class="pic"><h3>Picture it first</h3><p>{{ lesson.picture_it }}</p></div>
+<div class="anim" data-a="{{ lesson.id }}"></div>
+<div class="two{{ "" if lesson.figure else " solo" }}"><ol class="les">
+{%- for p in lesson.points %}<li><h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>{% endfor -%}
+</ol>
+{%- if lesson.figure %}<div class="fig"><h3 class="try">Try it</h3>{{ lesson.figure }}</div>{% endif -%}
+</div>
+{%- set table = lesson.at_a_glance -%}
+<h3 class="tbh">At a glance: {{ table.title }}</h3><div class="scroll"><table><thead><tr>
+{%- for c in table.columns %}<th>{{ c }}</th>{% endfor -%}
+</tr></thead><tbody>
+{%- for row in table.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor -%}
+</tbody></table></div>
+{%- set then = lesson.then_and_now -%}
+<div class="tn"><h3>Then and now</h3><div><p><b>A 2021 film said</b>{{ then.film_said }} <a href="https://www.youtube.com/watch?v=aICaAEXDJQQ&t={{ then.film_second }}s">{{ then.film_second // 60 }}:{{ "%02d" % (then.film_second % 60) }} in the film</a></p><p><b>What we know now</b>{{ then.we_know_now }} <a href="{{ then.link }}">{{ then.link_text }}</a></p></div></div>
+<div class="dp"><h2>Go deeper</h2>
+{%- if lesson.deeper_figure %}<div class="dfig">{{ lesson.deeper_figure }}</div>{% endif -%}
+<div class="deep">
+{%- for d in lesson.go_deeper %}<div><h3>{{ d.title }}</h3><p>{{ d.text }}</p></div>{% endfor -%}
+</div></div>
+<div class="bx"><div class="mixup"><h3>Common mix-up</h3><p class="no">{{ lesson.common_mixup.wrong }}</p><p class="yes">{{ lesson.common_mixup.right }}</p></div><div><h3>Words to know</h3><dl>
+{%- for w in lesson.words %}<dt>{{ w.word }}</dt><dd>{{ w.meaning }}</dd>{% endfor -%}
+</dl></div></div>
+<details class="qc"><summary>Quick check: {{ lesson.question }}</summary><p>{{ lesson.answer }}</p></details>
+{{ papers_behind(lesson.id) }}{{ ui.next_links("topic") }}</div></div></section>

@@ -1,0 +1,72 @@
+# Step-by-step guide to one paper: Analysis of Cooperative and Non-Cooperative Architectures for Multi-Plane On-Orbit Refueling
+
+id = "ikeya"
+chapter = "ref"
+key = "2302.14563"
+icon = "q2"
+caption = "Who should do the moving?"
+topics = ["q2", "need"]
+made_from = "Full text read in part"
+lead = "When a tanker meets a satellite, who should burn the fuel to get there? This paper gives a simple test."
+know_first = ["cooperative", "non-cooperative", "critical mass ratio"]
+code = '''
+import math
+
+def fuel(mass, dv, isp=288.5):     # rocket equation
+    return mass * (1 - math.exp(-dv / (isp * 9.80665)))
+
+print("Webb moves:  ", round(fuel(6050, 10), 1), "kg")
+print("tanker moves:", round(fuel(2000, 10), 1), "kg")'''
+
+[example]
+title = "Should Webb or the tanker move?"
+steps = [
+  "Suppose the two need to change speed by 10 m/s to meet.",
+  "Webb, at about 6,050 kg, would burn about 21 kg.",
+  "A 2,000 kg tanker would burn about 7 kg.",
+  "Webb is heavy and its fuel is precious, so the tanker should do all the moving.",
+]
+
+[[sections]]
+title = "Two ways to meet"
+where = "Introduction"
+short = "The tanker can do all the work, or both craft can move."
+paragraphs = [
+  "In the [[non-cooperative]] plan the tanker visits targets that stay still. In the [[cooperative]] plan the targets move too.",
+]
+
+[[sections]]
+title = "The balance point"
+where = "Analysis"
+short = "It depends on which craft is heavier."
+paragraphs = [
+  "The authors find a [[critical mass ratio]]. If the tanker is light compared with the target, the tanker should do the moving.",
+  "If the tanker is heavy and the targets are light, sharing the work can save fuel.",
+]
+
+[[sections]]
+title = "The test case"
+where = "Case study"
+short = "Up to 12 satellites in low Earth orbit."
+paragraphs = [
+  "Each target was 1,000 kg and needed 200 kg of fuel. Changing the tilt of an orbit cost the most.",
+  "<b>A limit for us:</b> the paper is about many satellites near Earth, not one telescope at L2. Only the mass argument carries over.",
+]
+
+[[uses]]
+part = "Introduction"
+covers = "Moving or still target"
+explains = "Webb stays still while the tanker approaches"
+page = "q2"
+
+[[uses]]
+part = "Analysis"
+covers = "Light tanker, heavy target"
+explains = "Why the tanker burns the fuel"
+page = "q2"
+
+[[uses]]
+part = "Case study"
+covers = "Fuel for each visit"
+explains = "Size of the refill"
+page = "need"

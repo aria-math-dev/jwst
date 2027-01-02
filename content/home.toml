@@ -1,0 +1,58 @@
+# The home page: the lesson chapters, and the steps of "Follow one particle of light"
+
+
+[[chapters]]
+title = "Getting there"
+text = "Why Webb exists, and how it reached an empty point in space."
+lessons = ["webb", "launch", "challenges", "orbit"]
+
+[[chapters]]
+title = "Staying cold"
+text = "The sunshield, the unfolding, and a machine that cools with sound."
+lessons = ["shield", "materials", "heat", "deploy", "meteoroids", "cooling"]
+
+[[chapters]]
+title = "Seeing clearly"
+text = "Eighteen mirrors that act as one, and hold still."
+lessons = ["mirror", "calibration", "stability"]
+
+[[chapters]]
+title = "Staying alive"
+text = "The fuel that runs down, and what comes after Webb."
+lessons = ["propulsion", "future"]
+
+[[light_steps]]
+title = "It set out long before Earth existed"
+text = "A particle of light leaves one of the first galaxies. It travels for more than 13 billion years, and space stretches it into infrared on the way."
+page = "webb"
+link_text = "Why it has to be infrared"
+
+[[light_steps]]
+title = "It lands on gold"
+text = "One of the 18 gold hexagons catches it. Gold is almost perfect at reflecting infrared."
+page = "mirror"
+link_text = "How the mirror works"
+
+[[light_steps]]
+title = "It jumps forward"
+text = "The main mirror is curved, so it throws the light to a small mirror held 7 m in front on three long legs."
+page = "calibration"
+link_text = "How the mirrors were lined up"
+
+[[light_steps]]
+title = "It goes back through the hole"
+text = "A third mirror, hidden behind the gap in the middle, makes the whole picture sharp, not only its centre."
+page = "stability"
+link_text = "Four mirrors, not two"
+
+[[light_steps]]
+title = "It is held still"
+text = "A small flat mirror tilts about 16 times a second to cancel every shake."
+page = "stability"
+link_text = "Holding a star still"
+
+[[light_steps]]
+title = "It ends on a cold chip"
+text = "The detector counts it. This only works because everything here is about 40 degrees above the coldest temperature there is."
+page = "cooling"
+link_text = "How the coldest part stays cold"

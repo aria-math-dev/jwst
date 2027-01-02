@@ -1,0 +1,55 @@
+{% import "ui.html" as ui %}
+<section id="top" class="home"><div class="wrap hero"><div><h1>Could we refuel the Webb telescope?</h1>
+<p class="lead">Webb was built with no way to refill it. Learn how it works, then judge our plan for a robot tanker.</p><p class="by">By Rudraksha Singh Rathore, Vellore Institute of Technology</p><div id="pk" aria-live="polite"><b>Pick a panel</b><p style="margin:0">Each one opens a lesson. New here? Start in the centre, then follow the gold ring.</p></div><div class="ctas"><a class="cta" href="#watch">Watch the film</a><a class="cta two2" href="#q3">See the docking in 3D</a><a class="cta two2" href="#deploy">Unfold Webb in 3D</a></div>
+<a id="go" href="#webb" hidden></a>
+<div class="key"><span style="--c:#e5b94f">Main systems</span><span style="--c:#c9cdb4">Supporting topics</span><span style="--c:#8e2018">Red label: refuelling concept</span></div></div>
+<svg id="hex" viewBox="-402 -438 804 876" role="group" aria-label="Webb's mirror as a menu of topics"><defs><clipPath id="hc"><polygon points="{{ hexagon }}"/></clipPath><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a4"/><stop offset=".5" stop-color="#d9ae4e"/><stop offset="1" stop-color="#f3d689"/></linearGradient><linearGradient id="gPale" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dcc8"/><stop offset=".5" stop-color="#b3b89d"/><stop offset="1" stop-color="#d2d6bf"/></linearGradient></defs>
+{% for side, class in [("left", "wing wl"), ("middle", ""), ("right", "wing wr")] %}
+<g{% if class %} class="{{ class }}"{% endif %}>
+{%- for p in panels if p.side == side -%}
+<a class="hx {{ p.ring }}{{ " rf" if p.is_plan }}" href="#{{ p.id }}" data-i="{{ p.id }}" aria-label="{{ p.name }}: {{ p.title }}" transform="translate({{ p.x }} {{ p.y }}) scale(.96)"><polygon class="pl" points="{{ hexagon }}"/><g clip-path="url(#hc)">{{ ui.engraving(p.id) }}<path class="nm" d="M-95 45H95V90H-95Z"/></g><polygon class="rim" points="{{ hexagon }}"/><text y="68" text-anchor="middle">{{ p.name }}</text></a>
+{% endfor %}
+</g>
+{%- endfor %}
+</svg></div></section>
+
+<section id="watch" class="home"><div class="wrap fm"><div><h2>The whole idea, as a film</h2><p>Three minutes, with captions. The opening and ending have words on screen and no voice.</p></div><video controls preload="none" playsinline poster="film-poster.jpg" src="film.mp4" aria-label="Film: how a robot tanker could reach and refuel Webb"></video></div></section>
+
+<section id="refuelling" class="home"><div class="wrap">
+{%- set cards = [] %}
+{% for page in plan_pages %}
+{% set _ = cards.append(ui.card(page, "Refuelling concept", "silver" if loop.first else "quiet", loop.first, page.highlights)) %}
+{% endfor %}
+{{ ui.chapter("The refuelling plan", "A student concept in five parts.", cards) }}
+<div class="res"><div class="bars"><h3>What we found</h3><p class="cap">Fuel to keep Webb in place for 15 years</p>
+<div class="br"><span>Refill Webb</span><i style="--w:70.1"></i><b>82 kg</b></div>
+<div class="br"><span>Stay attached and steer</span><i style="--w:74.4"><u style="--x:18.8"></u></i><b>87 to 109 kg</b></div>
+<p>Steering needs about 24% more fuel by the simple rule. Once sunlight and Webb’s wheels are worked in, it is somewhere from 7% to 33% more (striped). But it never has to open a valve. <a href="#model">See the engineering</a></p></div>
+<div class="why"><h3>Why do this at all?</h3><p>Not to rescue Webb, which has fuel for more than 20 years. It is a study of how telescopes like it could be serviced.</p><h3>What is still missing</h3><p>Public drawings of Webb’s launch ring and fuel valves, and a first meeting of two craft at L2. We found neither.</p></div></div><p style="max-width:820px">{% include "refuelling/paper-and-plan.html" %}</p><p style="margin:0"><a href="#papers">Research papers</a>, or <a href="#answers">common questions and all sources</a></p></div></section>
+
+<section id="photon" class="home"><div class="wrap"><div class="ct"><h2>Follow one particle of light</h2><p>Scroll to send it through the telescope.</p></div><div class="phg"><div class="phs2"><svg id="phv" viewBox="0 0 560 400" role="img" aria-label="Side view of Webb with the path of light through four mirrors to the detector">
+<path d="M40 372H520L470 388H90Z" class="p0"/><path d="M60 360H500" class="p0l"/>
+<g data-p="5"><rect x="36" y="232" width="66" height="74" rx="6"/><text x="69" y="326" text-anchor="middle">Detector</text></g>
+<g data-p="3"><path d="M116 178Q104 212 116 246L126 246Q114 212 126 178Z"/><text x="84" y="166" text-anchor="middle">Third mirror</text></g>
+<path d="M196 180H262V190H196ZM196 246H262V256H196Z" class="p0"/>
+<g data-p="4"><path d="M232 226L244 242L250 238L238 222Z"/><text x="290" y="276" text-anchor="middle">Steering mirror</text></g>
+<g data-p="1"><path d="M222 44Q184 110 184 180H194Q194 112 232 50ZM222 388Q184 322 184 256H194Q194 320 232 382Z"/><text x="246" y="40">Main mirror</text></g>
+<path d="M226 52L486 200M226 372L486 222" class="p0l"/>
+<g data-p="2"><path d="M486 184Q474 211 486 238L496 238V184Z"/><text x="506" y="176" text-anchor="middle">Small mirror</text></g>
+<path id="phl" d="M560 100L197 100L480 204L118 212L240 232L102 268"/></svg></div><ol class="phs">
+{% for step in home.light_steps %}
+<li><h3>{{ step.title }}</h3><p>{{ step.text }}</p><a href="#{{ step.page }}">{{ step.link_text }}</a></li>
+{% endfor %}
+</ol></div></div></section>
+
+<section id="folders" class="home"><div class="wrap">
+{% for chapter in chapters %}
+{% set cards = [] %}
+{% set pair = chapter.lessons | length == 2 %}
+{% for lesson in chapter.lessons %}
+{% set metal = "gold" if loop.first else "silver" if pair else "quiet" %}
+{% set _ = cards.append(ui.card(lesson, "Lesson " ~ lesson.number, metal, loop.first or pair, lesson.points | map(attribute="title"))) %}
+{% endfor %}
+{{ ui.chapter(chapter.title, chapter.text, cards) }}
+{% endfor %}
+</div></section>

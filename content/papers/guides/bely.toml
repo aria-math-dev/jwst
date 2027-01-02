@@ -1,0 +1,90 @@
+# Step-by-step guide to one paper: Genesis of the James Webb Space Telescope Architecture: The Designers' Story
+
+id = "bely"
+chapter = "arch"
+key = "2501.09072"
+icon = "webb"
+caption = "36 segments became 18"
+topics = ["webb", "challenges", "orbit"]
+made_from = "Full text read in part"
+lead = "The people who designed Webb explain how they got there, including the ideas that lost."
+know_first = ["Lagrange point", "deployable", "passive cooling", "descope"]
+code = '''
+import math
+
+def edge(area):                    # edge of a regular hexagon, metres
+    side = math.sqrt(2 * area / (3 * math.sqrt(3)))
+    return 6 * side
+
+old = 36 * edge(30 / 36)           # 36 segments, 30 m2 in total
+new = 18 * edge(0.866 * 1.32**2)   # 18 segments, 1.32 m across
+print(round(old), round(new), f"{1 - new/old:.0%} less edge")'''
+
+[example]
+title = "How much edge did the change save?"
+steps = [
+  "Treat each segment as a regular hexagon.",
+  "36 segments sharing 30 m² have about 122 m of edge in total.",
+  "18 segments, each 1.32 m across, have about 82 m.",
+  "That is about one third less edge to polish. This is our estimate, not a figure from the paper.",
+]
+
+[[sections]]
+title = "The design was not obvious"
+where = "Abstract"
+short = "The team looked at very different telescopes before settling on a cold, open, folding one at L2."
+paragraphs = [
+  "Earlier ideas included a 10 m one-piece mirror in high Earth orbit, a 16 m telescope on the Moon and a 4 to 6 m one drifting around the Sun.",
+  "The chosen design is a [[deployable]] telescope, open to space so it can use [[passive cooling]], placed near a [[Lagrange point]].",
+]
+
+[[sections]]
+title = "The February 1996 idea"
+where = "Section 9"
+short = "Two problems were left: how to get very cold, and where to put it. One sketch answered both."
+paragraphs = [
+  "The authors describe a turning point in late February 1996: a central hexagon with six panels folded around it, open to space, behind a shield.",
+  "They compared a high orbit around Earth, a drifting orbit around the Sun and L2. L2 needs regular [[station-keeping]], but the distance to Earth stays the same.",
+]
+
+[[sections]]
+title = "Cutting 36 segments to 18"
+where = "Section on the 2003 redesign"
+short = "The budget forced a smaller mirror. Fewer, larger segments also made it easier to build."
+paragraphs = [
+  "In 2002 the plan had 36 segments in three rings. In 2003 a [[descope]] cut the collecting area from about 30 to 25 square metres.",
+  "The team chose 18 segments in two rings. Edges are among the hardest parts of a mirror to make, and fewer segments have less edge. Each [[segment]] is about 1.3 m across, the largest the beryllium furnace could take.",
+]
+
+[[sections]]
+title = "New parts that had to be invented"
+where = "Technology sections"
+short = "Two key parts did not exist when the design was chosen."
+paragraphs = [
+  "A finer grade of beryllium, called O-30, was developed because ordinary beryllium could not be polished well enough.",
+  "Motors had to place mirrors to within 10 nanometres at about 30 K. None existed, so they were developed too.",
+]
+
+[[uses]]
+part = "Early concepts"
+covers = "The telescopes that were rejected"
+explains = "Why Webb looks so unusual"
+page = "webb"
+
+[[uses]]
+part = "Choice of orbit"
+covers = "High orbit, drift orbit or L2"
+explains = "Webb's loop around L2"
+page = "orbit"
+
+[[uses]]
+part = "2003 redesign"
+covers = "36 segments cut to 18"
+explains = "The mirror you see today"
+page = "mirror"
+
+[[uses]]
+part = "Technology work"
+covers = "Beryllium O-30 and cold motors"
+explains = "Seven motors on each segment"
+page = "calibration"

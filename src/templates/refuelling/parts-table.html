@@ -1,0 +1,5 @@
+<div class="scroll"><table class="tk pl23"><thead><tr><th>No.</th><th>Part</th><th>What it does</th><th>Made of</th><th>Has it flown?</th></tr></thead><tbody>
+{%- for part in tanker.parts -%}
+<tr><td>{{ loop.index }}</td><td><b>{{ part.name }}</b></td><td>{{ part.job }}</td><td>{{ part.made_of }}</td><td>{{ part.flown }}</td></tr>
+{%- endfor -%}
+</tbody></table></div>

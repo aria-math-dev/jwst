@@ -1,0 +1,97 @@
+# Lesson 14: Propulsion and lifespan
+# Change any words between the quotes, then run: python3 src/build.py
+
+id = "propulsion"
+panel = "Fuel"
+title = "Propulsion and lifespan"
+headline = "The one thing Webb uses up"
+subtitle = "Fuel for its orbit and its pointing."
+summary = "What is in the tanks, what it is used for, and how long it lasts."
+picture_it = "A boat anchored in a gentle current still drifts a little. Now and then you row a few strokes to get back. Webb does the same, and its fuel is the strength left in your arms."
+question = "Why does Webb not need an igniter for its larger thrusters?"
+answer = "Hydrazine and dinitrogen tetroxide catch fire on contact."
+
+[common_mixup]
+wrong = "Webb burns fuel all the time to stay in space."
+right = "It coasts almost all the time. It makes a small burn about every six weeks."
+
+[at_a_glance]
+title = "tanks and thrusters"
+columns = ["Part", "How much", "Job"]
+rows = [
+  ["Hydrazine tank", "168 kg at launch", "Feeds every thruster"],
+  ["Oxidiser tank", "133 kg at launch", "Feeds the large thrusters only"],
+  ["Large thrusters", "4", "Change or hold the orbit"],
+  ["Small thrusters", "16, in 8 pairs", "Slow the reaction wheels"],
+]
+
+[then_and_now]
+film_second = 1574
+film_said = "Webb carries 191 litres of hydrazine, enough for 10 years."
+we_know_now = "ESA said 42 US gallons, which is 159 litres. The film seems to have used the larger British gallon. ESA later gave the amount as 168 kg. It should last more than 20 years."
+link_text = "ESA on fuelling Webb"
+link = "https://www.esa.int/ESA_Multimedia/Images/2021/12/Webb_fuelled_for_launch"
+
+[[numbers]]
+value = "168 kg"
+text = "of hydrazine at launch"
+
+[[numbers]]
+value = "133 kg"
+text = "of oxidiser at launch"
+
+[[numbers]]
+value = "20"
+text = "thrusters"
+
+[[numbers]]
+value = "6 weeks"
+text = "between orbit burns, roughly"
+
+[[points]]
+title = "Two liquids"
+text = "Webb was loaded with 168 kg of hydrazine fuel and 133 kg of an oxidiser, dinitrogen tetroxide. They ignite as soon as they touch, so no spark is needed. Hydrazine also keeps for years at room temperature, so it is ready whenever it is needed."
+
+[[points]]
+title = "Two kinds of thruster"
+text = "Four larger thrusters burn both liquids for orbit changes. Sixteen small ones use hydrazine alone, which breaks down into hot gas over a catalyst."
+
+[[points]]
+title = "What uses the fuel"
+text = "Mostly small burns to stay in orbit around L2, and a little to slow the reaction wheels. Turning from one target to the next uses none, because the wheels do that."
+
+[[points]]
+title = "How long it lasts"
+text = "The plan was about 10 years. The launch was so accurate that the estimate became more than 20."
+
+[[points]]
+title = "Where the thrusters sit"
+text = "The sixteen small thrusters sit in pairs at eight places around the spacecraft body. The four larger ones come in two pairs, so each has a spare. All of them are on the warm side, away from the mirror."
+
+[[go_deeper]]
+title = "Why there is no spark plug"
+text = "Anything that could break is a risk. Two liquids that burn on contact need no igniter, so these engines can start many times over the years."
+
+[[go_deeper]]
+title = "Always push the same way"
+text = "Webb stays just on the Earth side of L2. Every correction pushes it gently outward. If it drifted past L2, it could not push itself back."
+
+[[go_deeper]]
+title = "Filled by people in sealed suits"
+text = "Both liquids are very poisonous. Filling the tanks took about ten days and ended on 3 December 2021. Only a few specialists stayed in the hall, in suits with their own air."
+
+[[go_deeper]]
+title = "What comes out of the engines"
+text = "The large thrusters make mostly nitrogen and steam. The small ones make nitrogen, hydrogen and ammonia. None of it may reach the cold mirror, where it could freeze."
+
+[[words]]
+word = "Hydrazine"
+meaning = "The fuel. It is toxic, and can also work alone."
+
+[[words]]
+word = "Oxidiser"
+meaning = "A liquid that lets fuel burn where there is no air."
+
+[[words]]
+word = "Thruster"
+meaning = "A small rocket engine."

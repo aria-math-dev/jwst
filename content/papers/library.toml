@@ -1,0 +1,670 @@
+# The reading list. "key" is a DOI or an arXiv number, looked up in records-crossref.json or records-arxiv.json.
+# read = "summary" means we worked from the abstract or text. "record" means we only confirmed that the paper exists.
+
+
+# One file each in guides/
+guide_order = [
+  "bely",
+  "menzel",
+  "rigby-performance",
+  "rigby-backgrounds",
+  "penanen",
+  "mcelwain",
+  "lajoie",
+  "brown",
+  "pierce",
+  "ikeya",
+]
+
+[[chapters]]
+id = "arch"
+title = "Mission and architecture"
+
+[[chapters]]
+id = "nav"
+title = "Orbit and navigation"
+
+[[chapters]]
+id = "heat"
+title = "Sunshield and heat"
+
+[[chapters]]
+id = "cool"
+title = "Cryocooler"
+
+[[chapters]]
+id = "mir"
+title = "Mirror and coatings"
+
+[[chapters]]
+id = "wf"
+title = "Alignment and pointing"
+
+[[chapters]]
+id = "imp"
+title = "Impacts"
+
+[[chapters]]
+id = "hyd"
+title = "Hydrazine and tank materials"
+
+[[chapters]]
+id = "ref"
+title = "Refuelling and fluid transfer"
+
+[[chapters]]
+id = "dock"
+title = "Capture, docking and robots"
+
+[[chapters]]
+id = "life"
+title = "Fuel life and uncertainty"
+
+[[papers]]
+chapter = "arch"
+key = "2304.04869"
+read = "summary"
+topics = ["webb", "launch"]
+covers = "The whole mission from first idea to working telescope, by about 1,000 authors."
+on_this_site = "The overview behind chapters 1 and 2."
+
+[[papers]]
+chapter = "arch"
+key = "10.2514/6.2004-5986"
+read = "record"
+topics = ["challenges"]
+covers = "An early description of the observatory's design and expected performance."
+on_this_site = "How the plan looked 17 years before launch."
+
+[[papers]]
+chapter = "arch"
+key = "10.1117/1.oe.51.1.011003"
+read = "summary"
+topics = ["mirror", "challenges"]
+covers = "Webb as a 6.6 m segmented telescope that cools itself to about 40 K in orbit at L2."
+on_this_site = "The short version of why it folds and why it is open to space."
+
+[[papers]]
+chapter = "arch"
+title = "Lessons learned from operating NASA's James Webb Space Telescope"
+authors = ["A. Arvai", "R. Jones", "W. McKenzie", "M. Davis", "M. T. Menzel"]
+year = 2025
+venue = "SpaceOps 2025, paper 237"
+url = "https://publications.spaceops.org/2025/download.php?doc=237__ltt13nmd.pdf"
+read = "summary"
+topics = ["propulsion", "orbit", "need"]
+covers = "What the operators learned in flight: station-keeping used 67% of budgeted fuel, wheel unloading 4%."
+on_this_site = "The real fuel figures our lifetime model is compared with."
+
+[[papers]]
+chapter = "arch"
+key = "10.2514/6.2016-5477"
+read = "record"
+topics = ["future"]
+covers = "Ways to assemble and service large space telescopes at lower cost."
+on_this_site = "The idea of building a telescope that expects visitors."
+
+[[papers]]
+chapter = "arch"
+key = "10.1109/aero53065.2022.9843415"
+read = "record"
+topics = ["future"]
+covers = "How the Roman telescope is built and the problems its team solved."
+on_this_site = "The telescope at L2 that was designed to be refuelled."
+
+[[papers]]
+chapter = "nav"
+title = "Flight dynamics planning and operations support for the JWST mission"
+authors = ["K. Richon", "J. Petersen", "A. Nicholson"]
+year = 2022
+venue = "AAS 22-611"
+url = "https://ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf"
+read = "summary"
+topics = ["orbit", "propulsion", "need"]
+covers = "The velocity budget of 109.8 m/s, the 2.5 m/s a year upkeep budget and the first four orbit burns."
+on_this_site = "The main inputs to the fuel sliders on this site."
+
+[[papers]]
+chapter = "nav"
+title = "Planning and execution of the three mid-course correction maneuvers for the James Webb Space Telescope"
+authors = ["J. Petersen", "K. Richon", "B. Stringer"]
+year = 2022
+venue = "AAS 22-610"
+url = "https://ntrs.nasa.gov/citations/20220010207"
+read = "summary"
+topics = ["launch", "orbit"]
+covers = "The three burns that put Webb on course after launch."
+on_this_site = "Why so much fuel was left over."
+
+[[papers]]
+chapter = "nav"
+title = "James Webb Space Telescope navigation optimization challenges"
+authors = ["J. B. Logan", "A. K. Verma", "S. M. Cavanaugh", "A. I. Yu"]
+year = 2024
+venue = "ISSFD 2024"
+url = "https://ntrs.nasa.gov/citations/20230018631"
+read = "summary"
+topics = ["orbit", "q3"]
+covers = "Sunlight pressure on the shield is the biggest disturbance, and burns toward the Sun are inefficient."
+on_this_site = "Why a tanker must touch Webb gently from the sunlit side."
+
+[[papers]]
+chapter = "nav"
+title = "Orbit determination for the James Webb Space Telescope during launch and early orbit"
+authors = ["J. Small", "and others"]
+year = 2022
+venue = "AAS 22-607"
+url = "https://ntrs.nasa.gov/citations/20220010187"
+read = "summary"
+topics = ["orbit"]
+covers = "How Webb's position and speed were worked out in the first months."
+on_this_site = "The accuracy a tanker would need to find Webb."
+
+[[papers]]
+chapter = "nav"
+title = "L2 station keeping maneuver strategy for the James Webb Space Telescope"
+authors = ["J. Petersen"]
+year = 2019
+venue = "AAS/AIAA Astrodynamics Conference"
+url = "https://ntrs.nasa.gov/citations/20190028877"
+read = "summary"
+topics = ["orbit"]
+covers = "A method for choosing the smallest burn that keeps Webb near L2 for 10.5 years."
+on_this_site = "The station-keeping burns in chapter 4."
+
+[[papers]]
+chapter = "nav"
+title = "James Webb Space Telescope orbit determination analysis"
+authors = ["S. Yoon", "J. Rosales", "K. Richon"]
+year = 2014
+venue = "ISSFD 2014"
+url = "https://ntrs.nasa.gov/citations/20140008865"
+read = "summary"
+topics = ["orbit", "q3"]
+covers = "Shows that Webb's speed has to be known to better than 2 cm/s."
+on_this_site = "The 2 cm/s limit in the docking push calculator."
+
+[[papers]]
+chapter = "nav"
+title = "Stationkeeping Monte Carlo simulation for the James Webb Space Telescope"
+authors = ["D. J. Dichmann", "C. M. Alberding", "W. H. Yu"]
+year = 2014
+venue = "ISSFD 2014"
+url = "https://www.issfd.org/ISSFD_2014/ISSFD24_Paper_S13-1_dichmann.pdf"
+read = "summary"
+topics = ["orbit", "need"]
+covers = "Thousands of simulated missions used to set the station-keeping fuel budget."
+on_this_site = "The pre-launch study our model is checked against."
+
+[[papers]]
+chapter = "nav"
+title = "James Webb Space Telescope station-keeping"
+authors = ["M. Beckman"]
+year = 2004
+venue = "AAS/AIAA Space Flight Mechanics"
+url = "https://ntrs.nasa.gov/citations/20040015287"
+read = "summary"
+topics = ["orbit", "stability"]
+covers = "Turning Webb before each wheel unload could cut the station-keeping budget by 60%."
+on_this_site = "A way to make the fuel last longer without a tanker."
+
+[[papers]]
+chapter = "nav"
+key = "10.1109/aero.2004.1367595"
+year = 2004 # the catalogue has it wrong
+read = "record"
+topics = ["orbit"]
+covers = "What it is like to run a spacecraft at L2."
+on_this_site = "Background for chapter 4."
+
+[[papers]]
+chapter = "nav"
+key = "10.2514/6.2006-5774"
+read = "record"
+topics = ["orbit", "stability"]
+covers = "How observations are scheduled around the limits of working at L2."
+on_this_site = "Why the schedule affects fuel use."
+
+[[papers]]
+chapter = "heat"
+key = "10.2514/6.2009-2156"
+read = "summary"
+topics = ["shield", "materials", "deploy"]
+covers = "Design, analysis and manufacture of the five-layer Kapton E membrane."
+on_this_site = "The layers in chapters 5 and 6."
+
+[[papers]]
+chapter = "heat"
+key = "10.1117/12.2234481"
+read = "record"
+topics = ["shield", "deploy"]
+covers = "A progress report on the sunshield and spacecraft before launch."
+on_this_site = "The hardware behind chapter 8."
+
+[[papers]]
+chapter = "heat"
+key = "10.3390/polym14030609"
+read = "summary"
+topics = ["shield"]
+covers = "A folding hexagonal sunshield for other telescopes, with a scale model and vibration tests."
+on_this_site = "How tension and shape stop a thin film from fluttering."
+
+[[papers]]
+chapter = "heat"
+key = "10.1117/12.2630524"
+read = "record"
+topics = ["heat"]
+covers = "Measured stray light and heat glow on Webb in orbit."
+on_this_site = "The companion to our guide on how dark Webb's sky is."
+
+[[papers]]
+chapter = "heat"
+key = "10.4271/2005-01-3041"
+read = "summary"
+topics = ["heat", "cooling"]
+covers = "An early thermal design. At that stage MIRI was going to be cooled by a block of solid hydrogen."
+on_this_site = "Shows why the cryocooler mattered: a block runs out, a closed loop does not."
+
+[[papers]]
+chapter = "heat"
+key = "10.17764/1557-2196-64.1.30"
+read = "summary"
+topics = ["calibration", "heat"]
+covers = "How NASA rebuilt its giant Chamber A to test the whole telescope cold and in vacuum."
+on_this_site = "The cold test in chapter 12."
+
+[[papers]]
+chapter = "cool"
+key = "10.1063/1.2908674"
+read = "record"
+topics = ["cooling"]
+covers = "The prototype of MIRI's cooler is shown working."
+on_this_site = "The ground version of chapter 10."
+
+[[papers]]
+chapter = "cool"
+key = "10.1088/1538-3873/acbe66"
+read = "summary"
+topics = ["cooling"]
+covers = "MIRI from design to flight. A pulse tube reaches just below 20 K and a helium expansion stage reaches about 6 K."
+on_this_site = "The two cooling stages in chapter 10."
+
+[[papers]]
+chapter = "cool"
+key = "10.32865/2346/94515"
+read = "summary"
+topics = ["cooling", "heat"]
+covers = "How MIRI's temperatures behaved in orbit, with detectors below 7 K and very steady."
+on_this_site = "Proof that the cooler did its job."
+
+[[papers]]
+chapter = "mir"
+key = "10.1117/12.549582"
+read = "record"
+topics = ["mirror"]
+covers = "How the mirror material was chosen."
+on_this_site = "Why beryllium, in chapter 11."
+
+[[papers]]
+chapter = "mir"
+key = "10.1117/12.860264"
+read = "record"
+topics = ["mirror"]
+covers = "Lessons from developing the mirror technology."
+on_this_site = "Why mirror development started early."
+
+[[papers]]
+chapter = "mir"
+key = "10.1117/12.924271"
+read = "record"
+topics = ["mirror"]
+covers = "The history and results of making Webb's mirrors."
+on_this_site = "The finished segments in chapter 11."
+
+[[papers]]
+chapter = "mir"
+key = "10.1117/12.925470"
+read = "record"
+topics = ["mirror"]
+covers = "The coatings on Webb's mirrors."
+on_this_site = "The gold layer in chapter 11."
+
+[[papers]]
+chapter = "wf"
+key = "10.1117/12.551846"
+read = "record"
+topics = ["calibration"]
+covers = "The original set of methods for lining up 18 segments."
+on_this_site = "The plan behind chapter 12."
+
+[[papers]]
+chapter = "wf"
+key = "10.1117/12.673569"
+read = "record"
+topics = ["calibration"]
+covers = "The calculation that turns blurred star images into mirror errors."
+on_this_site = "How Webb sees its own misalignment."
+
+[[papers]]
+chapter = "wf"
+key = "10.1364/ao.54.006454"
+read = "record"
+topics = ["calibration"]
+covers = "Makes the same calculation work when the mirrors start further out of place."
+on_this_site = "Recovering from a bad start."
+
+[[papers]]
+chapter = "wf"
+key = "1502.08004"
+read = "summary"
+topics = ["calibration"]
+covers = "An alternative: nudge one segment slightly and compare two star images."
+on_this_site = "A second way to line up the segments."
+
+[[papers]]
+chapter = "wf"
+key = "2610.40187"
+read = "summary"
+topics = ["calibration"]
+covers = "An open-source program that recovers Webb's mirror shape over four years of data."
+on_this_site = "You can download it and check Webb's focus yourself."
+
+[[papers]]
+chapter = "wf"
+key = "2212.12069"
+read = "summary"
+topics = ["calibration"]
+covers = "The camera that took the star images used to align the mirror."
+on_this_site = "The sensor used in chapter 12."
+
+[[papers]]
+chapter = "wf"
+key = "10.1117/12.551806"
+read = "record"
+topics = ["stability"]
+covers = "Computer models of how vibration would blur Webb's images."
+on_this_site = "The problem chapter 13 solves."
+
+[[papers]]
+chapter = "wf"
+key = "10.5589/q09-006"
+read = "record"
+topics = ["stability"]
+covers = "An overview of the Canadian-built guidance sensor."
+on_this_site = "The guide star lock in chapter 13."
+
+[[papers]]
+chapter = "wf"
+key = "2306.03277"
+read = "summary"
+topics = ["stability"]
+covers = "The science camera that shares a box with the guidance sensor, and how it works in flight."
+on_this_site = "The same unit that steadies Webb."
+
+[[papers]]
+chapter = "imp"
+key = "10.1016/j.actaastro.2012.09.012"
+read = "record"
+topics = ["meteoroids", "q1"]
+covers = "High-speed impact tests on materials used for spacecraft shields."
+on_this_site = "What a tanker could use to protect its tanks."
+
+[[papers]]
+chapter = "hyd"
+title = "Propellant/material compatibility program and results"
+authors = ["Jet Propulsion Laboratory"]
+year = 1976
+venue = "NASA-CR-149149"
+url = "https://ntrs.nasa.gov/citations/19770004254"
+read = "summary"
+topics = ["q1"]
+covers = "More than 700 sealed metal samples put into long-term storage tests with hydrazine and N₂O₄."
+on_this_site = "Long-term evidence for the tank metals."
+
+[[papers]]
+chapter = "hyd"
+title = "Material compatibility with space storable propellants: design guidebook"
+authors = ["NASA contractor report"]
+year = 1972
+venue = "NTRS 19720019028"
+url = "https://ntrs.nasa.gov/citations/19720019028"
+read = "summary"
+topics = ["q1"]
+covers = "A survey of which metals and plastics survive which propellants."
+on_this_site = "Where to look up a material before using it."
+
+[[papers]]
+chapter = "hyd"
+key = "10.2514/6.1995-2534"
+read = "summary"
+topics = ["q1"]
+covers = "Thirty years of titanium tanks with rubber diaphragms, including AF-E-332."
+on_this_site = "The tank design in our first refuelling question."
+
+[[papers]]
+chapter = "hyd"
+key = "10.2514/6.1985-1298"
+read = "record"
+topics = ["q1"]
+covers = "What affects hydrazine stored for years in 304L steel tanks."
+on_this_site = "The pipes and valves of the tanker."
+
+[[papers]]
+chapter = "hyd"
+key = "10.2514/6.1990-2063"
+read = "record"
+topics = ["q1"]
+covers = "How stainless steels behave with both of Webb's propellants."
+on_this_site = "Choosing steel for each side of the system."
+
+[[papers]]
+chapter = "hyd"
+key = "10.2514/6.1992-3710"
+read = "record"
+topics = ["q1"]
+covers = "Steel, titanium and the two joined together, in contact with MON-3 oxidiser."
+on_this_site = "Joints in the oxidiser line."
+
+[[papers]]
+chapter = "hyd"
+title = "A case history of titanium stress corrosion in nitrogen tetroxide"
+authors = ["R. E. Johnson", "G. F. Kappelt", "L. J. Korb"]
+year = 1966
+venue = "NASA"
+url = "https://ntrs.nasa.gov/citations/19670013948"
+read = "summary"
+topics = ["q1"]
+covers = "Titanium tanks that cracked during tests with very pure oxidiser."
+on_this_site = "Why the oxidiser has nitric oxide added."
+
+[[papers]]
+chapter = "ref"
+key = "10.1016/j.actaastro.2024.08.031"
+read = "summary"
+topics = ["q2"]
+covers = "Finds the quickest paths for a servicing craft to reach telescopes at L2, using Gaia and Webb as examples."
+on_this_site = "The journey in our second refuelling question."
+
+[[papers]]
+chapter = "ref"
+key = "10.1117/12.783948"
+read = "summary"
+topics = ["q3"]
+covers = "The system that moved hydrazine between two spacecraft in 2007."
+on_this_site = "Pressure and pump transfer in our third question."
+
+[[papers]]
+chapter = "ref"
+key = "10.2514/6.2025-0807"
+read = "record"
+topics = ["q3"]
+covers = "Progress on NASA's OSAM-1 refuelling system up to 2024."
+on_this_site = "The closest match to refuelling a craft not built for it."
+
+[[papers]]
+chapter = "ref"
+key = "10.2514/6.2000-5107"
+read = "record"
+topics = ["q3"]
+covers = "An overview of technologies for refuelling in orbit."
+on_this_site = "Background for the transfer step."
+
+[[papers]]
+chapter = "ref"
+key = "10.2514/6.2024-2229"
+read = "record"
+topics = ["q3"]
+covers = "How liquid sloshes while fuel moves between two joined craft."
+on_this_site = "Why the pair must stay still during transfer."
+
+[[papers]]
+chapter = "ref"
+key = "10.1016/j.actaastro.2026.04.050"
+read = "summary"
+topics = ["q3"]
+covers = "Designs and tests a docking connector for refuelling, with an O-ring seal."
+on_this_site = "What a purpose-built port looks like."
+
+[[papers]]
+chapter = "ref"
+key = "2504.07438"
+read = "summary"
+topics = ["need", "future"]
+covers = "How long a satellite should last and how much fuel to launch with, if refuelling were for sale."
+on_this_site = "The planning question Webb never had."
+
+[[papers]]
+chapter = "ref"
+title = "On-orbit satellite servicing study: project report"
+authors = ["NASA Goddard Space Flight Center"]
+year = 2010
+venue = "NASA report"
+url = "https://www.nasa.gov/wp-content/uploads/2023/10/nasa-satellite-servicing-project-report-0511.pdf"
+read = "summary"
+topics = ["q3", "future"]
+covers = "A broad NASA study that names Webb as a craft that could benefit from refuelling."
+on_this_site = "Evidence that NASA has thought about it."
+
+[[papers]]
+chapter = "dock"
+key = "10.1177/09544100221116759"
+read = "summary"
+topics = ["q3"]
+covers = "A gripper that catches the ring left over from launch, built and tested on an air table."
+on_this_site = "The grip step in our third question."
+
+[[papers]]
+chapter = "dock"
+key = "10.2514/6.2017-1555"
+read = "record"
+topics = ["q3"]
+covers = "What happens when a servicing craft grabs a satellite with bendy parts."
+on_this_site = "Webb's sunshield is a very large bendy part."
+
+[[papers]]
+chapter = "dock"
+key = "10.1016/j.paerosci.2014.03.002"
+read = "record"
+topics = ["q3"]
+covers = "A widely used review of robots for servicing satellites."
+on_this_site = "Start here for the robot arm."
+
+[[papers]]
+chapter = "dock"
+key = "10.3389/frobt.2024.1470950"
+read = "summary"
+topics = ["q3"]
+covers = "A newer survey of how space robot arms see, plan and control their moves."
+on_this_site = "The arm's software."
+
+[[papers]]
+chapter = "dock"
+key = "10.1093/nsr/nwac129"
+read = "record"
+topics = ["q3"]
+covers = "China's robots for servicing in orbit."
+on_this_site = "Another country's approach."
+
+[[papers]]
+chapter = "dock"
+key = "10.3390/aerospace12090819"
+read = "summary"
+topics = ["q3", "future"]
+covers = "A review of inspection, repair and robots in orbit, including Orbital Express."
+on_this_site = "Where the whole field stands."
+
+[[papers]]
+chapter = "dock"
+key = "2409.02324"
+read = "summary"
+topics = ["q3"]
+covers = "How cameras guide a robot arm through each phase of a servicing visit."
+on_this_site = "Using decals to line up with Webb."
+
+[[papers]]
+chapter = "dock"
+key = "2309.11648"
+read = "summary"
+topics = ["q2", "q3"]
+covers = "Uses ordinary cameras and AI for docking, so less laser equipment is needed."
+on_this_site = "A cheaper way to find Webb."
+
+[[papers]]
+chapter = "dock"
+key = "10.64861/olyu1094"
+read = "record"
+topics = ["q3"]
+covers = "How the Mission Extension Vehicle's cameras performed in high orbit."
+on_this_site = "Real docking data on a satellite not built for it."
+
+[[papers]]
+chapter = "life"
+key = "10.1016/j.envsoft.2016.02.008"
+read = "summary"
+topics = ["need"]
+covers = "A step-by-step method for finding which input matters most."
+on_this_site = "The method behind the uncertainty bars."
+
+[[papers]]
+chapter = "life"
+key = "10.1016/j.cpc.2009.09.018"
+read = "record"
+topics = ["need"]
+covers = "The formulas for splitting uncertainty between inputs."
+on_this_site = "The 92%, 6% and 2% split."
+
+[[papers]]
+chapter = "life"
+key = "10.21105/joss.00097"
+read = "summary"
+topics = ["need"]
+covers = "Free Python software that does the calculation."
+on_this_site = "The tool used for our model."
+
+[[papers]]
+chapter = "life"
+title = "Evaluation of measurement data: propagation of distributions using a Monte Carlo method"
+authors = ["JCGM"]
+year = 2008
+venue = "JCGM 101:2008"
+url = "https://doi.org/10.59161/jcgm101-2008"
+read = "summary"
+topics = ["need"]
+covers = "The international guide to using random trials for uncertainty."
+on_this_site = "Why we used 200,000 trials."
+
+[[papers]]
+chapter = "life"
+key = "10.3390/aerospace10060567"
+read = "summary"
+topics = ["need", "q1"]
+covers = "Three ways to measure the fuel left in a satellite near the end of its life."
+on_this_site = "How a tanker crew could check how empty Webb is."
+
+[[papers]]
+chapter = "life"
+key = "2409.10344"
+read = "summary"
+topics = ["need", "q3"]
+covers = "A sensor that measures liquid in a tank while it floats in weightlessness."
+on_this_site = "Knowing how much was really transferred."
