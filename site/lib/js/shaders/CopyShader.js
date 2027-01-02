@@ -1,20 +1,4 @@
-( function () {
-
-	/**
- * Full-screen textured quad shader
- */
-	var CopyShader = {
-		uniforms: {
-			'tDiffuse': {
-				value: null
-			},
-			'opacity': {
-				value: 1.0
-			}
-		},
-		vertexShader:
-  /* glsl */
-  `
+(function(){var e={uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
 
 		varying vec2 vUv;
 
@@ -23,10 +7,7 @@
 			vUv = uv;
 			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
 
-		}`,
-		fragmentShader:
-  /* glsl */
-  `
+		}`,fragmentShader:`
 
 		uniform float opacity;
 
@@ -39,9 +20,4 @@
 			vec4 texel = texture2D( tDiffuse, vUv );
 			gl_FragColor = opacity * texel;
 
-		}`
-	};
-
-	THREE.CopyShader = CopyShader;
-
-} )();
+		}`};THREE.CopyShader=e})();

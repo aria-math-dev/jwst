@@ -1,32 +1,4 @@
-( function () {
-
-	/**
- * Luminosity
- * http://en.wikipedia.org/wiki/Luminosity
- */
-
-	const LuminosityHighPassShader = {
-		shaderID: 'luminosityHighPass',
-		uniforms: {
-			'tDiffuse': {
-				value: null
-			},
-			'luminosityThreshold': {
-				value: 1.0
-			},
-			'smoothWidth': {
-				value: 1.0
-			},
-			'defaultColor': {
-				value: new THREE.Color( 0x000000 )
-			},
-			'defaultOpacity': {
-				value: 0.0
-			}
-		},
-		vertexShader:
-  /* glsl */
-  `
+(function(){const o={shaderID:"luminosityHighPass",uniforms:{tDiffuse:{value:null},luminosityThreshold:{value:1},smoothWidth:{value:1},defaultColor:{value:new THREE.Color(0)},defaultOpacity:{value:0}},vertexShader:`
 
 		varying vec2 vUv;
 
@@ -36,10 +8,7 @@
 
 			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
 
-		}`,
-		fragmentShader:
-  /* glsl */
-  `
+		}`,fragmentShader:`
 
 		uniform sampler2D tDiffuse;
 		uniform vec3 defaultColor;
@@ -63,9 +32,4 @@
 
 			gl_FragColor = mix( outputColor, texel, alpha );
 
-		}`
-	};
-
-	THREE.LuminosityHighPassShader = LuminosityHighPassShader;
-
-} )();
+		}`};THREE.LuminosityHighPassShader=o})();

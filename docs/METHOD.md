@@ -93,8 +93,8 @@ With every input at its central value, the simple case gives 24%, which is the f
 | `webbmodel/fuel.py`, `orbit.py`, `real_orbit.py`, `pointing.py`, `heat.py` | One subject each. No site code |
 | `webbmodel/montecarlo.py`, `trade.py`, `risks.py` | Uncertainty, the five options, the risk register |
 | `webbmodel/__main__.py` | Runs all of it and writes `docs/results.json`, `PARAMETERS.md` and `RISKS.md` |
-| `src/templates/engineering.html`, `src/js/engineering.js` | The engineering page. Reads only `docs/results.json` |
-| `src/js/model.js` | The sum behind the sliders, tested against Python |
+| `src/templates/engineering.html`, `src/js/engineering/charts.js` | The engineering page. Reads only `docs/results.json` |
+| `src/js/engineering/model.js` | The sum behind the sliders, tested against Python |
 
 ## Do it again yourself
 

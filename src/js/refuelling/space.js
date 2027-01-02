@@ -2,29 +2,48 @@
 // Units are metres. At L2, +y points away from the Sun.
 const SP = (() => {
   const done = {},
-    one = (k, f) => (done[k] ??= f());
+    // done once; a failed try may be made again
+    one = (k, f) =>
+      (done[k] ??= f().catch(e => {
+        delete done[k];
+        throw e;
+      }));
   const js = u =>
     new Promise((ok, no) => {
       const s = document.createElement('script');
       s.src = 'lib/' + u;
+      s.async = false;
       s.onload = ok;
       s.onerror = () => no(Error(u));
       document.head.append(s);
     });
+  // how much this device can draw: 0 low power, 1 balanced, 2 high. It sets how sharp the picture is, never the shapes
+  const net = navigator.connection || {},
+    mem = navigator.deviceMemory || 8,
+    cores = navigator.hardwareConcurrency || 8,
+    level =
+      net.saveData || mem <= 2 || cores <= 2
+        ? 0
+        : mem <= 4 || cores <= 4 || matchMedia('(pointer: coarse)').matches
+          ? 1
+          : 2,
+    small = net.saveData ? '-small' : ''; // Earth fills the view here, so only people who ask to save data get less
+  // all asked for at once, run in this order
   const libs = () =>
-    one('libs', async () => {
-      for (const u of [
-        'three.min.js',
-        'js/controls/OrbitControls.js',
-        'js/shaders/CopyShader.js',
-        'js/shaders/LuminosityHighPassShader.js',
-        'js/postprocessing/EffectComposer.js',
-        'js/postprocessing/RenderPass.js',
-        'js/postprocessing/ShaderPass.js',
-        'js/postprocessing/UnrealBloomPass.js',
-      ])
-        await js(u);
-    });
+    one('libs', () =>
+      Promise.all(
+        [
+          'three.min.js',
+          'js/controls/OrbitControls.js',
+          'js/shaders/CopyShader.js',
+          'js/shaders/LuminosityHighPassShader.js',
+          'js/postprocessing/EffectComposer.js',
+          'js/postprocessing/RenderPass.js',
+          'js/postprocessing/ShaderPass.js',
+          'js/postprocessing/UnrealBloomPass.js',
+        ].map(js),
+      ),
+    );
   // NASA 3D Resources "James Webb Space Telescope (A)", regrouped by moving part and material (tools: pack.mjs).
   // webb.json: gzip of 16-bit differences. Order per part: x, y, z, two octahedral normal values, triangle indices
   const unpack = async j => {
@@ -74,8 +93,10 @@ const SP = (() => {
       return { g, m, geo };
     });
   };
-  const webbParts = say =>
-    one('webb', async () => {
+  let tell = null;
+  const webbParts = say => {
+    tell = say || tell;
+    return one('webb', async () => {
       const r = await fetch('webb.json');
       if (!r.ok) throw Error('model ' + r.status);
       const all = MODEL_BYTES,
@@ -87,10 +108,13 @@ const SP = (() => {
         if (done) break;
         bits.push(value);
         n += value.length;
-        say && say(Math.min(99, Math.round((n / all) * 100)));
+        tell && tell(Math.min(99, Math.round((n / all) * 100)));
       }
-      return unpack(JSON.parse(await new Blob(bits).text()));
+      const model = JSON.parse(await new Blob(bits).text());
+      await libs();
+      return unpack(model);
     });
+  };
   // the assembled telescope: one geometry per material
   const whole = parts => {
     const by = {},
@@ -344,10 +368,9 @@ const SP = (() => {
       new T.MeshBasicMaterial({ color: new T.Color(60, 57, 50) }),
     );
     sky.add(disc);
-    const sun = new T.DirectionalLight(0xfffaf0, 2.2),
-      phone = Math.min(innerWidth, innerHeight) < 600;
+    const sun = new T.DirectionalLight(0xfffaf0, 2.2);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(phone ? 2048 : 4096, phone ? 2048 : 4096);
+    sun.shadow.mapSize.setScalar([1024, 2048, 4096][level]);
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.025;
     sun.shadow.radius = 1.5;
@@ -376,7 +399,7 @@ const SP = (() => {
           ball(1, 128),
           new T.MeshStandardMaterial({
             color: dot ? 0x5f86b8 : 0xc8c8c8,
-            ...(dot ? {} : { map: img('earth.webp', 1), roughnessMap: img('rough.webp') }),
+            ...(dot ? {} : { map: img(`earth${small}.webp`, 1), roughnessMap: img('rough.webp') }),
             roughness: 1,
             metalness: 0,
             envMapIntensity: 0.15,
@@ -386,7 +409,7 @@ const SP = (() => {
           ball(1.006, 128),
           new T.MeshStandardMaterial({
             color: 0x9b9fa3,
-            ...(dot ? { opacity: 0.5 } : { alphaMap: img('clouds.webp') }),
+            ...(dot ? { opacity: 0.5 } : { alphaMap: img(`clouds${small}.webp`) }),
             transparent: true,
             depthWrite: false,
             roughness: 1,
@@ -1327,5 +1350,5 @@ void main(){vec3 c=aces(texture2D(tDiffuse,u).rgb*fade);c=mix(c*12.92,1.055*pow(
   };
   const YV = 0.08; // height of the bus rim in the NASA model, where the service panel sits
   // the one Sun direction, used in every step of both scenes: 25 degrees off square-on, which Webb allows
-  return { libs, webbParts, whole, kit, sm, cl, SUN: [-0.42, -0.903, 0.085] };
+  return { libs, webbParts, whole, kit, sm, cl, level, saving: !!net.saveData, SUN: [-0.42, -0.903, 0.085] };
 })();

@@ -1,6 +1,7 @@
 // two animated 3D scenes: docking the tanker to Webb (dock3) and opening and flying it (ship3)
 const calm3 = matchMedia('(prefers-reduced-motion:reduce)').matches,
   { sm, cl } = SP;
+const built = new Set(); // scenes that hold graphics memory now
 const scene = (id, ST, D, CAM, views, make, o = {}) => {
   const root = $(id),
     N = ST.length - 1;
@@ -211,12 +212,15 @@ const scene = (id, ST, D, CAM, views, make, o = {}) => {
     cue.classList.add('big');
     cue.textContent = o.call ? 'Loading the 3D scene' : 'Loading NASA’s Webb model';
     try {
-      await SP.libs();
-      const P = o.call
-        ? null
-        : SP.whole(await SP.webbParts(p => (cue.textContent = `Loading NASA’s Webb model: ${p}%`)));
+      for (const old of built) if (!old.stage.clientWidth) old.end(); // on pages that are closed
+      const [parts] = await Promise.all([
+        o.call ? null : SP.webbParts(p => (cue.textContent = `Loading NASA’s Webb model: ${p}%`)),
+        SP.libs(),
+      ]);
+      const P = parts && SP.whole(parts);
       const T = THREE,
         R = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+      R.debug.checkShaderErrors = false;
       R.domElement.setAttribute('aria-label', 'Animated 3D scene');
       const S = new T.Scene(),
         C = new T.PerspectiveCamera(34, 1, 0.15, 9000),
@@ -405,7 +409,7 @@ const scene = (id, ST, D, CAM, views, make, o = {}) => {
         C.aspect = w / h;
         C.fov = w < 600 ? 44 : 32;
         C.updateProjectionMatrix();
-        K.size(w, h, Math.min(w < 600 ? 1.75 : 2, devicePixelRatio) * q1);
+        K.size(w, h, Math.min([1, 1.5, 2][SP.level], devicePixelRatio) * q1);
         if (big !== w < 600) {
           big = w < 600;
           jump(shown);
@@ -415,8 +419,24 @@ const scene = (id, ST, D, CAM, views, make, o = {}) => {
       stage.prepend(R.domElement);
       cue.classList.remove('big');
       cue.textContent = 'Drag to turn.';
-      new ResizeObserver(size).observe(stage);
+      const resized = new ResizeObserver(size);
+      resized.observe(stage);
       size();
+      const me = {
+        stage,
+        end: () => {
+          built.delete(me);
+          resized.disconnect();
+          cancelAnimationFrame(req);
+          draw = aim = ease = () => {};
+          O.dispose();
+          R.dispose();
+          R.forceContextLoss(); // gives back all graphics memory at once
+          for (const e of [R.domElement, over, ...Object.values(tags)]) e.remove();
+          up = 0; // built again when it is next on screen
+        },
+      };
+      built.add(me);
       // draw the inside once while “Loading” still shows, or the first press of “See inside” freezes for a second
       if (!o.call) {
         paint(t, 1, false);
@@ -427,8 +447,16 @@ const scene = (id, ST, D, CAM, views, make, o = {}) => {
       fail();
     }
   };
-  new ResizeObserver(() => {
-    if (!up && stage.clientWidth) start();
+  // when its page opens, fetch the files; build the scene when it is about to come on screen
+  new ResizeObserver((_, me) => {
+    if (!stage.clientWidth) return;
+    me.disconnect();
+    if (SP.saving) return;
+    SP.libs().catch(() => {});
+    if (!o.call) SP.webbParts().catch(() => {});
+  }).observe(stage);
+  new IntersectionObserver(all => !up && all[all.length - 1].isIntersecting && start(), {
+    rootMargin: '50% 0px',
   }).observe(stage);
 };
 // small bright patches stand in for nearby sunlit structure, so each foil facet catches something different

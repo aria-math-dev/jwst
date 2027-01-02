@@ -1,4 +1,4 @@
-// steps, texts and controls of the unfolding scene. The 3D itself is in unfold.js
+// steps, texts and controls of the unfolding scene. The 3D itself is in site/unfold.html
 const ST = [
   [
     'In the rocket',

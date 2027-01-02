@@ -1,6 +1,6 @@
-"""Draw the 3D pictures for the lesson animations into site/scenes/.
+"""Draw the 3D pictures for the lesson animations into site/scenes/, and for the unfolding chart into site/unfold/.
 
-Usage: python3 tools/lesson_pictures.py [names...]      no names: all of them
+Usage: python3 tools/lesson_pictures.py [names...]      no names: all of them. "chart" is the unfolding chart
 Needs playwright with Chrome and Pillow.
 """
 
@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 OUT = SITE / "scenes"
 PORT = 8767
+TOOLS = ("lesson_pictures.js", "unfold_pictures.js")
 SHARPER = 1.5  # drawn this much larger, then shrunk, for smooth edges
 
 DRAW = """
@@ -45,7 +46,7 @@ def page_with_tool() -> str:
     page = (SITE / "unfold.html").read_text()
     page = page.replace("function frame(now){", "function frame(now){if(window.HALT)return;", 1)
     at = page.rindex("</script>")
-    return page[:at] + (ROOT / "tools/lesson_pictures.js").read_text() + DRAW + page[at:]
+    return page[:at] + "".join([(ROOT / "tools" / f).read_text() for f in TOOLS]) + DRAW + page[at:]
 
 
 def save(name: str, url: str) -> None:
@@ -91,12 +92,18 @@ def main(wanted: list[str]) -> None:
         page = browser.new_page()
         page.on("pageerror", lambda e: print("error:", str(e)[:400]))
         html = page_with_tool()
+        page.route("**/maps/*", lambda r: r.fulfill(path=ROOT / "tools/maps" / r.request.url.split("/")[-1]))
         page.route("**/unfold.html", lambda r: r.fulfill(body=html, content_type="text/html"))
         page.goto(f"http://127.0.0.1:{PORT}/unfold.html")
         page.wait_for_function("!!window.drawPicture", timeout=120_000)
         chosen = [n for n in page.evaluate("NAMES") if asked(n)]
         for name in chosen:
             save(name, page.evaluate("([n, s]) => drawPicture(n, s)", [name, SHARPER]))
+        if asked("chart"):
+            for name, url in page.evaluate("chartPictures()"):
+                picture = Image.open(io.BytesIO(base64.b64decode(url.split(",")[1])))
+                picture.thumbnail((320, 300), Image.Resampling.LANCZOS)
+                picture.save(SITE / "unfold" / f"{name}.webp", quality=86, method=6)
         for name, grip in (("tanker-open", 0), ("tanker-gripping", 1)):
             if asked(name):
                 page.goto(f"http://127.0.0.1:{PORT}/index.html")

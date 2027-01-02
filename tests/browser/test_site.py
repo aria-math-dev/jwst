@@ -226,3 +226,21 @@ def test_every_animation_draws(tab):
         g.locator(f".anim[data-a={name}]").scroll_into_view_if_needed()
         g.wait_for_function(count, arg=name, timeout=30_000)
     assert g.bad == []
+
+
+def test_3d_scenes_give_their_memory_back(tab):
+    """Opening the 3D pages again and again must not pile up canvases or memory."""
+    g = tab("#q3")
+    devtools = g.context.new_cdp_session(g) if g.context.browser.browser_type.name == "chromium" else None
+    used = []
+    for _ in range(3):
+        for page, scene in (("q3", "dock3"), ("build", "apart3"), ("q2", "ship3")):
+            g.evaluate("page => { location.hash = page }", page)
+            g.locator(f"#{scene}").scroll_into_view_if_needed()
+            g.locator(f"#{scene} .cue", has_text="Drag to turn").wait_for(timeout=90_000)
+            assert g.locator(".stage canvas").count() == 1
+        if devtools:
+            devtools.send("HeapProfiler.collectGarbage")
+            used.append(devtools.send("Runtime.getHeapUsage")["usedSize"] / 1e6)
+    assert not used or used[2] < used[0] * 1.1 + 2, f"memory in MB after each round: {used}"
+    assert not g.bad
