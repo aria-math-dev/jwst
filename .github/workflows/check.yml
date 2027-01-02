@@ -3,16 +3,53 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  check:
+  model:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: pip install numpy
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: mypy
+      - name: Physics tests, with at least 90% coverage
+        run: python -m pytest --cov
+      - name: A fresh run must give the saved results
+        run: python -m webbmodel --check
       - run: python fuel.py
       - run: python tanker.py
       - run: python src/build.py
       - name: The built page must match the source
         run: git diff --exit-code site/index.html
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium ${{ matrix.browser }}
+      - run: npm install --silent --prefix .axe axe-core@4.14.1
+      - run: python -m pytest tests/browser --browsers ${{ matrix.browser }}
+  live:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [model, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The live site must be this version
+        run: |
+          for i in $(seq 20); do
+            curl -fsS "https://webb-refuelled.vercel.app/?v=$GITHUB_SHA" -o live.html && cmp live.html site/index.html && exit 0
+            sleep 15
+          done
+          exit 1

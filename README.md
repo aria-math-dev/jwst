@@ -14,21 +14,54 @@ The James Webb Space Telescope explained for beginners in 15 lessons and 3D, plu
 - **A three-minute film** of the whole idea
 - **A spoken tour**
 - **A research library** of 79 papers, several with plain-language guides
+- **An engineering page** with sliders, charts, risks and the source of every input
 - **Three design questions:** what carries the hydrazine, how the tanker deploys, and how it connects to Webb
 
 Lesson topics: what Webb is for, launch, design challenges, the L2 orbit, the sunshield, materials, heat, unfolding, micrometeoroids, the cryocooler, the mirror, mirror alignment, pointing, propellant, and servicing future telescopes.
 
 ## Main result
 
-A tanker that stays attached and steers Webb needs about **24% more fuel** than refilling it (101 kg against 82 kg over 15 years), and never opens a valve. With extra reaction wheel unloading at the fast end of a rough estimate (about 16 kg), the gap grows to about **44%**.
+Should a tanker refill Webb and leave, or stay attached and do the steering? Over 15 years a refill needs about 82 kg of propellant.
 
-- The middle 80% of runs give 18% to 30%.
-- Not yet covered: whether the tanker shakes Webb too much for sharp pictures, and whether the tanker lasts 15 years at L2.
-- Where every input comes from, and how sure it is: [NUMBERS.md](NUMBERS.md)
+| Assumption | Steering needs this much more | Middle 80% of 200,000 runs |
+|---|---|---|
+| The pair needs the same yearly nudge as Webb alone (simple rule) | about 24% | 18 to 29% |
+| Sunlight shoves the heavier pair about less, as our orbit model finds | about 5% | −1 to 14% |
+| The same, but Webb's wheels also fill as fast as they can | about 32% | 16 to 61% |
+
+- Fuel does not settle the question. Steering never opens a valve, but it makes Webb harder to turn and must keep working for 15 years.
+- A small electric pod would need only about a fifth of the propellant. Nobody has tested its exhaust beside a telescope this cold.
+- The biggest open question is shaking. No public data lets us answer it.
+
+This is a student model. It is not a flight design, and NASA has not reviewed it.
+
+## The engineering model
 
 ```bash
-python3 fuel.py      # the main result
-python3 tanker.py    # tanker mass, part by part (needs numpy)
+pip install -r requirements.txt
+python3 fuel.py                  # the main result
+python3 tanker.py                # tanker mass, part by part
+python3 -m webbmodel --check     # everything, compared with the saved results
+```
+
+It covers propellant, the L2 halo orbit, station-keeping, rendezvous, pointing, docking, power, heat, uncertainty, five servicing options and 14 risks.
+
+| Read | For |
+|---|---|
+| [docs/METHOD.md](docs/METHOD.md) | Equations, assumptions, code layout and limits |
+| [docs/VALIDATION.md](docs/VALIDATION.md) | Checks against JPL, NASA papers and conservation laws |
+| [docs/PARAMETERS.md](docs/PARAMETERS.md) | Every input with unit, range, source and reason |
+| [docs/RISKS.md](docs/RISKS.md) | The risk register |
+| [docs/REVIEW.md](docs/REVIEW.md) | A strict rating of the project, and what comes next |
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python3 -m pytest --cov                                   # physics, about a minute
+npm install --prefix .axe axe-core@4.14.1                 # once, for the accessibility check
+python3 -m playwright install chromium firefox webkit     # once
+python3 -m pytest tests/browser                           # the real site in a real browser, about 4 minutes
 ```
 
 ## Run the site
@@ -43,6 +76,8 @@ It works with no internet: the 3D library and fonts are in `site/lib/`. To rebui
 python3 src/build.py
 ```
 
+Vercel puts every push to `main` on the live site. GitHub runs the tests on every push.
+
 Built with HTML, CSS, JavaScript, three.js and Canvas, with Python for the build and the calculations.
 
 ## What is where
@@ -51,8 +86,11 @@ Built with HTML, CSS, JavaScript, three.js and Canvas, with Python for the build
 |---|---|
 | `site/` | The finished website |
 | `src/` | The source: lesson text, 3D scenes, animations and the build script |
-| `fuel.py`, `tanker.py` | The fuel and mass calculations |
-| `NUMBERS.md` | Sources for every number |
+| `webbmodel/` | The engineering model |
+| `fuel.py`, `tanker.py` | The main result and the tanker's mass |
+| `tests/` | Physics tests, and browser tests in `tests/browser/` |
+| `docs/` | Method, checks, inputs, risks, review and saved results |
+| `NUMBERS.md` | The key numbers to check by hand |
 | `site/lib/` | Bundled 3D library, scroll library and fonts |
 | `tools/` | How NASA's 3D model and the textures were prepared. `intro_parts.py` renders the intro's six parts. The older scripts have paths that need changing |
 
@@ -68,3 +106,5 @@ By **Rudraksha Singh Rathore**, Vellore Institute of Technology. Claude, an AI a
 - Lesson photos (`site/photos/`): NASA, with partners ESA, CSA and STScI where named. Each photo's credit is under it, and in `src/photos.py`.
 - Spoken tour and the voice in the film: made with ElevenLabs.
 - Bundled libraries and fonts, with their licences in `site/lib/`: three.js (MIT), GSAP (its own no-charge licence), and Instrument Serif, Instrument Sans, Doto and Barlow (SIL Open Font License).
+
+The code is under the [MIT licence](LICENSE). Pictures, voice, libraries and paper abstracts keep their own terms, listed there.
