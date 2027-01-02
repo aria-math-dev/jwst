@@ -109,7 +109,7 @@ Main scripts: `space.js` (3D kit), `animations/` (one scene per lesson, by chapt
 
 ## Author and credits
 
-By **Rudraksha Singh Rathore**, Vellore Institute of Technology. Claude, an AI assistant, wrote much of the code and helped with the text.
+By **Rudraksha Singh Rathore**, Vellore Institute of Technology. 
 
 - Positions of the real Webb (`webbmodel/data/`): NASA JPL Horizons.
 - Lesson animations: Webb, Earth and the Moon are NASA's model and maps, rendered by us. The star and the background galaxies are real Webb photos (NASA, ESA, CSA, STScI). The rocket, cooler, thruster and other lab parts are our own simplified models.
