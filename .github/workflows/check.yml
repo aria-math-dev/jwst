@@ -39,7 +39,12 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m playwright install --with-deps chromium ${{ matrix.browser }}
       - run: npm install --silent --prefix .axe axe-core@4.14.1
-      - run: python -m pytest tests/browser --browsers ${{ matrix.browser }}
+      - name: Open every page in the browser
+        run: |
+          python -m pytest tests/browser --browsers ${{ matrix.browser }} > out.txt && tail -3 out.txt && exit 0
+          cat out.txt
+          grep -E "^(E  |FAILED)" out.txt | cut -c1-400 | head -9 | sed "s/^/::error::/"
+          exit 1
   live:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: [model, browser]
