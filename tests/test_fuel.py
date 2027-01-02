@@ -1,4 +1,5 @@
 """Rocket equation, liquids, losses."""
+
 import math
 
 import numpy as np
@@ -41,7 +42,12 @@ def test_units_scale():
 
 
 def test_site_numbers():
-    assert [round(float(x)) for x in (fuel.refill(15), fuel.steer(15), fuel.refill(20), fuel.steer(20))] == [82, 101, 109, 135]
+    assert [round(float(x)) for x in (fuel.refill(15), fuel.steer(15), fuel.refill(20), fuel.steer(20))] == [
+        82,
+        101,
+        109,
+        135,
+    ]
 
 
 def test_with_no_tanker_weight_steering_wins():
@@ -84,9 +90,19 @@ def test_budget_closes():
     assert fuel.budget(20, reserve=0, residual=0, loss=0)["total"]["loaded"] == pytest.approx(fuel.refill(20))
 
 
-@pytest.mark.parametrize("call", [
-    lambda: fuel.burn(-1, 1, 1), lambda: fuel.burn(1, -1, 1), lambda: fuel.burn(1, 1, 0), lambda: fuel.burn(math.nan, 1, 1),
-    lambda: fuel.speed_change(10, 10, 300), lambda: fuel.split(1, 1, -1), lambda: fuel.budget(5, residual=90, loss=10), lambda: fuel.steer(5, tanker=-1)])
+@pytest.mark.parametrize(
+    "call",
+    [
+        lambda: fuel.burn(-1, 1, 1),
+        lambda: fuel.burn(1, -1, 1),
+        lambda: fuel.burn(1, 1, 0),
+        lambda: fuel.burn(math.nan, 1, 1),
+        lambda: fuel.speed_change(10, 10, 300),
+        lambda: fuel.split(1, 1, -1),
+        lambda: fuel.budget(5, residual=90, loss=10),
+        lambda: fuel.steer(5, tanker=-1),
+    ],
+)
 def test_nonsense_is_refused(call):
     with pytest.raises(ValueError):
         call()

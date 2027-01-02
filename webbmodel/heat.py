@@ -1,4 +1,5 @@
 """Power, warmth, exhaust and wear. Energy balances only: no thermal network, no ray tracing."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -16,12 +17,19 @@ def webb_power(shadow=None) -> dict[str, float]:
     shadow = v("shadow") if shadow is None else shadow
     not_negative(shadow=shadow)
     got = v("webb_array") * (1 - shadow / 100)
-    return {"before": v("webb_array") - v("webb_load"), "after": got - v("webb_load"), "margin_pct": 100 * (got / v("webb_load") - 1)}
+    return {
+        "before": v("webb_array") - v("webb_load"),
+        "after": got - v("webb_load"),
+        "margin_pct": 100 * (got / v("webb_load") - 1),
+    }
 
 
 def panel_area(load=None, years=15.0, tilt_deg=45.0, eff=None, fade=None, pack=None):
     """m2 of solar panel for the tanker to still make `load` watts after `years`, at the worst tilt."""
-    load, eff, fade, pack = (v(k) if x is None else x for x, k in ((load, "tanker_load"), (eff, "cell_eff"), (fade, "cell_fade"), (pack, "pack")))
+    load, eff, fade, pack = (
+        v(k) if x is None else x
+        for x, k in ((load, "tanker_load"), (eff, "cell_eff"), (fade, "cell_fade"), (pack, "pack"))
+    )
     positive(load=load, eff=eff, pack=pack)
     if not 0 <= tilt_deg < 90:
         raise ValueError("tilt must be from 0 up to 90 degrees")
@@ -29,7 +37,7 @@ def panel_area(load=None, years=15.0, tilt_deg=45.0, eff=None, fade=None, pack=N
 
 
 def battery(load=None, hours=13.0, depth=0.7, wh_per_kg=120.0) -> dict[str, float]:
-    """Battery to ride out a pointing fault. L2 halo orbits are chosen to avoid eclipses, and 13 hours is what Webb has."""
+    """Battery to ride out a pointing fault. L2 orbits are chosen to avoid eclipses, and 13 hours is what Webb has."""
     load = v("tanker_load") if load is None else load
     positive(load=load, hours=hours, depth=depth, wh_per_kg=wh_per_kg)
     wh = load * hours / depth
@@ -54,7 +62,7 @@ def warmth_on_shield(view=0.4, load=None) -> dict[str, float]:
     load = v("tanker_load") if load is None else load
     if not 0 <= view <= 1:
         raise ValueError("view must be from 0 to 1")
-    sun = 218000.0                                     # W on the shield, Menzel et al. 2023
+    sun = 218000.0  # W on the shield, Menzel et al. 2023
     return {"watts": load * view, "pct": 100 * load * view / sun, "layer1_k": 400 / 4 * load * view / sun}
 
 

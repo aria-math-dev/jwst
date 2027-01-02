@@ -1,6 +1,7 @@
 """Opens the real site in real browsers. Needs playwright; the accessibility test also needs axe-core:
-    npm install --prefix .axe axe-core@4.12.1 && python3 -m playwright install chromium firefox webkit
-    python3 -m pytest tests/browser --browsers chromium,firefox,webkit"""
+npm install --prefix .axe axe-core@4.12.1 && python3 -m playwright install chromium firefox webkit
+python3 -m pytest tests/browser --browsers chromium,firefox,webkit"""
+
 import functools
 import http.server
 import json
@@ -22,6 +23,7 @@ def url():
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
+
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT / "site"))
     threading.Thread(target=s.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{s.server_port}/"
@@ -36,7 +38,9 @@ def play():
 
 @pytest.fixture(scope="session")
 def browser(play, request):
-    args = ["--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] if request.param == "chromium" else []
+    args = (
+        ["--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] if request.param == "chromium" else []
+    )
     b = getattr(play, request.param).launch(args=args)
     yield b
     b.close()
@@ -52,13 +56,21 @@ def tab(browser, url):
         c.add_init_script(f"try{{localStorage.setItem('webb-theme','{theme}')}}catch{{}}")
         g = c.new_page()
         g.bad = []
-        g.on("pageerror", lambda e: "ResizeObserver loop" not in str(e) and g.bad.append(f"error: {e}"))   # a harmless notice: the size is read again on the next frame
+        g.on(
+            "pageerror", lambda e: "ResizeObserver loop" not in str(e) and g.bad.append(f"error: {e}")
+        )  # a harmless notice: the size is read again on the next frame
         g.on("response", lambda r: r.status >= 400 and g.bad.append(f"{r.status} {r.url}"))
-        g.on("request", lambda r: r.url.startswith("http") and not r.url.startswith(url) and g.bad.append(f"outside request: {r.url}"))
+        g.on(
+            "request",
+            lambda r: (
+                r.url.startswith("http") and not r.url.startswith(url) and g.bad.append(f"outside request: {r.url}")
+            ),
+        )
         g.goto(url + where)
         g.wait_for_timeout(700)
         made.append(c)
         return g
+
     yield go
     for c in made:
         c.close()
@@ -66,7 +78,11 @@ def tab(browser, url):
 
 def test_every_link_inside_the_site_goes_somewhere():
     ids = set(re.findall(r'\bid="([^"]+)"', PAGE))
-    missing = {h for h in re.findall(r'href="#([^"]+)"', PAGE) if h not in ids and "$" not in h and "{" not in h and "'" not in h}
+    missing = {
+        h
+        for h in re.findall(r'href="#([^"]+)"', PAGE)
+        if h not in ids and "$" not in h and "{" not in h and "'" not in h
+    }
     assert not missing
 
 
@@ -82,7 +98,9 @@ def test_every_page_opens_clean(tab, width):
     g = tab("#webb", width)
     for p in PAGES:
         g.evaluate("p=>{location.hash=p}", p)
-        g.wait_for_function("p=>document.getElementById(p).offsetHeight>200", arg=p, timeout=60000)   # drawing 3D without a graphics card is slow
+        g.wait_for_function(
+            "p=>document.getElementById(p).offsetHeight>200", arg=p, timeout=60000
+        )  # drawing 3D without a graphics card is slow
         g.wait_for_timeout(350)
         assert g.evaluate("document.documentElement.scrollWidth") <= width, f"{p} is wider than the screen at {width}"
         assert g.evaluate("[...document.querySelectorAll('h1')].filter(h=>h.offsetHeight).length") == 1, p
@@ -117,7 +135,7 @@ def test_sliders_show_the_python_numbers(tab):
     for _ in range(5):
         g.keyboard.press("ArrowRight")
     assert "1,760 kg" in g.locator("#o_tanker_mass").inner_text()
-    assert "takes 103 kg (26% more)" in g.locator("#m_out").inner_text()          # the simple rule follows the weight
+    assert "takes 103 kg (26% more)" in g.locator("#m_out").inner_text()  # the simple rule follows the weight
     g.locator("#m_reset").click()
     assert g.locator("#m_out").inner_text().startswith(want)
     assert not g.bad
@@ -126,7 +144,10 @@ def test_sliders_show_the_python_numbers(tab):
 def test_comparison_and_filter(tab):
     g = tab("#model")
     g.locator("#c_second").select_option("pod")
-    assert g.locator("#tt thead th:visible").all_inner_texts() == ["Refill and leave", "Small electric pod stays and steers"]
+    assert g.locator("#tt thead th:visible").all_inner_texts() == [
+        "Refill and leave",
+        "Small electric pod stays and steers",
+    ]
     g.locator("#c_first").select_option("pod")
     assert g.locator("#tt thead th:visible").count() == 2
     g.locator("#kf button", has_text="Measured").click()
@@ -144,7 +165,14 @@ def test_accessibility(tab, theme):
         g = tab("#" + p, theme=theme)
         g.wait_for_timeout(1200 if p else 2500)
         g.evaluate(AXE.read_text())
-        found += [(p, *v) for v in g.evaluate("axe.run(document,{resultTypes:['violations']}).then(r=>r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>[v.id,v.nodes[0].target.join(' '),v.nodes[0].failureSummary]))")]
+        found += [
+            (p, *v)
+            for v in g.evaluate(
+                """axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations
+                    .filter(v => ['serious', 'critical'].includes(v.impact))
+                    .map(v => [v.id, v.nodes[0].target.join(' '), v.nodes[0].failureSummary]))"""
+            )
+        ]
         g.context.close()
     assert not found
 

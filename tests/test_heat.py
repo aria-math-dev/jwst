@@ -7,7 +7,7 @@ from webbmodel.params import v
 
 def test_sunlight_at_l2():
     assert heat.sunlight() == pytest.approx(1334, abs=1)
-    assert 218000 / heat.sunlight() == pytest.approx(163, abs=1)     # two sources for the shield's area agree
+    assert 218000 / heat.sunlight() == pytest.approx(163, abs=1)  # two sources for the shield's area agree
 
 
 def test_webb_power():
@@ -46,18 +46,24 @@ def test_heater_shield_film():
 def test_film_carries_the_whole_mass():
     """The plume shape must add up to the mass that left the nozzle."""
     th = np.linspace(0, np.pi / 2, 20001)
-    per_area = heat.film(1000, 1.0, density=1e9) * np.cos(th) ** 6          # density 1e9 turns nm into kg per m2
+    per_area = heat.film(1000, 1.0, density=1e9) * np.cos(th) ** 6  # density 1e9 turns nm into kg per m2
     total = np.sum(per_area * 2 * np.pi * np.sin(th)) * (th[1] - th[0])
     assert total == pytest.approx(1.0, rel=1e-3)
 
 
 def test_survival_against_the_printed_point():
-    assert heat.survives(1.982) == pytest.approx(0.964, abs=0.003)          # Castet and Saleh 2010, Figure 1
+    assert heat.survives(1.982) == pytest.approx(0.964, abs=0.003)  # Castet and Saleh 2010, Figure 1
     assert heat.survives(0) == 1
     assert heat.survives(10) * heat.survives(5, already=10) == pytest.approx(heat.survives(15))
 
 
 def test_nonsense_is_refused():
-    for call in (lambda: heat.panel_area(tilt_deg=90), lambda: heat.warmth_on_shield(1.5), lambda: heat.battery(-1), lambda: heat.film(1, 0), lambda: heat.survives(-1)):
+    for call in (
+        lambda: heat.panel_area(tilt_deg=90),
+        lambda: heat.warmth_on_shield(1.5),
+        lambda: heat.battery(-1),
+        lambda: heat.film(1, 0),
+        lambda: heat.survives(-1),
+    ):
         with pytest.raises(ValueError):
             call()

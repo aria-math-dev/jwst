@@ -5,9 +5,10 @@ import json
 import re
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 from typing import Any
+
+from content import read_toml
 
 Paper = dict[str, Any]
 
@@ -49,15 +50,14 @@ def run(code: str) -> str:
 
 
 def load(folder: Path) -> dict[str, Any]:
-    def read_toml(name: str) -> dict[str, Any]:
-        return tomllib.loads((folder / name).read_text(encoding="utf-8"))
-
     arxiv = json.loads((folder / "records-arxiv.json").read_text(encoding="utf-8"))
     crossref = json.loads((folder / "records-crossref.json").read_text(encoding="utf-8"))
-    library = read_toml("library.toml")
-    glossary = {t["term"]: t["meaning"] for t in read_toml("glossary.toml")["terms"]}
+    library = read_toml(folder / "library.toml")
+    glossary = {t["term"]: t["meaning"] for t in read_toml(folder / "glossary.toml")["terms"]}
     all_papers = [add_record(p, arxiv, crossref) for p in library["papers"]]
-    all_guides = [add_record(read_toml(f"guides/{name}.toml"), arxiv, crossref) for name in library["guide_order"]]
+    all_guides = [
+        add_record(read_toml(folder / "guides" / f"{name}.toml"), arxiv, crossref) for name in library["guide_order"]
+    ]
     for guide in all_guides:
         guide["result"] = run(guide["code"])
 
@@ -95,4 +95,6 @@ def sentence_case(text: str) -> str:
 
 def link_key_terms(text: str) -> str:
     """Turn [[term]] into a button that shows the term's meaning."""
-    return re.sub(r"\[\[([^\[\]]+)\]\]", lambda m: f'<button class="tm" data-t="{html.escape(m[1])}">{m[1]}</button>', text)
+    return re.sub(
+        r"\[\[([^\[\]]+)\]\]", lambda m: f'<button class="tm" data-t="{html.escape(m[1])}">{m[1]}</button>', text
+    )

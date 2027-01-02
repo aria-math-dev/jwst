@@ -3,6 +3,7 @@
 Axes: z runs from the spacecraft body (sunward) to the telescope. The tanker docks at the sunward end.
 Rigid bodies and single-spring joints only. This is not a finite-element model.
 """
+
 from __future__ import annotations
 
 from functools import lru_cache
@@ -11,7 +12,7 @@ import numpy as np
 
 from .params import not_negative, positive, v
 
-MAS = np.pi / 180 / 3600e3          # one milliarcsecond in radians
+MAS = np.pi / 180 / 3600e3  # one milliarcsecond in radians
 
 
 def pressure() -> float:
@@ -37,9 +38,17 @@ def together(tanker=None, arm=None) -> dict:
     positive(tanker=tanker, arm=arm)
     webb = v("webb_mass")
     reduced = webb * tanker / (webb + tanker)
-    inertia = webb_inertia() + cylinder(tanker, v("tanker_radius"), v("tanker_length")) + reduced * arm**2 * np.diag([1.0, 1.0, 0.0])
-    return {"shift": tanker * arm / (webb + tanker), "reduced": reduced, "inertia": inertia,
-            "slew_factor": np.diag(inertia) / np.diag(webb_inertia())}
+    inertia = (
+        webb_inertia()
+        + cylinder(tanker, v("tanker_radius"), v("tanker_length"))
+        + reduced * arm**2 * np.diag([1.0, 1.0, 0.0])
+    )
+    return {
+        "shift": tanker * arm / (webb + tanker),
+        "reduced": reduced,
+        "inertia": inertia,
+        "slew_factor": np.diag(inertia) / np.diag(webb_inertia()),
+    }
 
 
 def twist(tilt_deg, tanker=None, arm=None, absorb=None, sunlit=None, area=None, webb=None) -> dict:
@@ -49,8 +58,17 @@ def twist(tilt_deg, tanker=None, arm=None, absorb=None, sunlit=None, area=None, 
     shield) still passes through it. Only the absorbed share, which pushes along the sunbeam, twists.
     Tanker part: light on the tanker itself, ahead of the balance point. It twists the other way.
     """
-    tanker, arm, absorb, sunlit, area, webb = (v(k) if x is None else x for x, k in (
-        (tanker, "tanker_mass"), (arm, "arm"), (absorb, "shield_absorb"), (sunlit, "tanker_sunlit"), (area, "srp_area"), (webb, "webb_mass")))
+    tanker, arm, absorb, sunlit, area, webb = (
+        v(k) if x is None else x
+        for x, k in (
+            (tanker, "tanker_mass"),
+            (arm, "arm"),
+            (absorb, "shield_absorb"),
+            (sunlit, "tanker_sunlit"),
+            (area, "srp_area"),
+            (webb, "webb_mass"),
+        )
+    )
     th = np.radians(tilt_deg)
     shift = tanker * arm / (webb + tanker)
     shield = pressure() * area * absorb * shift * np.cos(th) * np.sin(th)
@@ -91,8 +109,14 @@ def docking(speed_cms=None, offset=None, stroke=0.05, tanker=None, arm=None) -> 
     both = together(tanker, arm)
     m = both["reduced"]
     spin = m * speed * offset
-    return {"webb_dv_cms": 100 * speed * m / v("webb_mass"), "energy_j": m * speed**2 / 2, "force_n": m * speed**2 / stroke,
-            "spin_nms": spin, "rate_arcsec_s": spin / both["inertia"][1, 1] / MAS / 1000, "share_of_wheels": spin / v("wheel_store")}
+    return {
+        "webb_dv_cms": 100 * speed * m / v("webb_mass"),
+        "energy_j": m * speed**2 / 2,
+        "force_n": m * speed**2 / stroke,
+        "spin_nms": spin,
+        "rate_arcsec_s": spin / both["inertia"][1, 1] / MAS / 1000,
+        "share_of_wheels": spin / v("wheel_store"),
+    }
 
 
 def joint_stiffness(hz, tanker=None, arm=None) -> float:
@@ -131,7 +155,7 @@ def strehl(wobble_mas: float, micron: float = 2.0, mirror: float = 6.5) -> float
     Worked out from the mirror's own transfer function, with no fitted formula."""
     not_negative(wobble_mas=wobble_mas)
     positive(micron=micron, mirror=mirror)
-    x = (np.arange(4000) + 0.5) / 4000                                      # share of the finest detail
+    x = (np.arange(4000) + 0.5) / 4000  # share of the finest detail
     mtf = 2 / np.pi * (np.arccos(x) - x * np.sqrt(1 - x * x))
     blur = np.exp(-2 * (np.pi * wobble_mas * MAS * x * mirror / (micron * 1e-6)) ** 2)
     return float(np.sum(mtf * blur * x) / np.sum(mtf * x))

@@ -4,4 +4,6 @@ def pytest_addoption(parser):
 
 def pytest_generate_tests(metafunc):
     if "browser" in metafunc.fixturenames:
-        metafunc.parametrize("browser", metafunc.config.getoption("--browsers").split(","), indirect=True, scope="session")
+        metafunc.parametrize(
+            "browser", metafunc.config.getoption("--browsers").split(","), indirect=True, scope="session"
+        )

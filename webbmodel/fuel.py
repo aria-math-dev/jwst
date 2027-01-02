@@ -1,4 +1,5 @@
 """Propellant: the rocket equation, the two liquids, losses, and masses that change as fuel burns."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -48,7 +49,9 @@ def break_even_mass(webb=None, isp_webb=None, isp_tanker=None):
     return webb * (b / a - 1)
 
 
-def yearly(years: int, attached: bool, upkeep=None, tanker_dry=1585.0, tanker_liquid=None, webb_dry=5860.0, webb_liquid=190.0):
+def yearly(
+    years: int, attached: bool, upkeep=None, tanker_dry=1585.0, tanker_liquid=None, webb_dry=5860.0, webb_liquid=190.0
+):
     """Burn the propellant one year at a time, with every mass updated. Checks the one-line formulas above.
 
     webb_dry is 6,161 - 301 kg. webb_liquid is what makes up the 6,050 kg used elsewhere.
@@ -92,11 +95,16 @@ def budget(years, mix=None, reserve=None, residual=None, loss=None, **kw) -> dic
     unload = kw.get("unload", v("unload")) * years
     main = float(refill(years, **kw)) - unload
     out = {}
-    for name, use in zip(("hydrazine", "oxidiser"), split(main, unload, mix)):
+    for name, use in zip(("hydrazine", "oxidiser"), split(main, unload, mix), strict=True):
         delivered = use * (1 + reserve)
         through_hose = delivered / (1 - loss)
         loaded = through_hose / (1 - residual)
-        out[name] = {"used": use, "reserve": delivered - use, "lost in hoses": through_hose - delivered,
-                     "stuck in tanks": loaded - through_hose, "loaded": loaded}
+        out[name] = {
+            "used": use,
+            "reserve": delivered - use,
+            "lost in hoses": through_hose - delivered,
+            "stuck in tanks": loaded - through_hose,
+            "loaded": loaded,
+        }
     out["total"] = {k: out["hydrazine"][k] + out["oxidiser"][k] for k in out["hydrazine"]}
     return out

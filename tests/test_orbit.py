@@ -1,4 +1,5 @@
 """Conservation, published benchmarks and linear-against-full checks for the three-body model."""
+
 import numpy as np
 import pytest
 
@@ -8,17 +9,17 @@ from webbmodel.params import v
 ROWS = [np.array([r["x"], 0, r["z"], 0, r["vy"], 0]) for r in o.JPL_ROWS]
 
 
-@pytest.mark.parametrize("row,s0", list(zip(o.JPL_ROWS, ROWS)))
+@pytest.mark.parametrize("row,s0", list(zip(o.JPL_ROWS, ROWS, strict=True)))
 def test_jpl_orbit_closes_in_our_integrator(row, s0):
     w = o.fly(s0, row["period"]).y[:, -1]
-    assert np.linalg.norm(w[:3] - s0[:3]) * o.LU < 0.001          # km, after a 180 day lap
+    assert np.linalg.norm(w[:3] - s0[:3]) * o.LU < 0.001  # km, after a 180 day lap
     assert o.jacobi(s0) == pytest.approx(row["jacobi"], abs=1e-12)
 
 
 @pytest.mark.parametrize("row", o.JPL_ROWS)
 def test_our_own_search_finds_the_jpl_orbit(row):
     h = o.halo(row["z"], (row["x"] + 1e-6, row["vy"] * 1.001))
-    assert abs(h.start[0] - row["x"]) * o.LU < 0.001              # km
+    assert abs(h.start[0] - row["x"]) * o.LU < 0.001  # km
     assert h.period == pytest.approx(row["period"], rel=1e-9)
     assert h.stability == pytest.approx(row["stability"], rel=1e-7)
 
@@ -37,6 +38,7 @@ def test_forward_then_back_returns(halo):
 
 def test_answer_settles_as_the_tolerance_tightens():
     from scipy.integrate import solve_ivp
+
     best, miss = o.fly(ROWS[0], 3.0).y[:, -1], []
     for tol in (1e-5, 1e-7, 1e-9):
         y = solve_ivp(o.rates, (0, 3.0), ROWS[0], method="DOP853", rtol=tol, atol=tol * 1e-2).y[:, -1]
@@ -46,8 +48,8 @@ def test_answer_settles_as_the_tolerance_tightens():
 
 def test_l2_is_a_balance_point():
     assert np.allclose(o.rates(0, [o.l2(), 0, 0, 0, 0, 0]), 0, atol=1e-12)
-    assert o.l2() == pytest.approx(1.01009043578556, abs=1e-11)       # JPL's value
-    assert o.l2(4e-5) < o.l2()                                        # sunlight moves it towards the Sun
+    assert o.l2() == pytest.approx(1.01009043578556, abs=1e-11)  # JPL's value
+    assert o.l2(4e-5) < o.l2()  # sunlight moves it towards the Sun
 
 
 def test_gradient_against_finite_differences(halo):
@@ -64,7 +66,7 @@ def test_growth_matrix_keeps_volume_and_pairs_up(halo):
 
 
 def test_orbit_size_matches_the_published_webb_orbit(halo):
-    size = halo.size_km()                                             # Petersen 2019: 771,000 by 418,000 km, about six months
+    size = halo.size_km()  # Petersen 2019: 771,000 by 418,000 km, about six months
     assert size["y"] == pytest.approx(771_000, rel=0.01)
     assert size["z"] == pytest.approx(418_000, rel=0.001)
     assert halo.days == pytest.approx(180, rel=0.01)
@@ -86,16 +88,19 @@ def test_legs_predict_the_full_equations(halo):
     assert np.allclose(real, leg.phi @ err, rtol=0, atol=0.01 * np.linalg.norm(real))
     push = v("sun_flux") / v("light") * v("srp_area") * v("srp_cr") / v("webb_mass")
     real = o.fly(s0, t, halo.beta * 1.1).y[:, -1] - plain
-    guess = 0.1 * push * leg.push / 1.0202                           # push is for 1 au; the orbit is 1.01 au out
+    guess = 0.1 * push * leg.push / 1.0202  # push is for 1 au; the orbit is 1.01 au out
     assert np.linalg.norm(real - guess) < 0.02 * np.linalg.norm(real)
 
 
 def test_one_correction_stops_the_runaway(halo):
-    """The same burn rule, flown in the full equations: without it the error runs away, with it the error stays small."""
+    """The same burn rule in the full equations: without it the error runs away, with it the error stays small."""
     leg = o.legs(halo, laps=1)[0]
     err = np.array([0, 0, 0, 2.0, 1.0, 0.5]) * o.CMS
     fix = np.concatenate([np.zeros(3), -(err @ leg.watch) * leg.watch[3:]])
-    far = lambda e: np.linalg.norm(o.fly(halo.start + e, halo.period, halo.beta).y[:3, -1] - halo.start[:3]) * o.LU
+
+    def far(e):
+        return np.linalg.norm(o.fly(halo.start + e, halo.period, halo.beta).y[:3, -1] - halo.start[:3]) * o.LU
+
     assert far(err) > 20 * far(err + fix)
 
 
@@ -104,14 +109,17 @@ def test_holding_the_orbit(halo):
     r = o.hold(plan, v("webb_mass"), 400)
     again = o.hold(plan, v("webb_mass"), 400)
     assert np.array_equal(r["per_year"], again["per_year"])
-    assert np.max(r["drift_km"]) < 50_000                             # stays within 7% of the orbit's width
+    assert np.max(r["drift_km"]) < 50_000  # stays within 7% of the orbit's width
     assert np.median(o.hold(plan, v("webb_mass"), 400, skip=3)["per_year"]) != np.median(r["per_year"])
 
 
 def test_allowed_burn_directions():
     away = np.array([1.0, 0, 0])
     cone = (37.0, 90.0)
-    at = lambda deg: np.array([np.cos(np.radians(deg)), np.sin(np.radians(deg)), 0])
+
+    def at(deg):
+        return np.array([np.cos(np.radians(deg)), np.sin(np.radians(deg)), 0])
+
     for want, got in ((50, 50), (20, 37), (0, 37), (115, 90), (180, 90)):
         u, share = o.aim(at(want), away, cone)
         assert np.degrees(np.arccos(u @ away)) == pytest.approx(got)
@@ -123,7 +131,9 @@ def test_allowed_burn_directions():
 def test_spread_grows(halo):
     km = o.spread(halo, np.array([1.0, 21, 90, 180]))
     assert np.all(np.diff(km) > 0)
-    assert km[0] == pytest.approx(np.sqrt(3 * (3**2 + (0.4 * 0.864) ** 2)), rel=0.01)   # one day: error plus speed times time
+    assert km[0] == pytest.approx(
+        np.sqrt(3 * (3**2 + (0.4 * 0.864) ** 2)), rel=0.01
+    )  # one day: error plus speed times time
 
 
 def test_free_path_from_near_earth(halo):
@@ -140,7 +150,12 @@ def test_meeting(halo):
 
 
 def test_nonsense_is_refused(halo):
-    for call in (lambda: o.fly(np.full(6, np.nan), 1), lambda: o.hold([], -5), lambda: o.hold([], 6050, 10, errors={"luck": 1}), lambda: o.lightness(0)):
+    for call in (
+        lambda: o.fly(np.full(6, np.nan), 1),
+        lambda: o.hold([], -5),
+        lambda: o.hold([], 6050, 10, errors={"luck": 1}),
+        lambda: o.lightness(0),
+    ):
         with pytest.raises(ValueError):
             call()
     with pytest.raises(RuntimeError):

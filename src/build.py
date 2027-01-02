@@ -4,13 +4,13 @@ Run: python3 src/build.py
 """
 
 import json
-import tomllib
 from pathlib import Path
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 import papers
+from content import read_toml
 from panels import HEXAGON, lay_out_panels
 
 SRC = Path(__file__).resolve().parent
@@ -71,10 +71,6 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8").strip("\n")
 
 
-def read_toml(path: Path) -> dict[str, Any]:
-    return tomllib.loads(path.read_text(encoding="utf-8"))
-
-
 def read_template(name: str) -> str:
     """A piece of a lesson that only some lessons have; empty if this one has none."""
     path = SRC / "templates" / f"{name}.html"
@@ -130,7 +126,10 @@ def chart_data(results: dict[str, Any]) -> dict[str, Any]:
 
 def join_scripts(data: dict[str, Any]) -> str:
     """The data the scripts use, then the scripts. The two tanker files share a block of their own."""
-    constants = [f"const {name} = {json.dumps(value, ensure_ascii=False, separators=(',', ':'))};" for name, value in data.items()]
+    constants = [
+        f"const {name} = {json.dumps(value, ensure_ascii=False, separators=(',', ':'))};"
+        for name, value in data.items()
+    ]
     shared = [read(SRC / "js" / f"{name}.js") for name in SCRIPTS]
     tanker = [read(SRC / "js" / f"{name}.js") for name in TANKER_SCRIPTS]
     return "\n".join([*constants, *shared, "{", *tanker, "}", read(SRC / "js" / "start.js")])
@@ -153,7 +152,11 @@ def build() -> str:
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    env.filters |= {"authors": papers.short_authors, "key_terms": papers.link_key_terms, "sentence_case": papers.sentence_case}
+    env.filters |= {
+        "authors": papers.short_authors,
+        "key_terms": papers.link_key_terms,
+        "sentence_case": papers.sentence_case,
+    }
     behind = env.get_template("papers-behind.html")
     env.globals |= {
         "num": number,
@@ -183,7 +186,9 @@ def build() -> str:
         engravings={path.stem: read(path) for path in sorted((SRC / "art").glob("*.svg"))},
         hexagon=HEXAGON,
         home=home,
-        chapters=[chapter | {"lessons": [lessons[name] for name in chapter["lessons"]]} for chapter in home["chapters"]],
+        chapters=[
+            chapter | {"lessons": [lessons[name] for name in chapter["lessons"]]} for chapter in home["chapters"]
+        ],
         plan_pages=plan_pages,
         papers=library,
         sliders=load_sliders(results),

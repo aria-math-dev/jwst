@@ -3,6 +3,7 @@
 Units: km, seconds, seconds since the first date. Origin: the centre of the Earth. Axes: J2000 equator, not turning.
 Where the bodies are comes from the ERFA library (IAU models), good to about 20 km for Earth and the Moon.
 """
+
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
@@ -20,7 +21,7 @@ from .params import positive, v
 
 AU, DAY = v("au"), 86400.0
 GM = np.array([v("gm_sun"), v("gm_moon"), v("gm_venus"), v("gm_jupiter")])
-TILT = np.radians(84381.406 / 3600)                       # ecliptic to equator, J2000
+TILT = np.radians(84381.406 / 3600)  # ecliptic to equator, J2000
 TO_EQUATOR = np.array([[1, 0, 0], [0, np.cos(TILT), -np.sin(TILT)], [0, np.sin(TILT), np.cos(TILT)]])
 TRACK = Path(__file__).parent / "data" / "webb_track.csv"
 
@@ -49,7 +50,7 @@ class Sky:
         pv += [np.hstack([p["p"], p["v"]]) + sun for p in (erfa.plan94(base, t, 2), erfa.plan94(base, t, 5))]
         x, dx = np.hstack([q[:, :3] for q in pv]) * AU, np.hstack([q[:, 3:] for q in pv]) * AU * step
         a, b, da, db = x[:-1], x[1:], dx[:-1], dx[1:]
-        self.c = np.stack([a, da, 3 * (b - a) - 2 * da - db, 2 * (a - b) + da + db], axis=1)   # cubic on each step
+        self.c = np.stack([a, da, 3 * (b - a) - 2 * da - db, 2 * (a - b) + da + db], axis=1)  # cubic on each step
 
     def at(self, t: float) -> np.ndarray:
         """4 x 3 table of places in km."""
@@ -72,7 +73,10 @@ def rates(t, s, sky: Sky, push: float):
     r, bodies = s[:3], sky.at(t)
     d = bodies - r
     a = -v("gm_earth") * r / (r @ r) ** 1.5
-    a = a + GM @ (d / (np.einsum("ij,ij->i", d, d) ** 1.5)[:, None] - bodies / (np.einsum("ij,ij->i", bodies, bodies) ** 1.5)[:, None])
+    a = a + GM @ (
+        d / (np.einsum("ij,ij->i", d, d) ** 1.5)[:, None]
+        - bodies / (np.einsum("ij,ij->i", bodies, bodies) ** 1.5)[:, None]
+    )
     a = a - push * AU**2 * d[0] / (d[0] @ d[0]) ** 1.5
     return np.concatenate([s[3:6], a])
 
@@ -81,7 +85,7 @@ def _pull(r, sky, t, push):
     """3 x 3 gradient of the acceleration."""
     d = np.vstack([-r, sky.at(t) - r])
     gm = np.concatenate([[v("gm_earth")], GM])
-    gm[1] -= push * AU**2                                 # sunlight acts like a slightly weaker Sun
+    gm[1] -= push * AU**2  # sunlight acts like a slightly weaker Sun
     n = np.sqrt(np.einsum("ij,ij->i", d, d))
     return np.einsum("i,ij,ik->jk", 3 * gm / n**5, d, d) - np.eye(3) * np.sum(gm / n**3)
 
@@ -90,15 +94,24 @@ def _with_growth(t, w, sky, push):
     m, r = w[6:42].reshape(6, 6), w[:3]
     g = _pull(r, sky, t, push)
     away = r - sky.at(t)[0]
-    unit = AU**2 * away / (away @ away) ** 1.5            # what a push of 1 km/s2 at 1 au does here
+    unit = AU**2 * away / (away @ away) ** 1.5  # what a push of 1 km/s2 at 1 au does here
     p = w[42:48]
     return np.concatenate([rates(t, w[:6], sky, push), m[3:].ravel(), (g @ m[:3]).ravel(), p[3:], g @ p[:3] + unit])
 
 
 def fly(s, t0: float, t1: float, sky: Sky, push: float, growth: bool = False, events=None):
-    """From time t0 to t1 in seconds. With growth, also the 6 x 6 error matrix and the effect of a steady sunlight push."""
+    """From time t0 to t1 in seconds. With growth, also the 6 x 6 error matrix and the effect of a sunlight push."""
     w = np.concatenate([s, np.eye(6).ravel(), np.zeros(6)]) if growth else np.asarray(s, float)
-    sol = solve_ivp(_with_growth if growth else rates, (t0, t1), w, method="DOP853", args=(sky, push), rtol=1e-10, atol=1e-6, events=events)
+    sol = solve_ivp(
+        _with_growth if growth else rates,
+        (t0, t1),
+        w,
+        method="DOP853",
+        args=(sky, push),
+        rtol=1e-10,
+        atol=1e-6,
+        events=events,
+    )
     if not sol.success:
         raise RuntimeError(sol.message)
     return sol
@@ -116,14 +129,17 @@ def turning(s, t: float, sky: Sky) -> np.ndarray:
 
 # ---------- against the real Webb ----------
 
-def compare(first: int = 0, steps: int = 4, strength: float = 1.0, mass: float | None = None, moon: bool = True) -> np.ndarray:
+
+def compare(
+    first: int = 0, steps: int = 4, strength: float = 1.0, mass: float | None = None, moon: bool = True
+) -> np.ndarray:
     """Start from one row of NASA's track and fly on. Returns how far off we are, in km, at each later row."""
     a = track()
     sky = Sky(a[first, 0], a[first + steps, 0] - a[first, 0])
     if not moon:
-        sky.c[:, :, 3:6] *= 1e6                           # so far away that it has no effect
+        sky.c[:, :, 3:6] *= 1e6  # so far away that it has no effect
     s, t, out = a[first, 1:], 0.0, []
-    for row in a[first + 1: first + steps + 1]:
+    for row in a[first + 1 : first + steps + 1]:
         t2 = (row[0] - a[first, 0]) * DAY
         s = fly(s, t, t2, sky, strength * push_at_1au(mass or v("webb_mass"))).y[:, -1]
         t = t2
@@ -138,7 +154,7 @@ def weeks(mass: float | None = None) -> list[dict]:
     path into the real one. Six facts per week, five unknowns, so a good fit means little by itself.
     """
     a, full = track(), push_at_1au(mass or v("webb_mass"))
-    scale = np.array([1, 1, 1, 3e5, 3e5, 3e5])            # puts km and km/s on one footing
+    scale = np.array([1, 1, 1, 3e5, 3e5, 3e5])  # puts km and km/s on one footing
     out = []
     for p, q in pairwise(a):
         if q[0] - p[0] != 7:
@@ -158,8 +174,18 @@ def weeks(mass: float | None = None) -> list[dict]:
                 away = part[:3] - sky.at(day * DAY)[0]
                 best = (left, day, x, away / np.linalg.norm(away))
         _, day, x, away = best
-        out.append({"jd": float(p[0]), "miss_km": float(np.linalg.norm(miss[:3])), "strength_alone": 0.95 + plain, "strength": 0.95 + float(x[0]),
-                    "kick_cms": float(np.linalg.norm(x[1:]) * 1e5), "away_cms": float(x[1:] @ away * 1e5), "day": float(day), "left": best[0]})
+        out.append(
+            {
+                "jd": float(p[0]),
+                "miss_km": float(np.linalg.norm(miss[:3])),
+                "strength_alone": 0.95 + plain,
+                "strength": 0.95 + float(x[0]),
+                "kick_cms": float(np.linalg.norm(x[1:]) * 1e5),
+                "away_cms": float(x[1:] @ away * 1e5),
+                "day": float(day),
+                "left": best[0],
+            }
+        )
     return out
 
 
@@ -176,7 +202,7 @@ def burns() -> list[dict]:
         sol = fly(a[i, 1:], 0, end, sky, full, growth=True).y[:, -1]
         miss, whole = (a[i + 1, 1:] - sol[:6]) * scale, sol[6:42].reshape(6, 6)
         best: tuple = (np.inf,)
-        for day in np.arange(0.1, 7, 0.1):                # try each time of burn, and solve for its size and direction
+        for day in np.arange(0.1, 7, 0.1):  # try each time of burn, and solve for its size and direction
             part = fly(a[i, 1:], 0, day * DAY, sky, full, growth=True).y[:, -1]
             kick = (whole @ np.linalg.inv(part[6:42].reshape(6, 6))[:, 3:]) * scale[:, None]
             dv = np.linalg.lstsq(kick, miss, rcond=None)[0]
@@ -187,8 +213,13 @@ def burns() -> list[dict]:
         away = -sky.at(day * DAY)[0]
         size = float(np.linalg.norm(dv))
         when = datetime(2000, 1, 1, 12, tzinfo=UTC) + timedelta(days=w["jd"] + float(day) - 2451545.0)
-        out.append({"day": f"{when.day} {when:%B %Y}", "cms": size * 1e5,
-                    "from_away_deg": float(np.degrees(np.arccos(dv @ away / size / np.linalg.norm(away))))})
+        out.append(
+            {
+                "day": f"{when.day} {when:%B %Y}",
+                "cms": size * 1e5,
+                "from_away_deg": float(np.degrees(np.arccos(dv @ away / size / np.linalg.norm(away)))),
+            }
+        )
     return out
 
 
@@ -203,25 +234,34 @@ def measured() -> dict:
         end = fly(a[i, 1:], 0, 7 * DAY, Sky(w["jd"], 7), w["strength_alone"] * full).y[:, -1]
         left.append((a[i + 1, 4:] - end[3:]) * 1e5)
     found = burns()
-    days = a[-1, 0] - a[5, 0]                             # the unbroken stretch, 30 August 2023 to 31 January 2024
-    return {"weeks": len(quiet), "strength": float(strong.mean()), "strength_sd_pct": float(100 * strong.std(ddof=1)), "side_cms": float(np.sqrt(np.mean(np.square(left)))),
-            "burns": found, "days": float(days), "upkeep": sum(b["cms"] for b in found) / 100 / days * 365.25}
+    days = a[-1, 0] - a[5, 0]  # the unbroken stretch, 30 August 2023 to 31 January 2024
+    return {
+        "weeks": len(quiet),
+        "strength": float(strong.mean()),
+        "strength_sd_pct": float(100 * strong.std(ddof=1)),
+        "side_cms": float(np.sqrt(np.mean(np.square(left)))),
+        "burns": found,
+        "days": float(days),
+        "upkeep": sum(b["cms"] for b in found) / 100 / days * 365.25,
+    }
 
 
 # ---------- a long flight on real dates ----------
 
-NEAR, FAR = 0.85e6, 2.15e6                                # km from Earth, outwards. Webb stays between 1.1 and 1.7 million
+NEAR, FAR = 0.85e6, 2.15e6  # km from Earth, outwards. Webb stays between 1.1 and 1.7 million
 
 
 def _later(s, t, sky, push, after_days=270.0) -> float:
     """Outward speed in km/s at the next crossing of the Sun-Earth line, at least `after_days` from now.
     A path that falls towards Earth gives -1, and one that drifts away gives +1."""
+
     def out(tt, w, *_):
         x = turning(w, tt, sky)[0] @ w[:3]
         return (x - NEAR) * (FAR - x)
 
     def side(tt, w, *_):
         return turning(w, tt, sky)[1] @ w[:3]
+
     for stop in (out, side):
         setattr(stop, "terminal", True)  # noqa: B010  (how scipy is told to stop here)
     tc = t
@@ -237,9 +277,12 @@ def _later(s, t, sky, push, after_days=270.0) -> float:
 
 
 @lru_cache
-def reference(years: float = 3.6, every_days: float = 42.0, strength: float = 0.91) -> tuple[Sky, list[tuple[float, np.ndarray]], list[float]]:
+def reference(
+    years: float = 3.6, every_days: float = 42.0, strength: float = 0.91
+) -> tuple[Sky, list[tuple[float, np.ndarray]], list[float]]:
     """A near-natural orbit that starts from the real Webb on 20 December 2023. Every 42 days a push along the Sun
-    line keeps it going, chosen as Webb's team does: no outward speed about four crossings of the Sun-Earth line later (Petersen 2019).
+    line keeps it going, chosen as Webb's team does: no outward speed about four crossings of the Sun-Earth
+    line later (Petersen 2019).
     Returns the sky, the state after each push, and the size of each push in cm/s."""
     positive(years=years, every_days=every_days)
     row = next(r for r in track() if r[0] == 2460298.5)
@@ -251,6 +294,7 @@ def reference(years: float = 3.6, every_days: float = 42.0, strength: float = 0.
 
         def after(c, s=s, t=t, x=x):
             return _later(s + x * c, t, sky, push)
+
         size = 2.0
         while after(-size) * after(size) > 0:
             size *= 2
@@ -282,15 +326,15 @@ def legs(every_days: float = 42.0, years: float = 3.0) -> list[orbit.Leg]:
     ahead, out = round(168 / every_days), []
     for k in range(round(years * 365.25 / every_days)):
         grow = np.eye(6)
-        for phi, _, _ in raw[k: k + ahead]:
+        for phi, _, _ in raw[k : k + ahead]:
             grow = phi @ grow
-        row = np.linalg.svd(grow)[2][0]                   # the mix of errors that grows most over the next 168 days
+        row = np.linalg.svd(grow)[2][0]  # the mix of errors that grows most over the next 168 days
         out.append(orbit.Leg(raw[k][0], row / np.linalg.norm(row[3:]), raw[k][1], k * every_days, raw[k][2]))
     return out
 
 
 WEBB_CONE = (v("cone_low"), v("cone_high"))
-TANKER_CONE = (0.0, 90.0)                                 # the tanker sits on the Sun side and can push straight away from it
+TANKER_CONE = (0.0, 90.0)  # the tanker sits on the Sun side and can push straight away from it
 
 
 @lru_cache
@@ -301,8 +345,12 @@ def plan(every_days: float = 42.0) -> list[orbit.Leg]:
 @lru_cache
 def gains(cone: tuple[float, float] = WEBB_CONE, trials: int = 4000) -> dict[str, float]:
     """m/s a year caused by one unit of each error alone, for Webb's own mass, one burn every 42 days."""
-    return {k: float(orbit.hold(plan(), v("webb_mass"), trials, errors={k: 1.0}, every_days=42, cone=cone)["per_year"].mean())
-            for k in ("od_vel", "od_pos", "srp_err", "side_dv", "mu_dv")}
+    return {
+        k: float(
+            orbit.hold(plan(), v("webb_mass"), trials, errors={k: 1.0}, every_days=42, cone=cone)["per_year"].mean()
+        )
+        for k in ("od_vel", "od_pos", "srp_err", "side_dv", "mu_dv")
+    }
 
 
 def upkeep_ratio(added, unload_factor=1.0, errors: dict | None = None, webb=None):
@@ -315,6 +363,11 @@ def upkeep_ratio(added, unload_factor=1.0, errors: dict | None = None, webb=None
     def parts(cone):
         g = gains(cone)
         sq = {k: (g[k] * e[k]) ** 2 for k in g}
-        return sq["od_vel"] + sq["od_pos"] + sq["side_dv"] * (1 - real), sq["srp_err"] + sq["side_dv"] * real, sq["mu_dv"]
+        return (
+            sq["od_vel"] + sq["od_pos"] + sq["side_dv"] * (1 - real),
+            sq["srp_err"] + sq["side_dv"] * real,
+            sq["mu_dv"],
+        )
+
     (track_, sun, kick), (track2, sun2, kick2) = parts(WEBB_CONE), parts(TANKER_CONE)
     return np.sqrt((track2 + (sun2 + kick2 * unload_factor) * (m / (m + added)) ** 2) / (track_ + sun + kick))

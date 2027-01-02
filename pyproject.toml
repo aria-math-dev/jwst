@@ -9,9 +9,14 @@ source = ["webbmodel"]
 fail_under = 90
 
 [tool.ruff]
-line-length = 320
-include = ["webbmodel/**/*.py", "tests/**/*.py", "fuel.py", "tanker.py"]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "PIE", "RET"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["webbmodel", "content", "papers", "panels"]
 
 [tool.mypy]
-files = ["webbmodel"]
+files = ["webbmodel", "src"]
 ignore_missing_imports = true

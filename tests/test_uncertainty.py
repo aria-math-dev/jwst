@@ -19,12 +19,12 @@ def test_sampling_matches_the_textbook():
     x = sample(["isp_webb", "arm"], 200_000, 1)["arm"]
     p = P["arm"]
     assert x.min() >= p.low and x.max() <= p.high
-    assert x.mean() == pytest.approx((p.low + p.value + p.high) / 3, rel=2e-3)          # mean of a triangle
+    assert x.mean() == pytest.approx((p.low + p.value + p.high) / 3, rel=2e-3)  # mean of a triangle
     a, c, b = p.low, p.value, p.high
-    assert x.var() == pytest.approx((a*a + b*b + c*c - a*b - a*c - b*c) / 18, rel=1e-2)
+    assert x.var() == pytest.approx((a * a + b * b + c * c - a * b - a * c - b * c) / 18, rel=1e-2)
     u = sample(["isp_tanker"], 200_000, 1)["isp_tanker"]
     assert u.std() == pytest.approx(20 / np.sqrt(12), rel=1e-2)
-    assert np.all(P["g0"].quantile(np.array([0, .5, 1])) == 9.80665)
+    assert np.all(P["g0"].quantile(np.array([0, 0.5, 1])) == 9.80665)
 
 
 def test_same_seed_same_answer():
@@ -35,15 +35,17 @@ def test_same_seed_same_answer():
 def test_scatter_shrinks_like_one_over_root_n():
     c = mc.convergence(sizes=(500, 50_000), repeats=16)
     ratio = c[0]["mid_sd"] / c[1]["mid_sd"]
-    assert 5 < ratio < 20                                   # theory: 10
-    assert c[1]["high_sd"] < 0.15                           # percentage points
+    assert 5 < ratio < 20  # theory: 10
+    assert c[1]["high_sd"] < 0.15  # percentage points
 
 
 def test_sobol_on_a_known_problem():
     """Ishigami function: the exact shares are 0.3139, 0.4424, 0 (first) and 0.5576, 0.4424, 0.2437 (total)."""
+
     def f(u):
         x = np.pi * (2 * u - 1)
         return np.sin(x[:, 0]) + 7 * np.sin(x[:, 1]) ** 2 + 0.1 * x[:, 2] ** 4 * np.sin(x[:, 0])
+
     first, total = mc.sobol(f, 3, 65_536)
     assert np.allclose(first, [0.3139, 0.4424, 0], atol=0.03)
     assert np.allclose(total, [0.5576, 0.4424, 0.2437], atol=0.03)
@@ -65,7 +67,17 @@ def test_nonsense_is_refused():
         sample(["arm"], 0, 1)
     with pytest.raises(ValueError):
         mc.sobol(lambda u: u[:, 0], 0)
-    good = {"name": "a", "value": 1, "unit": "kg", "low": 0, "high": 2, "dist": "uniform", "kind": "assumption", "source": "s", "why": "w"}
+    good = {
+        "name": "a",
+        "value": 1,
+        "unit": "kg",
+        "low": 0,
+        "high": 2,
+        "dist": "uniform",
+        "kind": "assumption",
+        "source": "s",
+        "why": "w",
+    }
     for bad in ({"kind": "guess"}, {"dist": "normal"}, {"value": 3}, {"value": float("nan")}):
         with pytest.raises(ValueError):
             Param(**(good | bad))

@@ -8,7 +8,7 @@ from webbmodel.params import v
 def test_inertia_against_lots_of_small_masses():
     """Parallel axis theorem against a direct sum over points."""
     rng = np.random.default_rng(1)
-    r, a, z = 1.1 * np.sqrt(rng.random(400_000)), 2 * np.pi * rng.random(400_000), 2.6 * (rng.random(400_000) - .5)
+    r, a, z = 1.1 * np.sqrt(rng.random(400_000)), 2 * np.pi * rng.random(400_000), 2.6 * (rng.random(400_000) - 0.5)
     p = np.c_[r * np.cos(a), r * np.sin(a), z]
     full = 1660 * (np.eye(3) * np.mean((p**2).sum(1)) - p.T @ p / len(p))
     assert np.allclose(full, pt.cylinder(1660, 1.1, 2.6), atol=6)
@@ -17,14 +17,14 @@ def test_inertia_against_lots_of_small_masses():
 def test_pair():
     b = pt.together()
     m, t, d = v("webb_mass"), v("tanker_mass"), v("arm")
-    assert m * b["shift"] == pytest.approx(t * (d - b["shift"]))                       # it balances
+    assert m * b["shift"] == pytest.approx(t * (d - b["shift"]))  # it balances
     about = m * b["shift"] ** 2 + t * (d - b["shift"]) ** 2
     assert b["reduced"] * d**2 == pytest.approx(about)
     own = pt.cylinder(t, v("tanker_radius"), v("tanker_length"))
     assert np.allclose(np.diag(b["inertia"]), np.diag(pt.webb_inertia()) + np.diag(own) + [about, about, 0])
     assert np.all(np.linalg.eigvalsh(b["inertia"]) > 0)
     i = np.linalg.eigvalsh(pt.webb_inertia())
-    assert i[0] + i[1] >= i[2]                                                          # a real body obeys this
+    assert i[0] + i[1] >= i[2]  # a real body obeys this
     assert np.all(b["slew_factor"] > 1)
 
 
@@ -34,7 +34,7 @@ def test_sunlight_push():
     t = pt.twist(30)
     assert t["net"] <= t["worst"]
     assert pt.twist(30, area=322)["shield"] == pytest.approx(2 * t["shield"])
-    assert pt.twist(30, absorb=0)["shield"] == 0                                        # a perfect mirror does not twist
+    assert pt.twist(30, absorb=0)["shield"] == 0  # a perfect mirror does not twist
 
 
 def test_wheel_random_walk_against_a_simulation():
@@ -51,7 +51,7 @@ def test_wheel_random_walk_against_a_simulation():
         h[full] = 0
     per_nms = 1 / (v("unload_arm") * v("isp_mono") * v("g0"))
     real = hits / 400 / days * 365.25 * limit * per_nms
-    assert pt.unloading(torque)["mixed"] == pytest.approx(real, rel=0.35)               # the short sum ignores overshoot
+    assert pt.unloading(torque)["mixed"] == pytest.approx(real, rel=0.35)  # the short sum ignores overshoot
 
 
 def test_unloading_limits():
@@ -89,6 +89,12 @@ def test_picture_sharpness():
 
 
 def test_nonsense_is_refused():
-    for call in (lambda: pt.cylinder(1, 0, 1), lambda: pt.unloading(-1), lambda: pt.docking(0), lambda: pt.wobble(1, 0), lambda: pt.strehl(-1)):
+    for call in (
+        lambda: pt.cylinder(1, 0, 1),
+        lambda: pt.unloading(-1),
+        lambda: pt.docking(0),
+        lambda: pt.wobble(1, 0),
+        lambda: pt.strehl(-1),
+    ):
         with pytest.raises(ValueError):
             call()

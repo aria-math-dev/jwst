@@ -71,11 +71,18 @@ python3 -m pytest tests/browser                           # the real site in a r
 cd site && python3 -m http.server    # then open http://localhost:8000
 ```
 
-It works with no internet: the 3D library and fonts are in `site/lib/`. To rebuild `site/index.html` after editing `src/`:
+It works with no internet: the 3D library and fonts are in `site/lib/`.
+
+## Change the words
+
+Lesson text is in `content/lessons/`, one file per lesson. Change the words between the quotes, then rebuild the page:
 
 ```bash
-python3 src/build.py
+pip install jinja2          # once
+python3 src/build.py        # writes site/index.html
 ```
+
+A missing quote stops the build and names the file and line. Never edit `site/index.html` itself: the next build overwrites it.
 
 Vercel puts every push to `main` on the live site. GitHub runs the tests on every push.
 
@@ -86,16 +93,19 @@ Built with HTML, CSS, JavaScript, three.js and Canvas, with Python for the build
 | Path | What it is |
 |---|---|
 | `site/` | The finished website |
-| `src/` | The source: lesson text, 3D scenes, animations and the build script |
+| `content/` | The words: lessons, tanker parts, reading list and paper guides |
+| `src/build.py` | Puts the page together. `panels.py` lays out the hexagons, `papers.py` reads the library |
+| `src/templates/` | The page's HTML. The refuelling pages are in `refuelling/` |
+| `src/css/`, `src/js/`, `src/art/` | Styles, scripts and the engraved drawings |
 | `webbmodel/` | The engineering model |
 | `fuel.py`, `tanker.py` | The main result and the tanker's mass |
 | `tests/` | Physics tests, and browser tests in `tests/browser/` |
-| `docs/` | Method, checks, inputs, risks, review and saved results |
+| `docs/` | Method, checks, inputs, risks and saved results |
 | `NUMBERS.md` | The key numbers to check by hand |
 | `site/lib/` | Bundled 3D library, scroll library and fonts |
 | `tools/` | How NASA's 3D model and the textures were prepared. `intro_parts.py` renders the intro's six parts. The older scripts have paths that need changing |
 
-Main source files: `data.py`, `begin.py`, `deep.py`, `level.py` (lesson text), `parts.py` (the tanker's 26 parts), `space.js` (3D kit), `anim.js` (lesson animations), `intro.js` (opening animation), `sound.js` (every sound on the site), `tank.js` and `apart.js` (tanker scenes).
+Main scripts: `space.js` (3D kit), `animations.js` (one per lesson), `intro.js` (opening animation), `sound.js` (every sound on the site), `tanker-scenes.js` and `tanker-apart.js` (the tanker in 3D), `engineering.js` (charts and sliders).
 
 ## Author and credits
 
@@ -105,7 +115,7 @@ By **Rudraksha Singh Rathore**, Vellore Institute of Technology. Claude, an AI a
 - Webb 3D model and Earth images: NASA. NASA has not reviewed or endorsed this project. The tanker is a concept, not a real spacecraft.
 - Mars, Jupiter, Saturn, Venus and Neptune maps: NASA 3D Resources.
 - Moon map: [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/), NASA's Scientific Visualization Studio (Ernie Wright, Noah Petro), from Lunar Reconnaissance Orbiter data.
-- Lesson photos (`site/photos/`): NASA, with partners ESA, CSA and STScI where named. Each photo's credit is under it, and in `src/photos.py`.
+- Lesson photos (`site/photos/`): NASA, with partners ESA, CSA and STScI where named. Each photo's credit is under it, and in its lesson file.
 - Spoken tour and the voice in the film: made with ElevenLabs.
 - Bundled libraries and fonts, with their licences in `site/lib/`: three.js (MIT), GSAP (its own no-charge licence), and Instrument Serif, Instrument Sans, Doto and Barlow (SIL Open Font License).
 

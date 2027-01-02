@@ -1,4 +1,5 @@
 """Uncertainty and sensitivity of the main question: how much more propellant does steering need than refilling?"""
+
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -8,8 +9,26 @@ import numpy as np
 from . import fuel, pointing, real_orbit
 from .params import P, sample
 
-KEYS = ["tanker_mass", "isp_webb", "isp_tanker", "webb_mass", "upkeep", "unload", "arm", "tilt", "shield_absorb", "tanker_sunlit",
-        "unload_arm", "isp_mono", "od_vel", "od_pos", "srp_err", "side_dv", "side_real", "mu_dv"]
+KEYS = [
+    "tanker_mass",
+    "isp_webb",
+    "isp_tanker",
+    "webb_mass",
+    "upkeep",
+    "unload",
+    "arm",
+    "tilt",
+    "shield_absorb",
+    "tanker_sunlit",
+    "unload_arm",
+    "isp_mono",
+    "od_vel",
+    "od_pos",
+    "srp_err",
+    "side_dv",
+    "side_real",
+    "mu_dv",
+]
 YEARS = 15.0
 CASES = ("simple", "full", "worst")
 
@@ -26,10 +45,19 @@ def masses(x: dict[str, np.ndarray], case: str = "full", years: float = YEARS) -
     base = fuel.refill(years, x["upkeep"], x["webb_mass"], x["isp_webb"], x["unload"])
     up, extra = x["upkeep"], 0.0
     if case != "simple":
-        tw = pointing.twist(x["tilt"], x["tanker_mass"], x["arm"], x["shield_absorb"], x["tanker_sunlit"], None, x["webb_mass"])
+        tw = pointing.twist(
+            x["tilt"], x["tanker_mass"], x["arm"], x["shield_absorb"], x["tanker_sunlit"], None, x["webb_mass"]
+        )
         extra = pointing.unloading(tw["worst"], x["unload_arm"], x["isp_mono"])["mixed" if case == "full" else "steady"]
-        up = up * real_orbit.upkeep_ratio(x["tanker_mass"], 1 + extra / x["unload"], {k: x[k] for k in ("od_vel", "od_pos", "srp_err", "side_dv", "side_real", "mu_dv")}, x["webb_mass"])
-    return base, fuel.steer(years, x["tanker_mass"], up, x["webb_mass"], x["isp_tanker"], x["unload"], 0.0) + extra * years
+        up = up * real_orbit.upkeep_ratio(
+            x["tanker_mass"],
+            1 + extra / x["unload"],
+            {k: x[k] for k in ("od_vel", "od_pos", "srp_err", "side_dv", "side_real", "mu_dv")},
+            x["webb_mass"],
+        )
+    return base, fuel.steer(
+        years, x["tanker_mass"], up, x["webb_mass"], x["isp_tanker"], x["unload"], 0.0
+    ) + extra * years
 
 
 def penalty(x: dict[str, np.ndarray], case: str = "full") -> np.ndarray:
@@ -52,11 +80,18 @@ def convergence(case: str = "full", sizes=(200, 2_000, 20_000, 200_000), repeats
     out = []
     for n in sizes:
         got = np.array([list(bands(run(n, 100 + r, case)).values()) for r in range(repeats)])
-        out.append({"n": n, **{f"{k}_sd": float(s) for k, s in zip(("low", "mid", "high"), got.std(axis=0, ddof=1))}})
+        out.append(
+            {
+                "n": n,
+                **{f"{k}_sd": float(s) for k, s in zip(("low", "mid", "high"), got.std(axis=0, ddof=1), strict=True)},
+            }
+        )
     return out
 
 
-def sobol(f: Callable[[np.ndarray], np.ndarray], d: int, n: int = 16_384, seed: int = 11) -> tuple[np.ndarray, np.ndarray]:
+def sobol(
+    f: Callable[[np.ndarray], np.ndarray], d: int, n: int = 16_384, seed: int = 11
+) -> tuple[np.ndarray, np.ndarray]:
     """First-order and total Sobol indices (Saltelli 2010 and Jansen 1999 estimators).
     f takes an n x d array of uniform numbers from 0 to 1."""
     if d < 1 or n < 2:
@@ -77,12 +112,23 @@ def sobol(f: Callable[[np.ndarray], np.ndarray], d: int, n: int = 16_384, seed: 
 
 def sensitivity(case: str = "full", n: int = 16_384) -> list[dict]:
     """Which inputs matter. `swing` is the answer with one input at its low and high end, all others central."""
+
     def f(u):
         return penalty({k: P[k].quantile(u[:, i]) for i, k in enumerate(KEYS)}, case)
+
     first, total = sobol(f, len(KEYS), n)
     mid = {k: np.array([P[k].value]) for k in KEYS}
     rows = []
     for i, k in enumerate(KEYS):
         ends = [float(penalty(mid | {k: np.array([e])}, case)[0]) for e in (P[k].low, P[k].high)]
-        rows.append({"key": k, "name": P[k].name, "first": float(first[i]), "total": float(total[i]), "low": ends[0], "high": ends[1]})
+        rows.append(
+            {
+                "key": k,
+                "name": P[k].name,
+                "first": float(first[i]),
+                "total": float(total[i]),
+                "low": ends[0],
+                "high": ends[1],
+            }
+        )
     return sorted(rows, key=lambda r: -r["total"])
