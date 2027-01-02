@@ -79,7 +79,7 @@ Likelihood: 1 = very unlikely, 2 = unlikely, 3 = possible, 4 = likely, 5 = expec
 - **What:** Radiation, dust hits or static wear out parts sooner than planned
 - **Then:** The tanker fails while attached and becomes dead weight
 - **Plan:** Spare units for anything critical, and a spring release that works without power
-- **Evidence:** Webb's own mirrors have taken several larger hits than expected
+- **Evidence:** In 2022 one dust hit on Webb's mirror was larger than the team had planned for
 - **Still unknown:** Parts life at L2 for a robot this complex
 
 ## R06 Balance: 8 (2 x 4)

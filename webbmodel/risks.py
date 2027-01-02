@@ -57,7 +57,7 @@ RISKS = [
     Risk("R11", "Communications", "The tanker blocks Webb's antenna, or its own link drops", 3, 3, "Lost contact during a critical step",
          "Check the view of the dish at every angle. Every step must be safe if the link stops", "Webb talks to Earth through one steerable dish on the Sun side", "Exact dish position against the docked tanker"),
     Risk("R12", "Space environment", "Radiation, dust hits or static wear out parts sooner than planned", 3, 3, "The tanker fails while attached and becomes dead weight",
-         "Spare units for anything critical, and a spring release that works without power", "Webb's own mirrors have taken several larger hits than expected", "Parts life at L2 for a robot this complex"),
+         "Spare units for anything critical, and a spring release that works without power", "In 2022 one dust hit on Webb's mirror was larger than the team had planned for", "Parts life at L2 for a robot this complex"),
     Risk("R13", "Long life", "The tanker stops working before 15 years are up", 4, 2, "Webb is left carrying 1.6 tonnes it cannot steer",
          "Keep enough of Webb's own propellant to take over. Design the release to work last of all", "About 9 in 10 satellites near Earth still work after 15 years (Weibull fit, see parameters)", "Docking craft are newer and more complex than the satellites in that count", "heat.survives"),
     Risk("R14", "Orbit", "A missed correction lets the pair drift", 4, 2, "More propellant to return, or a lost orbit",

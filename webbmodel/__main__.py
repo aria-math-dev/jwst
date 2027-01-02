@@ -52,7 +52,7 @@ def everything() -> dict:
     row = orbit.JPL_ROWS[0]
     bench = orbit.halo(row["z"], (row["x"], row["vy"]))
     log.info("uncertainty")
-    hz = np.geomspace(0.02, 100, 60)
+    hz = np.geomspace(0.1, 100, 121)
     central = {k: np.array([v(k)]) for k in montecarlo.KEYS}
     return {
         "headline": {c: montecarlo.bands(montecarlo.run(case=c)) | {"central": float(montecarlo.penalty(central, c)[0])} for c in montecarlo.CASES},
@@ -72,7 +72,7 @@ def everything() -> dict:
         "pointing": {"together": {k: w for k, w in pointing.together().items()}, "twist45": pointing.twist(45), "twist_mean": pointing.twist(v("tilt")),
                      "unload_mean": pointing.unloading(pointing.twist(v("tilt"))["worst"]), "fill_days45": float(pointing.days_to_fill(pointing.twist(45)["worst"])),
                      "dock": pointing.docking(), "dock_bad": pointing.docking(5, 0.15), "joint_3hz": pointing.joint_stiffness(3.0),
-                     "hz": hz, "allowed_n": pointing.allowed_force(hz), "strehl": {str(m): pointing.strehl(m) for m in (1.0, 3.0, 6.6, 10.0, 20.0)}},
+                     "allowed_1hz_n": float(pointing.allowed_force(1.0)), "hz": hz, "allowed_n": pointing.allowed_force(hz), "strehl": {str(m): pointing.strehl(m) for m in (1.0, 3.0, 6.6, 10.0, 20.0)}},
         "heat": {"webb": heat.webb_power(), "panel_m2": float(heat.panel_area()), "panel_range_m2": [float(heat.panel_area(300, 15, 45, .32, 1, .9)), float(heat.panel_area(700, 15, 45, .28, 3, .7))],
                  "battery": heat.battery(), "heater_w": heat.tank_heater(), "heater_range_w": [heat.tank_heater(mli=.01), heat.tank_heater(mli=.05)],
                  "shield": heat.warmth_on_shield(), "film_nm_per_g": heat.film(1, 10), "works_15y": float(heat.survives(15))},
@@ -128,7 +128,8 @@ def risks_md(r: dict) -> str:
 
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
-    result = json.loads(json.dumps(clean(everything())))
+    raw = everything()
+    result = json.loads(json.dumps(clean(raw) | {"params": raw["params"]}))
     saved = ROOT / "docs" / "results.json"
     docs = {"PARAMETERS.md": parameters_md(result), "RISKS.md": risks_md(result)}
     if "--check" in argv:

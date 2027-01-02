@@ -1,5 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = ["browser"]
 
 [tool.coverage.run]
 source = ["webbmodel"]

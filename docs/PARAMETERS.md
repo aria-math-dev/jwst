@@ -18,7 +18,7 @@ Written by `python3 -m webbmodel` from `webbmodel/params.py`. Do not edit by han
 | Standard gravity | 9.80665 m/s2 | exact or not varied | SI definition | Exact by definition |
 | Sunlight at 1 au | 1,361 W/m2 | 1,360 to 1,362 | Kopp and Lean 2011, doi.org/10.1029/2010GL045777 | Total solar irradiance; it varies by about 0.1% |
 | Speed of light | 299,792,458 m/s | exact or not varied | SI definition | Exact by definition |
-| Stefan-Boltzmann constant | 5.67037e-08 W/m2/K4 | exact or not varied | CODATA 2018 | Exact since 2019 |
+| Stefan-Boltzmann constant | 5.670374419e-08 W/m2/K4 | exact or not varied | CODATA 2018 | Exact since 2019 |
 | Wobble measured in orbit | 1 mas | exact or not varied | Rigby et al. 2023, arxiv.org/abs/2207.05632, section 3.3 | About 1 mas per axis |
 
 ## Published
@@ -26,8 +26,8 @@ Written by `python3 -m webbmodel` from `webbmodel/params.py`. Do not edit by han
 | Input | Value | Range used | Source | Why |
 |---|---|---|---|---|
 | Earth's share of the Sun-Earth mass | 3.0542e-06 ratio | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Same value as the benchmark, so the two can be compared. It leaves out the Moon, which is about 1.2% of Earth's mass |
-| Sun-Earth distance | 149,598,000 km | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Length unit of the benchmark |
-| Time unit of the orbit model | 5,022,640 s | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Time unit of the benchmark |
+| Sun-Earth distance | 149,597,870.7 km | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Length unit of the benchmark |
+| Time unit of the orbit model | 5,022,635.348 s | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Time unit of the benchmark |
 | Webb's mass while it holds its orbit | 6,050 kg | 5,950 to 6,161 | Menzel et al. 2023, doi.org/10.1088/1538-3873/acbb9f, Table 4 | 6,161 kg at launch with 301 kg of propellant, less some already used |
 | Speed change a year to hold the orbit | 2.5 m/s | 0.9 to 3.5 | AAS 22-611, ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf, p. 16 | The mission's own allowance. The first four burns came to about 0.9 m/s a year, which sets the low end. The high end is our guess |
 | How well Webb's large thrusters use propellant | 288.5 s | 272 to 305 | Menzel et al. 2023, doi.org/10.1088/1538-3873/acbb9f, Table 3 | The source gives 272 to 305 s; the middle is our choice |
