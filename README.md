@@ -56,7 +56,7 @@ Built with HTML, CSS, JavaScript, three.js and Canvas, with Python for the build
 | `site/lib/` | Bundled 3D library, scroll library and fonts |
 | `tools/` | How NASA's 3D model and the textures were prepared. `intro_parts.py` renders the intro's six parts. The older scripts have paths that need changing |
 
-Main source files: `data.py`, `begin.py`, `deep.py`, `level.py` (lesson text), `parts.py` (the tanker's 26 parts), `space.js` (3D kit), `anim.js` (lesson animations), `intro.js` (opening animation), `tank.js` and `apart.js` (tanker scenes).
+Main source files: `data.py`, `begin.py`, `deep.py`, `level.py` (lesson text), `parts.py` (the tanker's 26 parts), `space.js` (3D kit), `anim.js` (lesson animations), `intro.js` (opening animation), `sound.js` (sounds of the tanker scenes), `tank.js` and `apart.js` (tanker scenes).
 
 ## Author and credits
 

@@ -429,6 +429,7 @@ function soundFrame(dt){
  to(snd.gear.g,0.05*m*v);to(snd.film.g,0.11*r*v*(0.55+0.45*Math.sin(p*90)*Math.sin(p*37)));to(snd.burn.g,0.6*b*v);
  if(i===6&&v>0.15&&(tick+=dt*v)>0.11){tick=0;hit(240,0.05,0.09,2600);}}
 const showSound=()=>{$('bSound').textContent='Sound: '+(snd.on?'on':'off');};showSound();
+addEventListener('storage',e=>{if(e.key==='webb-sound'){snd.on=e.newValue!=='off';showSound();if(!snd.on)snd.ctx?.suspend();}});
 $('bSound').onclick=()=>{snd.on=!snd.on;showSound();try{localStorage.setItem('webb-sound',snd.on?'on':'off');}catch{}if(snd.on)soundStart();else snd.ctx?.suspend();};
 for(const k of ['pointerdown','keydown','click'])addEventListener(k,soundStart);
 addEventListener('pointermove',()=>{if(snd.on&&navigator.userActivation?.hasBeenActive&&snd.ctx?.state!=='running')soundStart();});
