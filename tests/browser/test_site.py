@@ -230,7 +230,10 @@ def test_every_animation_draws(tab):
 
 def test_3d_scenes_give_their_memory_back(tab):
     """Opening the 3D pages again and again must not pile up canvases or memory."""
-    g = tab("#q3")
+    g, said = tab(""), []
+    if not g.evaluate("!!document.createElement('canvas').getContext('webgl2')"):
+        pytest.skip("this browser has no 3D graphics on this computer")
+    g.on("console", lambda m: said.append(m.text))
     devtools = g.context.new_cdp_session(g) if g.context.browser.browser_type.name == "chromium" else None
     used = []
     for _ in range(3):
@@ -240,7 +243,7 @@ def test_3d_scenes_give_their_memory_back(tab):
             try:
                 g.locator(f"#{scene} .cue", has_text="Drag to turn").wait_for(timeout=90_000)
             except sync_api.TimeoutError:
-                pytest.fail(f"{scene} says: {g.locator(f'#{scene} .cue').inner_text()}; {g.bad}")
+                pytest.fail(f"{scene} says: {g.locator(f'#{scene} .cue').inner_text()}; {said}")
             assert g.locator(".stage canvas").count() == 1
         if devtools:
             devtools.send("HeapProfiler.collectGarbage")
