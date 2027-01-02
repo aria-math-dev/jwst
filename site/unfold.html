@@ -79,7 +79,8 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
 <script>
 // say so when the 3D scene cannot start, instead of "Loading" forever
 {const $=i=>document.getElementById(i),wait=$('title').textContent,fail=(h,p)=>{if($('title').textContent!==wait)return;$('title').textContent=h;$('what').textContent=p;for(const e of document.querySelectorAll('button,input')){e.disabled=true;e.style.opacity=.35}};
-const c=document.createElement('canvas');if(!c.getContext('webgl2')&&!c.getContext('webgl'))fail('3D graphics are off in this browser','Turn on hardware acceleration in the browser’s settings, or open this page on another device.');
+window.fail3d=()=>fail('3D graphics are off in this browser','Turn on hardware acceleration in the browser’s settings, or open this page on another device.');
+const c=document.createElement('canvas');if(!c.getContext('webgl2')&&!c.getContext('webgl'))window.fail3d();
 const broke=e=>{if(!e.target||e.target===window||e.target.tagName==='SCRIPT')fail('The 3D model could not load','Check your connection, then reload the page.')};addEventListener('error',broke,true);addEventListener('unhandledrejection',broke)}
 </script>
 <script type="module">
@@ -106,7 +107,7 @@ const N=STEPS.length;
 
 const EMBED=window.name==='webb-embed';
 const stage=$('stage');
-let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch{fail('3D graphics are off in this browser','Turn on hardware acceleration in the browser’s settings, or open this page on another device.');await new Promise(()=>{})}   // no 3D here: show the note and stop quietly
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch{window.fail3d();await new Promise(()=>{})}   // no 3D here: show the note and stop quietly
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;

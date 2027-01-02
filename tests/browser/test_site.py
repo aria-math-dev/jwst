@@ -82,7 +82,7 @@ def test_every_page_opens_clean(tab, width):
     g = tab("#webb", width)
     for p in PAGES:
         g.evaluate("p=>{location.hash=p}", p)
-        g.wait_for_function("p=>document.getElementById(p).offsetHeight>200", arg=p, timeout=10000)
+        g.wait_for_function("p=>document.getElementById(p).offsetHeight>200", arg=p, timeout=60000)   # drawing 3D without a graphics card is slow
         g.wait_for_timeout(350)
         assert g.evaluate("document.documentElement.scrollWidth") <= width, f"{p} is wider than the screen at {width}"
         assert g.evaluate("[...document.querySelectorAll('h1')].filter(h=>h.offsetHeight).length") == 1, p
@@ -158,5 +158,10 @@ def test_without_3d_graphics(play, url):
             g.goto(url + "#" + where)
             g.get_by_text("The 3D scene could not start in this browser").first.wait_for(timeout=15000)
             g.close()
+        g, bad = b.new_page(), []
+        g.on("pageerror", lambda e: bad.append(str(e)))
+        g.goto(url + "#deploy")
+        g.frame_locator("#unfold").get_by_text("3D graphics are off in this browser").wait_for(timeout=15000)
+        assert not bad
     finally:
         b.close()
