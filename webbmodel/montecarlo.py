@@ -5,11 +5,11 @@ from collections.abc import Callable
 
 import numpy as np
 
-from . import fuel, orbit, pointing
+from . import fuel, pointing, real_orbit
 from .params import P, sample
 
 KEYS = ["tanker_mass", "isp_webb", "isp_tanker", "webb_mass", "upkeep", "unload", "arm", "tilt", "shield_absorb", "tanker_sunlit",
-        "unload_arm", "isp_mono", "od_vel", "od_pos", "srp_err", "mu_dv"]
+        "unload_arm", "isp_mono", "od_vel", "od_pos", "srp_err", "side_dv", "side_real", "mu_dv"]
 YEARS = 15.0
 CASES = ("simple", "full", "worst")
 
@@ -28,7 +28,7 @@ def masses(x: dict[str, np.ndarray], case: str = "full", years: float = YEARS) -
     if case != "simple":
         tw = pointing.twist(x["tilt"], x["tanker_mass"], x["arm"], x["shield_absorb"], x["tanker_sunlit"], None, x["webb_mass"])
         extra = pointing.unloading(tw["worst"], x["unload_arm"], x["isp_mono"])["mixed" if case == "full" else "steady"]
-        up = up * orbit.upkeep_ratio(x["tanker_mass"], 1 + extra / x["unload"], {k: x[k] for k in ("od_vel", "od_pos", "srp_err", "mu_dv")}, x["webb_mass"])
+        up = up * real_orbit.upkeep_ratio(x["tanker_mass"], 1 + extra / x["unload"], {k: x[k] for k in ("od_vel", "od_pos", "srp_err", "side_dv", "side_real", "mu_dv")}, x["webb_mass"])
     return base, fuel.steer(years, x["tanker_mass"], up, x["webb_mass"], x["isp_tanker"], x["unload"], 0.0) + extra * years
 
 

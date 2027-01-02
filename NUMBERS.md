@@ -18,7 +18,7 @@ Before you quote a number, open its source and find the line yourself. Tick it o
 | [ ] | Total at launch | 1,520 to 2,110 kg | Run `python3 tanker.py`, line "at launch" | Lighter than Euclid (1,988 kg) in about three quarters of runs |
 | [ ] | Tanker thruster efficiency | 295 s | Our assumption, for the same kind of engine | Assumption |
 | [ ] | Result by the simple rule: steering needs about 24% more fuel | 101 against 82 kg over 15 years | Run `python3 fuel.py` | 18 to 29% in the middle 80% of runs. It was 21% before the tanker got heavier |
-| [ ] | Result with sunlight and wheels worked in | about 5% more, or about 32% more at worst | Run `python3 fuel.py`. Method: [docs/METHOD.md](docs/METHOD.md), sections 2 and 5 | **Rests on our guess of how much the sunlight push varies (8%).** Middle 80%: −1 to 14%, and 16 to 61% |
+| [ ] | Result with sunlight and wheels worked in | about 7% more, or about 33% more at worst | Run `python3 fuel.py`. Method: [docs/METHOD.md](docs/METHOD.md), sections 3 and 6 | **Rests on how much of the leftover pushing in NASA's track is real.** Middle 80%: 0 to 15%, and 17 to 62% |
 | [ ] | Shadow on Webb's solar panel | 3% at worst | Rays traced on NASA's 3D model at tilts from -5 to +45 degrees. The first wing layout gave 11 to 25% | Right for this model. The tanker is our drawing |
 
 An earlier version added about 80 kg that nobody could explain. It was replaced by the named items above on 1 January 2027. The 24% did not change.

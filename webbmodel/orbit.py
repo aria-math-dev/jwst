@@ -185,6 +185,7 @@ class Leg:
     watch: np.ndarray    # row that reads the growing part of an error at the start of the leg
     push: np.ndarray     # where a constant 1 m/s2 push from the Sun ends up after the leg
     share: float
+    away: np.ndarray | None = None      # unit vector straight away from the Sun
 
 
 def legs(orbit: Halo, every_days: float = 21.0, laps: int = 20) -> list[Leg]:
@@ -215,19 +216,34 @@ def legs(orbit: Halo, every_days: float = 21.0, laps: int = 20) -> list[Leg]:
     return out
 
 
-ERRORS = ("od_vel", "od_pos", "burn_err", "srp_err", "mu_dv")
+ERRORS = ("od_vel", "od_pos", "burn_err", "srp_err", "side_dv", "mu_dv")
 
 
-def hold(orbit: Halo, mass: float, trials: int = 2000, seed: int = 7, unloads: float = 1.0, skip: float = 0.0,
-         errors: dict[str, float] | None = None, every_days: float = 21.0) -> dict[str, np.ndarray]:
-    """Hold the orbit for 20 laps, many times, with random errors. Every 21 days one burn removes the growing
-    part of the error (the Floquet mode method). Returns m/s a year for each trial and the largest drift in km.
+def aim(want: np.ndarray, away: np.ndarray | None, cone: tuple[float, float] | None) -> tuple[np.ndarray, float]:
+    """The allowed direction closest to `want`, and the share of a burn there that does the wanted job.
+    `cone` is the smallest and largest angle a burn may make with the line straight away from the Sun."""
+    if away is None or cone is None:
+        return want, 1.0
+    angle = np.degrees(np.arccos(np.clip(want @ away, -1, 1)))
+    best = np.clip(angle, *cone)
+    side = want - (want @ away) * away
+    n = np.linalg.norm(side)
+    side = side / n if n > 1e-12 else np.cross(away, [0.0, 0.0, 1.0]) / np.linalg.norm(np.cross(away, [0.0, 0.0, 1.0]))
+    u = np.cos(np.radians(best)) * away + np.sin(np.radians(best)) * side
+    return u, float(u @ want)
+
+
+def hold(plan: list[Leg], mass: float, trials: int = 2000, seed: int = 7, unloads: float = 1.0, skip: float = 0.0,
+         errors: dict[str, float] | None = None, every_days: float = 21.0, cone: tuple[float, float] | None = None) -> dict[str, np.ndarray]:
+    """Hold the orbit along `plan`, many times, with random errors. At the start of each leg one burn removes the
+    growing part of the error (the Floquet mode method). Returns m/s a year for each trial and the largest drift in km.
 
     `errors` fixes the error sizes (any left out are 0). Without it, each trial draws its own from params.py.
     `unloads` is how many wheel unloadings happen in each leg. `skip` is the smallest burn worth doing, cm/s.
+    `cone` limits where burns may point, see aim().
     A heavier craft is pushed less by the same sunlight and the same unloading, so both shrink with mass.
     """
-    positive(mass=mass, trials=trials)
+    positive(mass=mass, trials=trials, every_days=every_days)
     not_negative(unloads=unloads, skip=skip)
     rng = np.random.default_rng(seed)
     if errors is None:
@@ -238,14 +254,18 @@ def hold(orbit: Halo, mass: float, trials: int = 2000, seed: int = 7, unloads: f
             raise ValueError(f"unknown errors: {sorted(set(errors) - set(ERRORS))}")
         e = {k: np.full(trials, float(errors.get(k, 0))) for k in ERRORS}
     sun = v("sun_flux") / v("light") * v("srp_area") * v("srp_cr") / mass      # m/s2
-    kick = e["mu_dv"] * np.sqrt(unloads) * v("webb_mass") / mass
+    kick = np.sqrt(e["mu_dv"] ** 2 * unloads + e["side_dv"] ** 2 * every_days / 7) * v("webb_mass") / mass
     dev = np.zeros((trials, 6))
     total, far = np.zeros(trials), np.zeros(trials)
-    plan = legs(orbit, every_days)
     for leg in plan:
         seen = dev + np.hstack([rng.normal(size=(trials, 3)) * e["od_pos"][:, None] / LU,
                                 rng.normal(size=(trials, 3)) * e["od_vel"][:, None] * CMS])
-        want = -(seen @ leg.watch)[:, None] * leg.watch[3:]                     # unit vector: cheapest direction
+        grow = seen @ leg.watch                                                 # the part that would run away
+        want = np.empty((trials, 3))
+        for sign in (1, -1):
+            to, share = aim(-sign * leg.watch[3:], leg.away, cone)
+            row = np.sign(grow) == sign if sign == 1 else np.sign(grow) != 1
+            want[row] = np.abs(grow[row])[:, None] / share * to
         size = np.linalg.norm(want, axis=1) / CMS
         want[size < skip] = 0
         done = want * (1 + rng.normal(size=trials) * e["burn_err"] / 100)[:, None]
@@ -256,24 +276,6 @@ def hold(orbit: Halo, mass: float, trials: int = 2000, seed: int = 7, unloads: f
         far = np.maximum(far, np.linalg.norm(dev[:, :3], axis=1) * LU)
     years = len(plan) * every_days / 365.25
     return {"per_year": total / years, "drift_km": far}
-
-
-@lru_cache
-def gains(trials: int = 4000) -> dict[str, float]:
-    """m/s a year caused by one unit of each error alone, for Webb by itself."""
-    orbit = webb_like()
-    return {k: float(hold(orbit, v("webb_mass"), trials, errors={k: 1.0})["per_year"].mean())
-            for k in ("od_vel", "od_pos", "srp_err", "mu_dv")}
-
-
-def upkeep_ratio(added, unload_factor=1.0, errors: dict | None = None, webb=None):
-    """Yearly speed change with `added` kg on board, divided by Webb's alone.
-    Independent errors add as squares. Tracking errors do not care about mass; pushes shrink with it."""
-    g, e = gains(), {k: v(k) for k in ERRORS} | (errors or {})
-    m = v("webb_mass") if webb is None else webb
-    track = (g["od_vel"] * e["od_vel"]) ** 2 + (g["od_pos"] * e["od_pos"]) ** 2
-    sun, kick = (g["srp_err"] * e["srp_err"]) ** 2, (g["mu_dv"] * e["mu_dv"]) ** 2
-    return np.sqrt((track + (sun + kick * unload_factor) * (m / (m + added)) ** 2) / (track + sun + kick))
 
 
 def spread(orbit: Halo, days: np.ndarray, vel_cms: float | None = None, pos_km: float | None = None) -> np.ndarray:

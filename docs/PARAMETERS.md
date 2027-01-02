@@ -5,8 +5,8 @@ Written by `python3 -m webbmodel` from `webbmodel/params.py`. Do not edit by han
 | Kind | What it means | How many |
 |---|---|---|
 | measured | Measured on the real spacecraft, or a physical constant | 5 |
-| published | An engineering figure printed in a source we cite | 21 |
-| calculated | Worked out by this code from other numbers here | 2 |
+| published | An engineering figure printed in a source we cite | 28 |
+| calculated | Worked out by this code from other numbers here | 4 |
 | assumption | Our judgement. Nobody has published it for this case | 17 |
 | design | A choice about our imaginary tanker | 10 |
 | unverified | Seen in only one place, or sources disagree | 3 |
@@ -28,8 +28,13 @@ Written by `python3 -m webbmodel` from `webbmodel/params.py`. Do not edit by han
 | Earth's share of the Sun-Earth mass | 3.0542e-06 ratio | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Same value as the benchmark, so the two can be compared. It leaves out the Moon, which is about 1.2% of Earth's mass |
 | Sun-Earth distance | 149,597,870.7 km | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Length unit of the benchmark |
 | Time unit of the orbit model | 5,022,635.348 s | exact or not varied | JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html | Time unit of the benchmark |
+| Pull of the Sun, GM | 1.3271244e+11 km3/s2 | exact or not varied | JPL DE440 constants, ssd.jpl.nasa.gov/astro_par.html | Used with real dates |
+| Pull of the Earth, GM | 398,600.4355 km3/s2 | exact or not varied | JPL DE440 constants, ssd.jpl.nasa.gov/astro_par.html | Used with real dates |
+| Pull of the Moon, GM | 4,902.800118 km3/s2 | exact or not varied | JPL DE440 constants, ssd.jpl.nasa.gov/astro_par.html | Used with real dates |
+| Pull of Venus, GM | 324,858.592 km3/s2 | exact or not varied | JPL DE440 constants, ssd.jpl.nasa.gov/astro_par.html | Used with real dates |
+| Pull of Jupiter and its moons, GM | 126,712,764.1 km3/s2 | exact or not varied | JPL DE440 constants, ssd.jpl.nasa.gov/astro_par.html | Used with real dates |
 | Webb's mass while it holds its orbit | 6,050 kg | 5,950 to 6,161 | Menzel et al. 2023, doi.org/10.1088/1538-3873/acbb9f, Table 4 | 6,161 kg at launch with 301 kg of propellant, less some already used |
-| Speed change a year to hold the orbit | 2.5 m/s | 0.9 to 3.5 | AAS 22-611, ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf, p. 16 | The mission's own allowance. The first four burns came to about 0.9 m/s a year, which sets the low end. The high end is our guess |
+| Speed change a year to hold the orbit | 2.5 m/s | 0.8 to 3.5 | AAS 22-611, ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf, p. 16 | The mission's own allowance. Flown: about 0.8 a year in early 2022, and about 1.4 in late 2023, which we read from NASA's track. The high end is our guess |
 | How well Webb's large thrusters use propellant | 288.5 s | 272 to 305 | Menzel et al. 2023, doi.org/10.1088/1538-3873/acbb9f, Table 3 | The source gives 272 to 305 s; the middle is our choice |
 | How well Webb's small thrusters use propellant | 217 s | 205 to 225 | MRE-1 data, engineering.purdue.edu/AAE/people/research/propulsion/Info/rockets/satellites/mre1 | Total push of 260,000 lbf s from 1,200 lb of propellant gives 217 s. Range is ours |
 | Area that sunlight pushes on | 161 m2 | 155 to 163 | Eclipse avoidance study, ntrs.nasa.gov/citations/20190028885 | 161 m2 in two flight dynamics papers. 218,000 W of sunlight gives 163 m2 |
@@ -45,6 +50,8 @@ Written by `python3 -m webbmodel` from `webbmodel/params.py`. Do not edit by han
 | Power from Webb's solar panel late in life | 2,294 W | 2,138 to 2,300 | Menzel et al. 2023, doi.org/10.1088/1538-3873/acbb9f, section 4.1 | 2,294 W at 10.5 years in the text. Table 3 prints 2138, so that is the low end |
 | Burn size error, 1 sigma | 3 % | 1 to 5 | AAS 22-611, ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf, Table 6 | Flown burns: 1.0, 1.6 and 4.5%. A fourth was 34.7% because of a safe mode |
 | Push left over from one wheel unloading, 1 sigma per axis | 0.15 cm/s | 0.05 to 0.3 | AAS 22-611, ai-solutions.com/wp-content/uploads/2022/09/AAS-22-611-JWST-Ops.pdf, Table 3 | Seven early unloads gave 0.06 to 0.51 cm/s in total. We assume most of it is not predicted |
+| Closest Webb's burns can point to straight away from the Sun | 37 degrees | exact or not varied | Petersen 2019, ntrs.nasa.gov/citations/20190028877, Figures 12 to 14 | Worked out from its Sun pitch limit of 53 degrees. NASA's track agrees: three burns in late 2023 pointed 36, 38 and 47 degrees away |
+| Furthest Webb's burns can point from straight away from the Sun | 90 degrees | exact or not varied | Petersen 2019, ntrs.nasa.gov/citations/20190028877, Figure 12 | Webb can never push itself towards the Sun, because its mirrors would be lit |
 | Liquid that never leaves the tanks | 5 % | 3 to 6 | Lynx study, arxiv.org/abs/1809.09642 | 5% in the source. The range is ours |
 
 ## Calculated
@@ -52,6 +59,8 @@ Written by `python3 -m webbmodel` from `webbmodel/params.py`. Do not edit by han
 | Input | Value | Range used | Source | Why |
 |---|---|---|---|---|
 | Propellant to slow Webb's wheels, per year | 0.14 kg | 0.05 to 0.5 | Manuscript, nominal unloading | Worked out, not measured. The range is ours |
+| Unplanned change in the sunlight push, 1 sigma | 5 % | 2.5 to 8 | NASA's track of Webb, JPL Horizons, 23 weeks without a burn | The weekly strength varies by 6%. Over six weeks it is less if weeks differ at random, and as much if they do not |
+| Other unplanned pushes in a week, 1 sigma per axis | 0.7 cm/s | 0.4 to 1 | NASA's track of Webb, JPL Horizons, 23 weeks without a burn | What is left after the steady sunlight push is taken out. Mostly sideways sunlight, we think |
 | Worst shadow on Webb's solar panel | 3 % | 0 to 3 | Rays traced on NASA's 3D model | Right for this model of the tanker only |
 
 ## Assumption
@@ -60,7 +69,7 @@ Written by `python3 -m webbmodel` from `webbmodel/params.py`. Do not edit by han
 |---|---|---|---|---|
 | Error in the known speed, 1 sigma per axis | 0.4 cm/s | 0.2 to 0.67 | Requirement: better than 2 cm/s, ntrs.nasa.gov/citations/20140008865 | We read 2 cm/s as 3 sigma for the high end |
 | Error in the known place, 1 sigma per axis | 3 km | 1 to 5 | Our choice | A usual size for tracking at L2 |
-| Unplanned change in the sunlight push, 1 sigma | 8 % | 3 to 15 | Our choice | Webb tips by up to 50 degrees between targets, and targets change after the plan is made |
+| Share of those pushes that is real, not tracking noise | 0.75 ratio | 0.5 to 1 | Our choice | The track cannot tell them apart. Only real pushes get weaker on a heavier craft |
 | How well the tanker's thrusters use propellant | 295 s | 285 to 305 | Our choice | Same class of engine as Webb's |
 | Distance between the two balance points | 4.6 m | 3.5 to 6 | Our choice | Webb's own balance point is not public. 4.6 m moves the shared point by 1 m |
 | Push coefficient of the tanker | 1.3 ratio | 1.1 to 1.6 | Our choice | Partly mirrored, partly scattered |

@@ -28,18 +28,28 @@ $$ \ddot x - 2\dot y = \partial_x U,\quad \ddot y + 2\dot x = \partial_y U,\quad
 - **Integration:** Dormand-Prince order 8, relative tolerance 10⁻¹².
 - **Finding the halo orbit:** Newton's method on (x₀, v_y0) until the path crosses y = 0 at a right angle half a lap later. Height 418,000 km, from Petersen 2019.
 - **Stability:** the largest eigenvalue of the one-lap error matrix (monodromy matrix).
-- **Holding the orbit:** every 21 days, one burn removes the growing part of the error along the cheapest direction (the Floquet mode method). Errors: tracking, burn size, sunlight changes, and pushes from wheel unloading. Errors are followed linearly.
-- **Effect of a heavier craft:** tracking errors do not depend on mass. Sunlight and unloading pushes shrink as 1/m. Independent errors add as squares:
-
-$$ \frac{\Delta v(\text{pair})}{\Delta v(\text{Webb})} = \sqrt{\frac{a^2 + (b^2 + c^2 n)\,(m_W/m)^2}{a^2+b^2+c^2}} $$
-
-  with a for tracking, b for sunlight, c for unloading, and n for how many times more often the wheels are emptied. The sizes of a, b and c come from the simulation.
 - **Getting there:** the stable manifold is followed back towards Earth.
 - **Meeting Webb:** a two-burn transfer in the full equations.
 
-Webb really flies a quasi-halo orbit, not a closed halo.
+This simple orbit is used for the check against JPL's database and for the two sums above. Everything else uses the next section.
 
-## 3. Pointing: `webbmodel/pointing.py`
+## 3. Orbit on real dates: `webbmodel/real_orbit.py`
+
+- **Forces:** the real Sun, Earth, Moon, Venus and Jupiter, placed by the ERFA library (IAU models), plus sunlight. Origin at the Earth, axes that do not turn.
+- **NASA's track:** `webbmodel/data/webb_track.csv` holds 28 positions and speeds of the real Webb from JPL Horizons: weekly through March 2023, and from 30 August 2023 to 31 January 2024.
+- **Long flight:** starts at NASA's position on 20 December 2023 and runs for 3.6 years. Every 42 days a push sets the outward speed to zero about four crossings of the Sun-Earth line later, as Petersen 2019 describes. After the first, the pushes stay under 0.3 cm/s.
+- **What the track says:** we fly from each week to the next and compare.
+  - 23 weeks miss by 1 to 12 km. From these we get the sunlight strength (91% of a shield square to the Sun, varying by 6%) and the leftover pushes (0.7 cm/s a week on each axis).
+  - 3 weeks miss by 84 to 128 km. Those are Webb's own burns, 42 days apart: 15, 23 and 22 cm/s. That is about 1.4 m/s a year.
+- **Burn limits:** Webb must keep its mirrors in the shade, so a burn can point only 37 to 90 degrees from straight away from the Sun. The 37 comes from the Sun pitch limit of 53 degrees in Petersen 2019. The three burns in the track point 36, 38 and 47 degrees away. The tanker sits on the Sun side, so we let it push straight away from the Sun too.
+- **Holding the orbit:** every 42 days, one burn removes the part of the error that would grow most over the next 168 days, in the best allowed direction. Errors are followed linearly.
+- **Effect of a heavier craft:** tracking errors do not depend on mass. Real pushes shrink as 1/m. Independent errors add as squares:
+
+$$ \frac{\Delta v(\text{pair})}{\Delta v(\text{Webb})} = \sqrt{\frac{a^2 + (b^2 + c^2 n)\,(m_W/m)^2}{a^2+b^2+c^2}} $$
+
+  with a for tracking, b for sunlight, c for wheel unloading, and n for how many times more often the wheels are emptied. Their sizes come from the simulation.
+
+## 4. Pointing: `webbmodel/pointing.py`
 
 - **Balance point and inertia:** two rigid bodies and the parallel axis theorem.
 - **Sunlight torque:** the tanker docks on the Sun side, so the balance point moves straight towards the Sun. The mirrored part of the push still passes through it. Only the absorbed share twists the pair. Light on the tanker itself twists the other way. We add the two sizes, which is the worst case.
@@ -47,11 +57,11 @@ Webb really flies a quasi-halo orbit, not a closed halo.
 - **Shaking:** rigid-body motion, passed through Webb's 1 Hz soft mount with 0.5% damping.
 - **Sharpness:** the Strehl ratio comes from integrating the transfer function of a round mirror.
 
-## 4. Power and warmth: `webbmodel/heat.py`
+## 5. Power and warmth: `webbmodel/heat.py`
 
 Energy balances, a cos⁶ exhaust shape, and a Weibull curve for satellite failures.
 
-## 5. Uncertainty: `webbmodel/montecarlo.py`
+## 6. Uncertainty: `webbmodel/montecarlo.py`
 
 - 200,000 runs with seed 7. Each input is drawn from the range in PARAMETERS.md. Triangular ranges are used where we have a central value, and uniform ranges where we only have limits.
 - Repeating the full run with 12 other seeds moves the middle answer by about 0.01 percentage points.
@@ -61,17 +71,15 @@ Energy balances, a cos⁶ exhaust shape, and a Weibull curve for satellite failu
 | Case | Same yearly nudge as Webb alone? | Wheels | Steering needs this much more than refilling |
 |---|---|---|---|
 | simple | Yes | As today | 23% (18 to 29%) |
-| full | No, from the orbit model | Mixed targets | 5% (−1 to 14%) |
-| worst | No, from the orbit model | Every target twists the same way | 32% (16 to 61%) |
+| full | No, from the orbit model | Mixed targets | 7% (0 to 15%) |
+| worst | No, from the orbit model | Every target twists the same way | 33% (17 to 62%) |
 
 With every input at its central value, the simple case gives 24%, which is the figure used elsewhere on the site.
 
-**The 5% rests mostly on one assumption:** that surprises in the sunlight push (8%, our guess) matter more than tracking errors. If tracking errors dominated instead, the answer would move back towards 24%.
+**What the 7% rests on.** The leftover pushes in NASA's track could be real or could be tracking noise, and only real pushes get weaker on a heavier craft. We let the real share vary from 50 to 100%. If more of it were noise, the answer would move towards 24%. The average tilt of Webb matters most of all.
 
-## 6. What is left out
+## 7. What is left out
 
-- The Moon, other planets, and the oval shape of Earth's orbit
-- Limits on where Webb may point its burns. Petersen 2019 says poor directions can cost two to three times as much
 - Sloshing liquid, bending modes, and the steering mirror's own corrections
 - Gas bouncing round the shield, and a real thermal network
 - How the tanker and Webb would share control
@@ -82,7 +90,7 @@ With every input at its central value, the simple case gives 24%, which is the f
 | File | Job |
 |---|---|
 | `webbmodel/params.py` | Every input with unit, range, kind, source and reason |
-| `webbmodel/fuel.py`, `orbit.py`, `pointing.py`, `heat.py` | One subject each. No site code |
+| `webbmodel/fuel.py`, `orbit.py`, `real_orbit.py`, `pointing.py`, `heat.py` | One subject each. No site code |
 | `webbmodel/montecarlo.py`, `trade.py`, `risks.py` | Uncertainty, the five options, the risk register |
 | `webbmodel/__main__.py` | Runs all of it and writes `docs/results.json`, `PARAMETERS.md` and `RISKS.md` |
 | `src/model_page.py`, `model_ui.js` | The engineering page. Reads only `docs/results.json` |
@@ -92,7 +100,7 @@ With every input at its central value, the simple case gives 24%, which is the f
 
 ```bash
 pip install -r requirements.txt
-python3 -m webbmodel --check     # about 20 seconds: recomputes everything and compares it with docs/results.json
+python3 -m webbmodel --check     # under a minute: recomputes everything and compares it with docs/results.json
 ```
 
 ## References
@@ -104,6 +112,6 @@ Full links are in PARAMETERS.md.
 - Petersen 2019, L2 Station Keeping Maneuver Strategy for the James Webb Space Telescope
 - Karpenko, King, Dennehy and Ross 2018, Agility Analysis of the James Webb Space Telescope
 - Rigby et al. 2023, and Beichman et al. 2014, on pointing stability
-- JPL Solar System Dynamics, Three-Body Periodic Orbits database
+- JPL Solar System Dynamics: Three-Body Periodic Orbits database, and Horizons (target -170)
 - Castet and Saleh 2009 and 2010, on satellite reliability
 - Saltelli et al. 2010 and Jansen 1999, on sensitivity estimators

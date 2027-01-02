@@ -66,6 +66,7 @@ KARPENKO = "Karpenko et al. 2018, Agility Analysis of JWST, calhoun.nps.edu"
 JPL = "JPL periodic orbits database, ssd.jpl.nasa.gov/tools/periodic_orbits.html"
 RIGBY = "Rigby et al. 2023, arxiv.org/abs/2207.05632"
 OURS = "Our choice"
+DE440 = "JPL DE440 constants, ssd.jpl.nasa.gov/astro_par.html"
 
 
 def _p(name, value, unit, low, high, dist, kind, source, why):
@@ -81,9 +82,14 @@ P: dict[str, Param] = {
     "mu": _p("Earth's share of the Sun-Earth mass", 3.0542e-6, "ratio", 3.0542e-6, 3.0542e-6, "fixed", "published", JPL, "Same value as the benchmark, so the two can be compared. It leaves out the Moon, which is about 1.2% of Earth's mass"),
     "au": _p("Sun-Earth distance", 149597870.7, "km", 149597870.7, 149597870.7, "fixed", "published", JPL, "Length unit of the benchmark"),
     "tu": _p("Time unit of the orbit model", 5022635.34820215, "s", 5022635.34820215, 5022635.34820215, "fixed", "published", JPL, "Time unit of the benchmark"),
+    "gm_sun": _p("Pull of the Sun, GM", 1.32712440041e11, "km3/s2", 1.32712440041e11, 1.32712440041e11, "fixed", "published", DE440, "Used with real dates"),
+    "gm_earth": _p("Pull of the Earth, GM", 398600.435507, "km3/s2", 398600.435507, 398600.435507, "fixed", "published", DE440, "Used with real dates"),
+    "gm_moon": _p("Pull of the Moon, GM", 4902.800118, "km3/s2", 4902.800118, 4902.800118, "fixed", "published", DE440, "Used with real dates"),
+    "gm_venus": _p("Pull of Venus, GM", 324858.592, "km3/s2", 324858.592, 324858.592, "fixed", "published", DE440, "Used with real dates"),
+    "gm_jupiter": _p("Pull of Jupiter and its moons, GM", 126712764.1, "km3/s2", 126712764.1, 126712764.1, "fixed", "published", DE440, "Used with real dates"),
     # Webb
     "webb_mass": _p("Webb's mass while it holds its orbit", 6050, "kg", 5950, 6161, "triangular", "published", MENZEL + ", Table 4", "6,161 kg at launch with 301 kg of propellant, less some already used"),
-    "upkeep": _p("Speed change a year to hold the orbit", 2.5, "m/s", 0.9, 3.5, "triangular", "published", A611 + ", p. 16", "The mission's own allowance. The first four burns came to about 0.9 m/s a year, which sets the low end. The high end is our guess"),
+    "upkeep": _p("Speed change a year to hold the orbit", 2.5, "m/s", 0.8, 3.5, "triangular", "published", A611 + ", p. 16", "The mission's own allowance. Flown: about 0.8 a year in early 2022, and about 1.4 in late 2023, which we read from NASA's track. The high end is our guess"),
     "isp_webb": _p("How well Webb's large thrusters use propellant", 288.5, "s", 272, 305, "triangular", "published", MENZEL + ", Table 3", "The source gives 272 to 305 s; the middle is our choice"),
     "isp_mono": _p("How well Webb's small thrusters use propellant", 217, "s", 205, 225, "triangular", "published", "MRE-1 data, engineering.purdue.edu/AAE/people/research/propulsion/Info/rockets/satellites/mre1", "Total push of 260,000 lbf s from 1,200 lb of propellant gives 217 s. Range is ours"),
     "unload": _p("Propellant to slow Webb's wheels, per year", 0.14, "kg", 0.05, 0.5, "triangular", "calculated", "Manuscript, nominal unloading", "Worked out, not measured. The range is ours"),
@@ -104,8 +110,12 @@ P: dict[str, Param] = {
     "od_vel": _p("Error in the known speed, 1 sigma per axis", 0.4, "cm/s", 0.2, 0.67, "triangular", "assumption", "Requirement: better than 2 cm/s, ntrs.nasa.gov/citations/20140008865", "We read 2 cm/s as 3 sigma for the high end"),
     "od_pos": _p("Error in the known place, 1 sigma per axis", 3, "km", 1, 5, "triangular", "assumption", OURS, "A usual size for tracking at L2"),
     "burn_err": _p("Burn size error, 1 sigma", 3, "%", 1, 5, "triangular", "published", A611 + ", Table 6", "Flown burns: 1.0, 1.6 and 4.5%. A fourth was 34.7% because of a safe mode"),
-    "srp_err": _p("Unplanned change in the sunlight push, 1 sigma", 8, "%", 3, 15, "triangular", "assumption", OURS, "Webb tips by up to 50 degrees between targets, and targets change after the plan is made"),
+    "srp_err": _p("Unplanned change in the sunlight push, 1 sigma", 5, "%", 2.5, 8, "triangular", "calculated", "NASA's track of Webb, JPL Horizons, 23 weeks without a burn", "The weekly strength varies by 6%. Over six weeks it is less if weeks differ at random, and as much if they do not"),
+    "side_dv": _p("Other unplanned pushes in a week, 1 sigma per axis", 0.7, "cm/s", 0.4, 1.0, "triangular", "calculated", "NASA's track of Webb, JPL Horizons, 23 weeks without a burn", "What is left after the steady sunlight push is taken out. Mostly sideways sunlight, we think"),
+    "side_real": _p("Share of those pushes that is real, not tracking noise", 0.75, "ratio", 0.5, 1.0, "uniform", "assumption", OURS, "The track cannot tell them apart. Only real pushes get weaker on a heavier craft"),
     "mu_dv": _p("Push left over from one wheel unloading, 1 sigma per axis", 0.15, "cm/s", 0.05, 0.3, "triangular", "published", A611 + ", Table 3", "Seven early unloads gave 0.06 to 0.51 cm/s in total. We assume most of it is not predicted"),
+    "cone_low": _p("Closest Webb's burns can point to straight away from the Sun", 37, "degrees", 37, 37, "fixed", "published", PETERSEN + ", Figures 12 to 14", "Worked out from its Sun pitch limit of 53 degrees. NASA's track agrees: three burns in late 2023 pointed 36, 38 and 47 degrees away"),
+    "cone_high": _p("Furthest Webb's burns can point from straight away from the Sun", 90, "degrees", 90, 90, "fixed", "published", PETERSEN + ", Figure 12", "Webb can never push itself towards the Sun, because its mirrors would be lit"),
     # the tanker
     "tanker_mass": _p("Tanker mass while attached", 1660, "kg", 1360, 1960, "triangular", "design", "tanker.py, line 'steering mass'", "Empty tanker plus left-over liquid and half the steering fuel"),
     "isp_tanker": _p("How well the tanker's thrusters use propellant", 295, "s", 285, 305, "uniform", "assumption", OURS, "Same class of engine as Webb's"),

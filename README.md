@@ -26,12 +26,14 @@ Should a tanker refill Webb and leave, or stay attached and do the steering? Ove
 | Assumption | Steering needs this much more | Middle 80% of 200,000 runs |
 |---|---|---|
 | The pair needs the same yearly nudge as Webb alone (simple rule) | about 24% | 18 to 29% |
-| Sunlight shoves the heavier pair about less, as our orbit model finds | about 5% | −1 to 14% |
-| The same, but Webb's wheels also fill as fast as they can | about 32% | 16 to 61% |
+| Sunlight shoves the heavier pair about less, as our orbit model finds | about 7% | 0 to 15% |
+| The same, but Webb's wheels also fill as fast as they can | about 33% | 17 to 62% |
 
 - Fuel does not settle the question. Steering never opens a valve, but it makes Webb harder to turn and must keep working for 15 years.
 - A small electric pod would need only about a fifth of the propellant. Nobody has tested its exhaust beside a telescope this cold.
 - The biggest open question is shaking. No public data lets us answer it.
+
+The orbit model uses the real Sun, Earth and Moon. Started from NASA's position for the real Webb, it is about 56 km off after 28 days, and it predicts the yearly upkeep that we measure from NASA's track.
 
 This is a student model. It is not a flight design, and NASA has not reviewed it.
 
@@ -99,6 +101,7 @@ Main source files: `data.py`, `begin.py`, `deep.py`, `level.py` (lesson text), `
 
 By **Rudraksha Singh Rathore**, Vellore Institute of Technology. Claude, an AI assistant, wrote much of the code and helped with the text.
 
+- Positions of the real Webb (`webbmodel/data/`): NASA JPL Horizons.
 - Webb 3D model and Earth images: NASA. NASA has not reviewed or endorsed this project. The tanker is a concept, not a real spacecraft.
 - Mars, Jupiter, Saturn, Venus and Neptune maps: NASA 3D Resources.
 - Moon map: [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/), NASA's Scientific Visualization Studio (Ernie Wright, Noah Petro), from Lunar Reconnaissance Orbiter data.

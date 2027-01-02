@@ -8,7 +8,7 @@ const MODEL={
   const refill=this.burn(M,x.upkeep*years,x.isp_webb)+x.unload*years;
   const shift=m*x.arm/(M+m),shield=P*161*x.shield_absorb*shift*Math.cos(th)*Math.sin(th),body=P*x.tanker_sunlit*1.3*(x.arm-shift)*Math.sin(th),twist=Math.abs(shield)+Math.abs(body);
   const per=1/(x.unload_arm*x.isp_mono*this.G0),steady=twist*365.25*86400*per,mixed=Math.min(365.25*(twist*86400)**2/95*per,steady);
-  const sq=(a,b)=>(a*b)**2,track=sq(g.od_vel,x.od_vel)+sq(g.od_pos,x.od_pos),sun=sq(g.srp_err,x.srp_err),kick=sq(g.mu_dv,x.mu_dv);
-  const one=(extra,same)=>{const r=same?1:Math.sqrt((track+(sun+kick*(1+extra/x.unload))*(M/(M+m))**2)/(track+sun+kick));return this.burn(M+m,x.upkeep*r*years,x.isp_tanker)+(x.unload+extra)*years};
+  const sq=(a,b)=>(a*b)**2,parts=q=>{const side=sq(q.side_dv,x.side_dv);return[sq(q.od_vel,x.od_vel)+sq(q.od_pos,x.od_pos)+side*(1-x.side_real),sq(q.srp_err,x.srp_err)+side*x.side_real,sq(q.mu_dv,x.mu_dv)]},[track,sun,kick]=parts(g.webb),[track2,sun2,kick2]=parts(g.tanker);
+  const one=(extra,same)=>{const r=same?1:Math.sqrt((track2+(sun2+kick2*(1+extra/x.unload))*(M/(M+m))**2)/(track+sun+kick));return this.burn(M+m,x.upkeep*r*years,x.isp_tanker)+(x.unload+extra)*years};
   return{refill,simple:one(0,true),full:one(mixed),worst:one(steady),shift}
  }};

@@ -9,8 +9,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.integrate import solve_ivp
 
-from . import fuel, heat, montecarlo, orbit, pointing, risks, trade
+from . import fuel, heat, montecarlo, orbit, pointing, real_orbit, risks, trade
 from .params import KINDS, P, sample, v
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,11 +45,20 @@ def curves() -> dict:
 
 def everything() -> dict:
     log.info("orbit")
-    halo, pair = orbit.webb_like(), orbit.webb_like(v("webb_mass") + v("tanker_mass"))
-    alone, both = orbit.hold(halo, v("webb_mass"), 4000), orbit.hold(pair, v("webb_mass") + v("tanker_mass"), 4000)
+    halo, pair = orbit.webb_like(), v("webb_mass") + v("tanker_mass")
+    hold = lambda mass, days, cone: orbit.hold(real_orbit.plan(days), mass, 4000, unloads=days / 42, every_days=days, cone=cone)
+    alone, often = hold(v("webb_mass"), 42, real_orbit.WEBB_CONE), hold(v("webb_mass"), 21, real_orbit.WEBB_CONE)
+    both, free = hold(pair, 42, real_orbit.TANKER_CONE), hold(v("webb_mass"), 42, None)
+    sky, nodes, sizes = real_orbit.reference()
     way = orbit.way_in(halo)
     days = np.array([7, 14, 21, 42, 63, 90, 120, 150, 180.0])
-    path = (halo.path(181)[:, :3] - [orbit.l2(halo.beta), 0, 0]) * orbit.LU
+    l2 = np.array([(orbit.l2() - 1 + orbit.MU) * orbit.LU, 0, 0])
+    path, half = [], 0.91 * real_orbit.push_at_1au(v("webb_mass"))
+    for t, s in nodes[:9]:
+        every = t + np.arange(0, 42, 2) * real_orbit.DAY
+        w = solve_ivp(real_orbit.rates, (t, every[-1]), s, method="DOP853", args=(sky, half), rtol=1e-9, atol=1e-6, t_eval=every).y.T
+        path += [real_orbit.turning(q, x, sky) @ q[:3] - l2 for q, x in zip(w, every)]
+    nasa = [real_orbit.turning(q[1:], 0.0, real_orbit.Sky(q[0], 1)) @ q[1:4] - l2 for q in real_orbit.track()]
     row = orbit.JPL_ROWS[0]
     bench = orbit.halo(row["z"], (row["x"], row["vy"]))
     log.info("uncertainty")
@@ -59,12 +69,13 @@ def everything() -> dict:
         "curves": curves(),
         "convergence": montecarlo.convergence(),
         "sensitivity": {c: montecarlo.sensitivity(c) for c in ("simple", "full")},
-        "gains": orbit.gains(),
+        "gains": {"webb": real_orbit.gains(), "tanker": real_orbit.gains(real_orbit.TANKER_CONE)},
         "fuel": {"refill15": float(fuel.refill(15)), "steer15": float(fuel.steer(15)), "yearly_refill15": fuel.yearly(15, False)[0],
                  "yearly_steer15": fuel.yearly(15, True)[0], "break_even_kg": float(fuel.break_even_mass()), "budget20": fuel.budget(20)},
         "orbit": {"days": halo.days, "size_km": halo.size_km(), "e_fold_days": halo.e_fold_days, "growth_21d": math.exp(21 / halo.e_fold_days),
-                  "lap_growth": halo.unstable, "l2_km": (orbit.l2() - 1 + orbit.MU) * orbit.LU, "path_km": path.round(-2),
-                  "hold_webb": montecarlo.bands(alone["per_year"]), "hold_pair": montecarlo.bands(both["per_year"]), "drift_km": montecarlo.bands(alone["drift_km"]),
+                  "lap_growth": halo.unstable, "l2_km": (orbit.l2() - 1 + orbit.MU) * orbit.LU, "path_km": np.round(path, -2), "nasa_km": np.round(nasa, -2), "largest_kept_cms": max(sizes[1:]), "measured": real_orbit.measured(),
+                  "miss_km": real_orbit.compare(), "miss_no_moon_km": real_orbit.compare(moon=False),
+                  "hold_webb": montecarlo.bands(alone["per_year"]), "hold_21": montecarlo.bands(often["per_year"]), "hold_free": montecarlo.bands(free["per_year"]), "hold_pair": montecarlo.bands(both["per_year"]), "drift_km": montecarlo.bands(alone["drift_km"]),
                   "spread_days": days, "spread_km": orbit.spread(halo, days), "way_in_height_km": float(way["height_km"].min()), "way_in_days": float(way["days"][np.argmin(way["height_km"])]),
                   "meet": [{"behind_days": b, "trip_days": t} | orbit.meet(halo, b, t) for b, t in ((0.1, 7), (1, 7), (1, 30), (5, 30), (10, 60))],
                   "tidal_1km": orbit.tidal(halo, 1000.0),

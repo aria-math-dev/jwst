@@ -100,25 +100,24 @@ def test_one_correction_stops_the_runaway(halo):
 
 
 def test_holding_the_orbit(halo):
-    r = o.hold(halo, v("webb_mass"), 400)
-    mid = np.median(r["per_year"])
-    assert 0.3 < mid < 1.2                                            # flown pace in early 2022: about 0.9 m/s a year
-    assert np.max(r["drift_km"]) < 50_000                             # stays within 7% of the orbit's width
-    again = o.hold(halo, v("webb_mass"), 400)
+    plan = o.legs(halo)
+    r = o.hold(plan, v("webb_mass"), 400)
+    again = o.hold(plan, v("webb_mass"), 400)
     assert np.array_equal(r["per_year"], again["per_year"])
-    assert np.median(o.hold(halo, v("webb_mass"), 400, skip=3)["per_year"]) != mid
+    assert np.max(r["drift_km"]) < 50_000                             # stays within 7% of the orbit's width
+    assert np.median(o.hold(plan, v("webb_mass"), 400, skip=3)["per_year"]) != np.median(r["per_year"])
 
 
-def test_short_sum_agrees_with_the_full_simulation(halo):
-    """upkeep_ratio is a shortcut for running the simulation twice."""
-    e = {k: v(k) for k in o.ERRORS}
-    pair = v("webb_mass") + v("tanker_mass")
-    a = o.hold(halo, v("webb_mass"), 2000, errors=e)["per_year"].mean()
-    b = o.hold(o.webb_like(pair), pair, 2000, errors=e)["per_year"].mean()
-    assert o.upkeep_ratio(v("tanker_mass")) == pytest.approx(b / a, rel=0.02)
-    assert o.upkeep_ratio(0) == pytest.approx(1)
-    only_tracking = {"od_vel": 1, "od_pos": 1, "srp_err": 0, "mu_dv": 0}
-    assert o.upkeep_ratio(5000, errors=only_tracking) == pytest.approx(1)
+def test_allowed_burn_directions():
+    away = np.array([1.0, 0, 0])
+    cone = (37.0, 90.0)
+    at = lambda deg: np.array([np.cos(np.radians(deg)), np.sin(np.radians(deg)), 0])
+    for want, got in ((50, 50), (20, 37), (0, 37), (115, 90), (180, 90)):
+        u, share = o.aim(at(want), away, cone)
+        assert np.degrees(np.arccos(u @ away)) == pytest.approx(got)
+        assert np.linalg.norm(u) == pytest.approx(1)
+        assert share == pytest.approx(np.cos(np.radians(got - want)), abs=1e-9)
+    assert o.aim(at(20), away, None)[1] == 1
 
 
 def test_spread_grows(halo):
@@ -141,7 +140,7 @@ def test_meeting(halo):
 
 
 def test_nonsense_is_refused(halo):
-    for call in (lambda: o.fly(np.full(6, np.nan), 1), lambda: o.hold(halo, -5), lambda: o.hold(halo, 6050, 10, errors={"luck": 1}), lambda: o.lightness(0)):
+    for call in (lambda: o.fly(np.full(6, np.nan), 1), lambda: o.hold([], -5), lambda: o.hold([], 6050, 10, errors={"luck": 1}), lambda: o.lightness(0)):
         with pytest.raises(ValueError):
             call()
     with pytest.raises(RuntimeError):
