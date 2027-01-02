@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Webb Unfolding</title>
-<meta name="claude:search" content="A realistic interactive 3D view, built on NASA's own model, of the James Webb Space Telescope unfolding after launch. Point at a folded part to open it, slide the cursor across to scrub the sequence, or press play. Shows the five-layer sunshield, mirrors, light path, mechanical sounds, heat blocking, and a flight chart to L2 with the Moon and planets.">
+<meta name="description" content="A realistic interactive 3D view, built on NASA's own model, of the James Webb Space Telescope unfolding after launch. Point at a folded part to open it, slide the cursor across to scrub the sequence, or press play. Shows the five-layer sunshield, mirrors, light path, mechanical sounds, heat blocking, and a flight chart to L2 with the Moon and planets.">
 <link rel="stylesheet" href="lib/fonts/fonts.css">
 <style>
 :root{--bg:#020204;--panel:#08090ccc;--line:#ffffff1f;--text:#eceef1;--muted:#9498a1;--gold:#e0b265}
@@ -542,9 +542,8 @@ function frame(now){
  renderer.render(scene,camera);
  requestAnimationFrame(frame);
 }
-window.claude?.hot?.snapshot?.(()=>({p,mode}));
 const boot=d=>{thumbnails();if(typeof d?.p==='number')p=target=d.p;if(d?.mode)setMode(d.mode);requestAnimationFrame(frame);};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+boot();
 window.webb={snd,go(v,y,pi,z){playing=false;p=target=v;if(y!==undefined){yaw=y;pitch=pi;zoom=z||1;}},get p(){return p}};
 </script>
 </body>
