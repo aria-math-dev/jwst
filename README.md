@@ -103,15 +103,16 @@ Built with HTML, CSS, JavaScript, three.js and Canvas, with Python for the build
 | `docs/` | Method, checks, inputs, risks and saved results |
 | `NUMBERS.md` | The key numbers to check by hand |
 | `site/lib/` | Bundled 3D library, scroll library and fonts |
-| `tools/` | How NASA's 3D model and the textures were prepared. `intro_parts.py` renders the intro's six parts. The older scripts have paths that need changing |
+| `tools/` | How NASA's 3D model and the textures were prepared. `intro_parts.py` renders the intro's six parts. `lesson_pictures.py` renders the 3D pictures in `site/scenes/` that the lesson animations move. The older scripts have paths that need changing |
 
-Main scripts: `space.js` (3D kit), `animations.js` (one per lesson), `intro.js` (opening animation), `sound.js` (every sound on the site), `tanker-scenes.js` and `tanker-apart.js` (the tanker in 3D), `engineering.js` (charts and sliders).
+Main scripts: `space.js` (3D kit), `animations/` (one scene per lesson, by chapter), `intro.js` (opening animation), `sound.js` (every sound on the site), `tanker-scenes.js` and `tanker-apart.js` (the tanker in 3D), `engineering.js` (charts and sliders).
 
 ## Author and credits
 
 By **Rudraksha Singh Rathore**, Vellore Institute of Technology. Claude, an AI assistant, wrote much of the code and helped with the text.
 
 - Positions of the real Webb (`webbmodel/data/`): NASA JPL Horizons.
+- Lesson animations: Webb, Earth and the Moon are NASA's model and maps, rendered by us. The star and the background galaxies are real Webb photos (NASA, ESA, CSA, STScI). The rocket, cooler, thruster and other lab parts are our own simplified models.
 - Webb 3D model and Earth images: NASA. NASA has not reviewed or endorsed this project. The tanker is a concept, not a real spacecraft.
 - Mars, Jupiter, Saturn, Venus and Neptune maps: NASA 3D Resources.
 - Moon map: [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/), NASA's Scientific Visualization Studio (Ernie Wright, Noah Petro), from Lunar Reconnaissance Orbiter data.

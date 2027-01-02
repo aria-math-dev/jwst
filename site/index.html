@@ -10572,1224 +10572,1571 @@ h?.ready(async d => {
 });
 </script>
 <script>
-// One animated diagram per lesson. Every frame depends only on the time t (0 to 1), so the slider can scrub.
 {
-  const W = 800,
-    H = 450,
-    TAU = Math.PI * 2,
-    GOLD = '#ffd978',
-    WHITE = '#fff',
-    PALE = '#b9d4ff',
-    HOT = '#ff7a59',
-    COLD = '#7fd6ff',
-    INK = '#081530';
-  let c; // the canvas context being drawn
-  const cl = x => (x < 0 ? 0 : x > 1 ? 1 : x),
-    ramp = (t, a, b) => cl((t - a) / (b - a)),
-    ease = x => x * x * (3 - 2 * x),
-    sm = (t, a, b) => ease(ramp(t, a, b)),
-    mix = (a, b, x) => a + (b - a) * x,
-    frac = x => x - Math.floor(x),
-    rnd = i => frac(Math.sin(i * 127.1 + 11.7) * 43758.5453);
-  // colour a turning into colour b, and a value that fades in and out at the ends of a particle's life
-  const blend = (a, b, x) =>
-      '#' +
-      [1, 3, 5]
-        .map(i =>
-          Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), cl(x)))
-            .toString(16)
-            .padStart(2, '0'),
-        )
-        .join(''),
-    life = p => cl(p * 8) * cl((1 - p) * 8);
-  // words that change: the old ones fade out, then the new ones fade in. P is [start, words, colour]
-  const say = (t, P, x, y, size, f = 0.016) =>
-    P.forEach(([a, s, col = GOLD], i) => {
-      const al = (i ? ramp(t, a, a + f) : 1) * (P[i + 1] ? 1 - ramp(t, P[i + 1][0] - f, P[i + 1][0]) : 1);
-      if (al) text(s, x, y, size, col, al);
-    });
-  let big = 1; // label scale: larger on a phone, where the picture is small
-  const text = (s, x, y, size = 24, col = WHITE, al = 1) => {
-    c.globalAlpha = al;
-    c.fillStyle = col;
-    c.font = `600 ${Math.round(size < 28 ? size * big : size * (1 + (big - 1) / 2))}px 'Instrument Sans',sans-serif`;
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    const h = c.measureText(s).width / 2 + 8;
-    c.fillText(s, Math.max(h, Math.min(W - h, x)), y);
-    c.globalAlpha = 1;
-  };
-  const dot = (x, y, r, col, al = 1) => {
-    c.globalAlpha = al;
-    c.fillStyle = col;
-    c.beginPath();
-    c.arc(x, y, r, 0, TAU);
-    c.fill();
-    c.globalAlpha = 1;
-  };
-  const box = (x, y, w, h, fill, stroke, al = 1) => {
-    c.globalAlpha = al;
-    if (fill) {
-      c.fillStyle = fill;
-      c.fillRect(x, y, w, h);
-    }
-    if (stroke) {
-      c.strokeStyle = stroke;
-      c.lineWidth = 2.5;
-      c.strokeRect(x, y, w, h);
-    }
-    c.globalAlpha = 1;
-  };
-  // a line that draws itself: p goes from 0 (nothing) to 1 (all of it)
-  const line = (pts, p = 1, col = WHITE, w = 3, dash) => {
-    if (p <= 0) return pts[0];
-    const L = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
-    let left = L.reduce((a, b) => a + b, 0) * cl(p),
-      end = pts[0];
-    c.strokeStyle = col;
-    c.lineWidth = w;
-    c.lineJoin = c.lineCap = 'round';
-    c.setLineDash(dash || []);
-    c.beginPath();
-    c.moveTo(...pts[0]);
-    for (let i = 0; i < L.length && left > 0; i++) {
-      const k = Math.min(1, left / (L[i] || 1));
-      end = [mix(pts[i][0], pts[i + 1][0], k), mix(pts[i][1], pts[i + 1][1], k)];
-      c.lineTo(...end);
-      left -= L[i];
-    }
-    c.stroke();
-    c.setLineDash([]);
-    return end;
-  };
-  // a label whose pointer line grows first, then the words fade in
-  const tag = (s, from, to, p, col = WHITE, size = 22) => {
-    if (p <= 0) return;
-    line([from, to], ease(cl(p * 2)), col, 2);
-    dot(...from, 4, col, ramp(p, 0, 0.25));
-    text(s, to[0], to[1] + (to[1] < from[1] ? -16 : 18), size, col, ramp(p, 0.5, 1));
-  };
-  const poly = (pts, fill, stroke, al = 1) => {
-    c.globalAlpha = al;
-    c.beginPath();
-    pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
-    c.closePath();
-    if (fill) {
-      c.fillStyle = fill;
-      c.fill();
-    }
-    if (stroke) {
-      c.strokeStyle = stroke;
-      c.lineWidth = 2;
-      c.stroke();
-    }
-    c.globalAlpha = 1;
-  };
-  const hexPts = (x, y, r) =>
-    [0, 1, 2, 3, 4, 5].map(i => [x + r * Math.cos((i * Math.PI) / 3), y + r * Math.sin((i * Math.PI) / 3)]);
-  const HEX = [];
-  for (let q = -2; q < 3; q++)
-    for (let r = -2; r < 3; r++) {
-      const d = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
-      if (d && d < 3) HEX.push([1.5 * q, Math.sqrt(3) * (r + q / 2)]);
-    } // 18 mirror places
-  const mirror = (x, y, r, al = 1) =>
-    HEX.forEach(([a, b]) => poly(hexPts(x + a * r, y + b * r, r * 0.95), GOLD, INK, al));
-  const sun = (x, y, r) => {
-    dot(x, y, r * 1.7, GOLD, 0.18);
-    dot(x, y, r, GOLD);
-  };
-  const earth = (x, y, r) => {
-    dot(x, y, r, '#3f8fe0');
-    dot(x - r * 0.3, y - r * 0.2, r * 0.4, '#63b56f');
-    dot(x + r * 0.35, y + r * 0.3, r * 0.28, '#63b56f');
-  };
-  // a tiny Webb seen from the side: gold mirror above a kite-shaped shield
-  const webb = (x, y, s, al = 1) => {
-    poly(
-      [
-        [x - 34 * s, y + 8 * s],
-        [x, y + 2 * s],
-        [x + 34 * s, y + 8 * s],
-        [x, y + 17 * s],
-      ],
-      '#d7b7e8',
-      WHITE,
-      al,
+// The drawing kit for the lesson animations. Every frame depends only on the time t (0 to 1), so the slider
+// can scrub. The pictures in scenes/ are made by tools/lesson_pictures.py from NASA's model and our own.
+const W = 800,
+  H = 450,
+  TAU = Math.PI * 2,
+  GOLD = '#ffdc8c',
+  WHITE = '#fff',
+  PALE = '#b8cdec',
+  HOT = '#ff8a66',
+  COLD = '#8fd8ff',
+  GOOD = '#9cecb2';
+let c; // the canvas context being drawn
+let big = 1; // label scale: larger on a phone, where the picture is small
+let sharp = 1; // canvas pixels for each unit of the 800 by 450 stage
+
+const cl = x => (x < 0 ? 0 : x > 1 ? 1 : x),
+  ramp = (t, a, b) => cl((t - a) / (b - a)),
+  ease = x => x * x * (3 - 2 * x),
+  sm = (t, a, b) => ease(ramp(t, a, b)),
+  mix = (a, b, x) => a + (b - a) * x,
+  frac = x => x - Math.floor(x),
+  rnd = i => frac(Math.sin(i * 127.1 + 11.7) * 43758.5453);
+// fades in and out at the ends of a particle's life
+const life = p => cl(p * 8) * cl((1 - p) * 8);
+
+// ---------- pictures ----------
+const PICTURES = {};
+const picture = name => {
+  const p = PICTURES[name];
+  return p && p.naturalWidth ? p : null;
+};
+const load = names =>
+  Promise.all(
+    names.map(name => {
+      if (!PICTURES[name]) {
+        PICTURES[name] = new Image();
+        PICTURES[name].src = name.includes('.') ? name : `scenes/${name}.webp`;
+      }
+      return PICTURES[name].decode().catch(() => {});
+    }),
+  );
+// a picture with its centre at x, y and w wide. light: added to what is behind it, as light is
+const pic = (name, x, y, w, { al = 1, turn = 0, light = false, squash = 1 } = {}) => {
+  const p = typeof name === 'string' ? picture(name) : name;
+  if (!p || al <= 0) return;
+  const h = (w * (p.naturalHeight || p.height)) / (p.naturalWidth || p.width);
+  c.save();
+  c.globalAlpha = cl(al);
+  if (light) c.globalCompositeOperation = 'lighter';
+  c.translate(x, y);
+  c.rotate(turn);
+  c.scale(squash, 1);
+  c.drawImage(p, -w / 2, -h / 2, w, h);
+  c.restore();
+};
+const offscreen = (w, h, draw) => {
+  const k = document.createElement('canvas');
+  k.width = w;
+  k.height = h;
+  draw(k.getContext('2d'), w, h);
+  return k;
+};
+// a copy of a picture with a colour laid over it. Kept, because making one is slow
+const COPIES = new Map();
+const tinted = (name, color, how = 'source-atop', size = 400) => {
+  const p = picture(name),
+    key = name + color + how;
+  if (!p) return null;
+  if (!COPIES.has(key))
+    COPIES.set(
+      key,
+      offscreen(size, Math.round((size * p.naturalHeight) / p.naturalWidth), (x, w, h) => {
+        x.drawImage(p, 0, 0, w, h);
+        x.globalCompositeOperation = how;
+        x.fillStyle = color;
+        x.fillRect(0, 0, w, h);
+        x.globalCompositeOperation = 'destination-in';
+        x.drawImage(p, 0, 0, w, h);
+      }),
     );
-    poly(hexPts(x - 4 * s, y - 14 * s, 15 * s), GOLD, WHITE, al);
+  return COPIES.get(key);
+};
+
+// ---------- light ----------
+// a soft round glow. Colours are [red, green, blue], each 0 to 255
+const GLOWS = new Map();
+const glow = (x, y, r, rgb, al = 1) => {
+  if (al <= 0.003 || r <= 0) return;
+  const q = rgb.map(v => Math.round(v / 12) * 12),
+    key = q.join();
+  if (!GLOWS.has(key))
+    GLOWS.set(
+      key,
+      offscreen(64, 64, x => {
+        const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+        [
+          [0, 1],
+          [0.15, 0.75],
+          [0.4, 0.25],
+          [0.7, 0.06],
+          [1, 0],
+        ].forEach(([at, a]) => g.addColorStop(at, `rgba(${key},${a})`));
+        x.fillStyle = g;
+        x.fillRect(0, 0, 64, 64);
+      }),
+    );
+  c.globalCompositeOperation = 'lighter';
+  c.globalAlpha = cl(al);
+  c.drawImage(GLOWS.get(key), x - r, y - r, r * 2, r * 2);
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = 'source-over';
+};
+// a bright grain of light: a white core in a coloured glow
+const spark = (x, y, r, rgb, al = 1) => {
+  glow(x, y, r * 3.2, rgb, al * 0.8);
+  glow(x, y, r * 1.3, [255, 255, 255], al);
+};
+const between = (stops, x) => {
+  const at = cl(x) * (stops.length - 1),
+    i = Math.min(stops.length - 2, Math.floor(at));
+  return stops[i].map((v, k) => mix(v, stops[i + 1][k], at - i));
+};
+// cold to hot, as a heat camera would show it, and as hot metal and gas glow
+const heat = x =>
+    between(
+      [
+        [40, 120, 255],
+        [60, 200, 255],
+        [150, 220, 190],
+        [255, 190, 80],
+        [255, 90, 30],
+      ],
+      x,
+    ),
+  css = (rgb, al = 1) => `rgba(${rgb.map(Math.round).join()},${al})`;
+
+const path = (pts, p = 1) => {
+  // the first part p of a line. Returns where it ends
+  const L = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
+  let left = L.reduce((a, b) => a + b, 0) * cl(p),
+    end = pts[0];
+  c.beginPath();
+  c.moveTo(...pts[0]);
+  for (let i = 0; i < L.length && left > 0; i++) {
+    const k = Math.min(1, left / (L[i] || 1));
+    end = [mix(pts[i][0], pts[i + 1][0], k), mix(pts[i][1], pts[i + 1][1], k)];
+    c.lineTo(...end);
+    left -= L[i];
+  }
+  return end;
+};
+const line = (pts, p = 1, color = WHITE, w = 1.5, al = 1, dash = []) => {
+  if (p <= 0 || al <= 0) return pts[0];
+  c.globalAlpha = cl(al);
+  c.strokeStyle = color;
+  c.lineWidth = w;
+  c.lineJoin = c.lineCap = 'round';
+  c.setLineDash(dash);
+  const end = path(pts, p);
+  c.stroke();
+  c.setLineDash([]);
+  c.globalAlpha = 1;
+  return end;
+};
+// a beam of light: wide and faint, then narrow and bright
+const beam = (pts, rgb, w = 3, p = 1, al = 1) => {
+  if (p <= 0 || al <= 0) return;
+  c.globalCompositeOperation = 'lighter';
+  for (const [k, a] of [
+    [9, 0.018],
+    [7, 0.026],
+    [5.2, 0.04],
+    [3.7, 0.06],
+    [2.5, 0.11],
+    [1.6, 0.28],
+  ])
+    line(pts, p, css(rgb), w * k, al * a);
+  line(pts, p, css(rgb.map(v => mix(v, 255, 0.65))), w * 0.7, al);
+  c.globalCompositeOperation = 'source-over';
+};
+
+// ---------- words ----------
+const text = (s, x, y, size = 22, color = WHITE, al = 1) => {
+  if (al <= 0) return;
+  c.globalAlpha = cl(al);
+  c.fillStyle = color;
+  const px = Math.round(size < 28 ? size * big : size * (1 + (big - 1) / 2));
+  c.font = `${size < 26 ? 500 : 600} ${px}px 'Instrument Sans',sans-serif`;
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.shadowColor = '#000c';
+  c.shadowBlur = 7 * sharp;
+  const half = c.measureText(s).width / 2 + 10;
+  c.fillText(s, Math.max(half, Math.min(W - half, x)), y);
+  c.shadowBlur = 0;
+  c.globalAlpha = 1;
+};
+// words that change: the old ones fade out, then the new ones fade in. P is [start, words, colour]
+const say = (t, P, x, y, size, f = 0.016) =>
+  P.forEach(([a, s, color = GOLD], i) =>
+    text(
+      s,
+      x,
+      y,
+      size,
+      color,
+      (i ? ramp(t, a, a + f) : 1) * (P[i + 1] ? 1 - ramp(t, P[i + 1][0] - f, P[i + 1][0]) : 1),
+    ),
+  );
+// a label: a thin pointer grows first, then the words fade in
+const tag = (s, from, to, p, color = WHITE, size = 20) => {
+  if (p <= 0) return;
+  line([from, to], ease(cl(p * 2)), color, 1.3, 0.75);
+  c.globalAlpha = ramp(p, 0, 0.25);
+  c.strokeStyle = color;
+  c.lineWidth = 1.3;
+  c.beginPath();
+  c.arc(...from, 3.2, 0, TAU);
+  c.stroke();
+  c.globalAlpha = 1;
+  text(s, to[0], to[1] + (to[1] < from[1] ? -14 : 16), size, color, ramp(p, 0.5, 1));
+};
+
+// ---------- places ----------
+const backdrop = (key, draw) => {
+  const k = key + Math.ceil(sharp);
+  if (!COPIES.has(k))
+    COPIES.set(
+      k,
+      offscreen(W * Math.ceil(sharp), H * Math.ceil(sharp), x => {
+        x.scale(Math.ceil(sharp), Math.ceil(sharp));
+        draw(x);
+      }),
+    );
+  c.drawImage(COPIES.get(k), 0, 0, W, H);
+};
+// empty space: black, with faint stars that differ in size, brightness and colour
+const space = (al = 1) => {
+  c.fillStyle = '#020308';
+  c.fillRect(0, 0, W, H);
+  c.globalAlpha = al;
+  backdrop('space', x => {
+    x.fillStyle = '#020308';
+    x.fillRect(0, 0, W, H);
+    const haze = x.createRadialGradient(560, 120, 20, 480, 200, 560);
+    haze.addColorStop(0, '#0c1428');
+    haze.addColorStop(1, '#02030800');
+    x.fillStyle = haze;
+    x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 420; i++) {
+      const b = rnd(i + 900) ** 7,
+        r = 0.35 + b * 1.1;
+      x.globalAlpha = 0.16 + 0.84 * b;
+      x.fillStyle = ['#cfdcff', '#ffffff', '#fff0dc'][i % 3];
+      x.beginPath();
+      x.arc(rnd(i) * W, rnd(i + 400) * H, r, 0, TAU);
+      x.fill();
+    }
+  });
+  c.globalAlpha = 1;
+};
+// a dark workshop: soft light falls on the middle of a wall and a bench
+const lab = (x0 = 400, y0 = 190) =>
+  backdrop('lab' + x0 + ',' + y0, x => {
+    x.fillStyle = '#06080d';
+    x.fillRect(0, 0, W, H);
+    const wall = x.createRadialGradient(x0, y0, 20, x0, y0, 470);
+    wall.addColorStop(0, '#26303f');
+    wall.addColorStop(0.45, '#131923');
+    wall.addColorStop(1, '#06080d00');
+    x.fillStyle = wall;
+    x.fillRect(0, 0, W, H);
+  });
+const shadow = (x, y, rx, ry, al = 0.6) => {
+  c.save();
+  c.translate(x, y);
+  c.scale(1, ry / rx);
+  const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
+  g.addColorStop(0, `rgba(0,0,0,${al})`);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g;
+  c.fillRect(-rx, -rx, rx * 2, rx * 2);
+  c.restore();
+};
+
+// ---------- Webb's 18 mirror pieces, cut out of one picture ----------
+const HEX = [];
+for (let q = -2; q < 3; q++)
+  for (let r = -2; r < 3; r++) {
+    const d = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
+    if (d && d < 3) HEX.push([1.5 * q, Math.sqrt(3) * (r + q / 2)]);
+  }
+const PIECE = { r: 102.5, x: 499, y: 536.5 }; // one piece's radius and the mirror's centre, in pixels of mirror-all
+const piece = i => {
+  const p = picture('mirror-all'),
+    key = 'piece' + i;
+  if (!p) return null;
+  if (!COPIES.has(key))
+    COPIES.set(
+      key,
+      offscreen(220, 220, x => {
+        x.beginPath();
+        for (let k = 0; k < 6; k++)
+          x.lineTo(110 + 100 * Math.cos((k * Math.PI) / 3), 110 + 100 * Math.sin((k * Math.PI) / 3));
+        x.clip();
+        x.drawImage(p, 110 - PIECE.x - HEX[i][0] * PIECE.r, 110 - PIECE.y - HEX[i][1] * PIECE.r);
+      }),
+    );
+  return COPIES.get(key);
+};
+// the whole telescope face, placed so that its pieces sit at x + HEX * r
+const mirrorAll = (x, y, r, al = 1, name = 'mirror-all') =>
+  pic(name, x + ((500 - PIECE.x) * r) / PIECE.r, y + ((500 - PIECE.y) * r) / PIECE.r, (1000 * r) / PIECE.r, {
+    al,
+  });
+
+const SCENES = {}; // lesson: { says: three captions, needs: pictures, draw: t => one frame }
+SCENES.webb = {
+  says: [
+    'Light leaves a very early galaxy as short waves.',
+    'While it travels, space itself stretches.',
+    'The stretched wave arrives as infrared, which Webb can see.',
+  ],
+  needs: ['early-galaxy', 'webb-three-quarter', 'photos/webb.jpg'],
+  draw: t => {
+    const s = sm(t, 0.12, 0.85),
+      head = mix(150, 612, sm(t, 0.05, 0.9)),
+      length = mix(30, 150, s);
+    c.fillStyle = '#000';
+    c.fillRect(0, 0, W, H);
+    // Webb's own first deep field drifts apart behind the wave
+    pic('photos/webb.jpg', 400, 225, 860 * mix(1, 1.32, s), { al: 0.85 });
+    const calm = c.createLinearGradient(0, 0, 0, H);
+    calm.addColorStop(0, '#00000033');
+    calm.addColorStop(0.5, '#000000c0');
+    calm.addColorStop(1, '#00000099');
+    c.fillStyle = calm;
+    c.fillRect(0, 0, W, H);
+    pic('early-galaxy', 84, 215, 230, { light: true });
+    const color = between(
+      [
+        [150, 110, 255],
+        [70, 150, 255],
+        [90, 235, 150],
+        [255, 205, 70],
+        [255, 90, 40],
+        [230, 45, 35],
+      ],
+      s,
+    );
+    const pts = [];
+    for (let x = 118; x <= head; x += 3)
+      pts.push([x, 215 + 42 * ramp(x, 118, 170) * Math.sin(((x - head) / length) * TAU)]);
+    if (pts.length > 1) beam(pts, color, 4);
+    glow(head, 215, 26, color, 0.5);
+    pic('webb-three-quarter', 690, 240, 290);
+    text('Early galaxy', 90, 318, 20, PALE);
+    text('Webb', 690, 336, 20, GOLD);
+    const k = css(color.map(v => mix(v, 255, 0.45)));
+    say(
+      s,
+      [
+        [0, 'short wave (ultraviolet)', k],
+        [0.33, 'longer (visible)', k],
+        [0.85, 'longest (infrared)', k],
+      ],
+      390,
+      385,
+      27,
+      0.03,
+    );
+  },
+};
+
+SCENES.launch = {
+  says: [
+    'An Ariane 5 rocket lifts off from French Guiana.',
+    'High up, the nose cone splits and falls away.',
+    'The last stage lets Webb go on its way to L2.',
+  ],
+  needs: [
+    'rocket-first-stage',
+    'rocket-upper-stage',
+    'rocket-booster',
+    'rocket-nose-left',
+    'rocket-nose-right',
+    'webb-folded',
+    'smoke',
+    'earth-edge',
+  ],
+  draw: t => {
+    const up = sm(t, 0.1, 0.36);
+    space(up);
+    const sky = c.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, css([42, 84, 140], 1 - up));
+    sky.addColorStop(1, css([158, 186, 210], 1 - sm(t, 0.16, 0.4)));
+    c.fillStyle = sky;
+    c.fillRect(0, 0, W, H);
+    pic('earth-edge', 400, mix(600, 372, sm(t, 0.3, 0.55)), 1060, { al: sm(t, 0.3, 0.46) });
+
+    // the camera moves in once the rocket has left the air. m: stage units for one metre
+    const near = sm(t, 0.36, 0.48),
+      m = mix(6.6, 13, near),
+      x = 400,
+      base = mix(mix(400, 352, sm(t, 0, 0.12)), 620, near); // the rocket's foot, 0 m
+    const puff = (px, py, w, al, turn) => pic('smoke', px, py, w, { al, turn });
+    for (let i = 0; i < 9; i++) {
+      const p = frac(rnd(i) + t * 3.4),
+        side = rnd(i + 5) * W;
+      puff(side, mix(-160, 640, p), 260 + 240 * rnd(i + 8), 0.55 * (1 - sm(t, 0.14, 0.3)), i);
+    }
+    // exhaust: a white core, an orange sheath and smoke that spreads as it falls behind
+    const plume = (px, py, w, long, al) => {
+      if (al <= 0) return;
+      for (let i = 0; i < 16; i++) {
+        const p = frac(i / 16 + t * 16),
+          y = py + p * long;
+        glow(px + (rnd(i) - 0.5) * w * p * 1.3, y, w * mix(0.95, 2.1, p), [255, 130, 50], al * 0.5 * (1 - p));
+      }
+      for (let i = 0; i < 12; i++) {
+        const p = frac(i / 12 + t * 22);
+        glow(px, py + p * long * 0.6, w * mix(0.8, 1.1, p), [255, 236, 200], al * 0.85 * (1 - p) ** 1.4);
+      }
+    };
+    const off = sm(t, 0.28, 0.44), // boosters
+      open = sm(t, 0.41, 0.62), // nose cone
+      first = sm(t, 0.52, 0.66), // first stage falls back
+      free = sm(t, 0.62, 1); // Webb leaves
+    const stage = (name, metresUp, tall, px = 0, more = {}) =>
+      pic(name, x + px * m, base - metresUp * m + (more.drop || 0), more.wide * m, {
+        al: more.al,
+        turn: more.turn,
+      });
+    const burn = ramp(t, 0.01, 0.04);
+    if (t < 0.3)
+      for (let i = 0; i < 20; i++) {
+        const p = frac(rnd(i + 20) + t * 5);
+        puff(
+          x + (rnd(i + 3) - 0.5) * 120 * p,
+          base + 40 + p * 190,
+          50 + 170 * p,
+          0.5 * (1 - p) * burn * (1 - sm(t, 0.2, 0.3)),
+          i * 2 + t * 4,
+        );
+      }
+    plume(x, base + 1 * m, 1.6 * m, 9 * m, burn * 0.8 * (1 - ramp(t, 0.5, 0.56)));
+    stage('rocket-first-stage', 15, 36, 0, { wide: 9, drop: first * 420, al: 1 - sm(t, 0.6, 0.68) });
+    for (const k of [-1, 1]) {
+      const bx = k * (4.3 + off * 9),
+        drop = off * off * 300;
+      plume(x + bx * m, base + 1.6 * m + drop, 2.4 * m, 15 * m, burn * (1 - ramp(t, 0.27, 0.31)));
+      stage('rocket-booster', 15, 36, bx, {
+        wide: 4.5,
+        drop,
+        turn: k * off * 0.5,
+        al: 1 - sm(t, 0.37, 0.45),
+      });
+    }
+    plume(x, base - 23.7 * m, 1 * m, 4 * m, 0.7 * ramp(t, 0.57, 0.6) * (1 - ramp(t, 0.62, 0.66)));
+    stage('rocket-upper-stage', 15, 36, 0, { wide: 9, drop: free * 150, al: 1 - sm(t, 0.86, 1) * 0.7 });
+    pic('webb-folded', x, base - 37.1 * m - free * 30, 6.75 * m);
+    for (const k of [-1, 1])
+      stage(k < 0 ? 'rocket-nose-left' : 'rocket-nose-right', 39.7, 17, k * open * 11, {
+        wide: 6,
+        drop: open * open * 300,
+        turn: k * open * 0.9,
+        al: 1 - sm(t, 0.57, 0.68),
+      });
+    tag('nose cone', [x - 2 * m, base - 42 * m], [215, 150], ramp(t, 0.14, 0.24) * (1 - sm(t, 0.34, 0.38)));
+    tag(
+      'Webb, folded',
+      [x - 2.2 * m, base - 37 * m],
+      [170, 190],
+      ramp(t, 0.52, 0.62) * (1 - sm(t, 0.93, 1)),
+      GOLD,
+    );
+    say(
+      t,
+      [
+        [0, 'Lift-off', WHITE],
+        [0.38, 'Nose cone opens', WHITE],
+        [0.62, 'Webb is released', WHITE],
+      ],
+      640,
+      52,
+      27,
+    );
+  },
+};
+
+SCENES.challenges = {
+  says: [
+    'The mirror is 6.5 m wide, but the nose cone is narrower than 5 m.',
+    'So each side wing folds back for launch.',
+    'In space the wings swing out and lock.',
+  ],
+  needs: ['mirror-middle', 'mirror-wing-left', 'mirror-wing-right', 'nose-back'],
+  draw: t => {
+    const f = sm(t, 0.25, 0.45) - sm(t, 0.7, 0.9), // 1: folded
+      r = 39,
+      x = 400,
+      y = 228,
+      metre = r / 0.7585; // stage units
+    space(1);
+    const cone = 1 - ramp(t, 0.64, 0.72);
+    c.globalAlpha = cone;
+    c.fillStyle = '#05070b';
+    c.fillRect(0, 0, W, H);
+    c.globalAlpha = 1;
+    pic('nose-back', x, 246, 7.4 * metre, { al: cone });
+    // the wings turn on hinges 1.52 m from the middle, so from the front they get narrower
+    const turn = Math.cos(f * 1.47),
+      hinge = 1.52 * metre;
+    for (const [k, name] of [
+      [-1, 'mirror-wing-left'],
+      [1, 'mirror-wing-right'],
+    ]) {
+      const dim = tinted(name, `rgba(4,6,12,${(Math.round(f * 12) / 12) * 0.75})`, 'source-atop', 800);
+      if (!dim) continue;
+      c.save();
+      c.translate(x + k * hinge, 0);
+      c.scale(turn, 1);
+      c.translate(-x - k * hinge, 0);
+      mirrorAll(x, y, r, 1, dim);
+      c.restore();
+    }
+    mirrorAll(x, y, r, 1, 'mirror-middle');
+    const fits = t < 0.55 ? ramp(f, 0.6, 0.85) : 1,
+      wall = between(
+        [
+          [255, 110, 70],
+          [120, 235, 150],
+        ],
+        fits,
+      );
+    for (const k of [-1, 1])
+      beam(
+        [
+          [x + k * 2.3 * metre, 22],
+          [x + k * 2.3 * metre, 428],
+        ],
+        wall,
+        1.6,
+        ramp(t, 0.05, 0.18),
+        0.8 * cone,
+      );
+    say(
+      t,
+      [
+        [0, 'nose cone, under 5 m', PALE],
+        [0.68, 'in space, no nose cone', PALE],
+      ],
+      660,
+      52,
+      20,
+    );
+    say(
+      t,
+      [
+        [0, 'Too wide', HOT],
+        [0.385, 'It fits', GOOD],
+        [0.68, 'Opening', GOOD],
+        [0.79, 'Open', GOOD],
+      ],
+      690,
+      225,
+      29,
+    );
+    text('6.5 m mirror', 112, 225, 22, GOLD);
+  },
+};
+
+SCENES.orbit = {
+  says: [
+    'Webb sits much farther out than the Moon.',
+    'L2 is 1.5 million km from Earth, on the side away from the Sun.',
+    'Webb loops around L2 about once every six months.',
+  ],
+  needs: ['sun', 'earth', 'moon', 'webb-side'],
+  draw: t => {
+    const y = 240,
+      ex = 165,
+      lx = 640,
+      mx = ex + (lx - ex) * 0.256,
+      there = sm(t, 0.15, 0.48),
+      a = sm(t, 0.49, 1) * TAU - Math.PI / 2;
+    space();
+    glow(-30, y, 330, [255, 150, 60], 0.55);
+    glow(-30, y, 190, [255, 210, 140], 0.9);
+    pic('sun', -30, y, 200);
+    glow(-30, y, 130, [255, 220, 160], 0.35);
     line(
       [
-        [x - 4 * s, y - 14 * s],
-        [x + 18 * s, y - 20 * s],
+        [ex + 42, y],
+        [lx, y],
       ],
-      al,
-      WHITE,
-      1.5,
+      sm(t, 0.02, 0.35),
+      PALE,
+      1.2,
+      0.55,
+      [2, 7],
     );
-  };
-
-  // Webb packed for launch: narrow enough to sit inside the nose cone
-  const folded = (x, y, al = 1) => {
-    box(x - 15, y - 26, 30, 52, '#d7b7e8', WHITE, al);
-    poly(
-      [
-        [x - 9, y - 20],
-        [x + 9, y - 20],
-        [x + 9, y + 12],
-        [x - 9, y + 12],
-      ],
-      GOLD,
-      WHITE,
-      al,
-    );
-  };
-  // Webb turned so its shield faces the Sun on the left
-  const webbL = (x, y, s, al = 1) => {
-    c.save();
-    c.translate(x, y);
-    c.rotate(Math.PI / 2);
-    webb(0, 0, s, al);
-    c.restore();
-  };
-
-  const A = {};
-  A.webb = [
-    [
-      'Light leaves a very early galaxy as short waves.',
-      'While it travels, space itself stretches.',
-      'The stretched wave arrives as infrared, which Webb can see.',
-    ],
-    t => {
-      const s = sm(t, 0.12, 0.85),
-        len = mix(34, 150, s),
-        hue = mix(205, 0, s),
-        head = mix(150, 640, sm(t, 0.05, 0.9));
-      for (let i = 0; i < 40; i++) {
-        const x = 400 + (rnd(i) - 0.5) * 760 * mix(0.55, 1, s),
-          y = 220 + (rnd(i + 50) - 0.5) * 400 * mix(0.55, 1, s);
-        dot(x, y, 2, PALE, 0.5);
-      }
-      dot(80, 220, 26, '#c9a6ff', 0.35);
-      dot(80, 220, 11, WHITE);
-      text('Early galaxy', 90, 282, 22, PALE);
-      const pts = [];
-      for (let x = 120; x <= head; x += 3) pts.push([x, 220 + 46 * Math.sin(((x - head) / len) * TAU)]);
-      if (pts.length > 1) line(pts, 1, `hsl(${hue},95%,68%)`, 5);
-      webb(720, 222, 1.5);
-      text('Webb', 720, 282, 22, GOLD);
-      {
-        const k = `hsl(${hue},95%,76%)`;
-        say(
-          s,
-          [
-            [0, 'short wave (ultraviolet)', k],
-            [0.33, 'longer (visible)', k],
-            [0.85, 'longest (infrared)', k],
-          ],
-          400,
-          380,
-          28,
-          0.03,
-        );
-      }
-    },
-  ];
-
-  A.launch = [
-    [
-      'An Ariane 5 rocket lifts off from French Guiana.',
-      'High up, the nose cone splits and falls away.',
-      'The last stage lets Webb go on its way to L2.',
-    ],
-    t => {
-      const up = sm(t, 0.05, 0.35),
-        y = mix(330, 200, up),
-        sky = 1 - up;
-      box(0, 390, W, 60, '#1d5c46', null, sky);
-      for (let i = 0; i < 30; i++) {
-        const yy = frac(rnd(i) + up * 0.8 + t * 0.6) * H;
-        dot(rnd(i + 9) * W, yy, 1.8, WHITE, 0.25 + 0.5 * up);
-      }
-      const drop = sm(t, 0.62, 0.85),
-        open = sm(t, 0.4, 0.62),
-        x = 400;
-      const core = drop * 160;
-      box(x - 24, y + 10 + core, 48, 100, '#e9eef7', WHITE, 1 - drop * 0.8);
-      [-1, 1].forEach(k =>
-        box(
-          x + k * 26 - 9 + k * sm(t, 0.28, 0.42) * 110,
-          y + 30 + sm(t, 0.28, 0.42) * 190,
-          18,
-          80,
-          '#f4a24c',
-          WHITE,
-          1 - sm(t, 0.3, 0.45),
-        ),
-      );
-      if (t < 0.62)
-        for (let i = 0; i < 26; i++) {
-          const p = frac(rnd(i) + t * 14);
-          dot(
-            x + (rnd(i + 3) - 0.5) * 30 * (1 + p),
-            y + 115 + core + p * 90,
-            7 * (1 - p) + 2,
-            blend(GOLD, HOT, p * 2),
-            (1 - p) * (1 - ramp(t, 0.56, 0.62)),
-          );
-        }
-      const wy = y - 18 - sm(t, 0.62, 1) * 70;
-      folded(x, wy);
-      [-1, 1].forEach(k => {
-        c.save();
-        c.translate(x + k * (34 + open * 150), y - 25 + open * 150);
-        c.rotate(k * open * 1.3);
-        poly(
-          [
-            [-k * 34, -80],
-            [0, -30],
-            [0, 35],
-            [-k * 34, 35],
-          ],
-          '#dfe7f5',
-          WHITE,
-          1 - sm(t, 0.55, 0.75),
-        );
-        c.restore();
-      });
-      tag('nose cone', [x + 34, y - 40], [600, y - 70], ramp(t, 0.18, 0.3) * (1 - sm(t, 0.38, 0.45)), WHITE);
-      tag('Webb, folded', [x - 15, wy], [180, wy - 50], ramp(t, 0.2, 0.34) * (1 - sm(t, 0.9, 1)), GOLD);
-      say(
-        t,
-        [
-          [0, 'Lift-off'],
-          [0.38, 'Nose cone opens'],
-          [0.62, 'Webb is released'],
-        ],
-        620,
-        60,
-        28,
-      );
-    },
-  ];
-
-  A.challenges = [
-    [
-      'The mirror is 6.5 m wide, but the nose cone is narrower than 5 m.',
-      'So each side wing folds back for launch.',
-      'In space the wings swing out and lock.',
-    ],
-    t => {
-      const f = sm(t, 0.25, 0.45) - sm(t, 0.7, 0.9),
-        R = 38,
-        x = 400,
-        y = 225,
-        w = Math.cos(f * 1.45);
-      HEX.forEach(([a, b]) => {
-        const side = Math.abs(a) > 2;
-        const hx = side ? Math.sign(a) * 2.25 * R + (a * R - Math.sign(a) * 2.25 * R) * w : x * 0 + a * R;
-        poly(
-          hexPts(x + hx, y + b * R, R * 0.95).map(([px, py]) =>
-            side ? [x + hx + (px - x - hx) * w, py] : [px, py],
-          ),
-          side ? blend(GOLD, '#d7a94a', f) : GOLD,
-          INK,
-        );
-      });
-      const half = 113,
-        ok = ramp(f, 0.6, 0.85);
-      c.globalAlpha = 1 - ramp(t, 0.64, 0.7);
-      [-1, 1].forEach(k =>
-        line(
-          [
-            [x + k * half, 45],
-            [x + k * half, 405],
-          ],
-          ramp(t, 0.05, 0.18),
-          blend(HOT, '#8ef0a8', t < 0.55 ? ok : 1),
-          4,
-          [10, 9],
-        ),
-      );
-      c.globalAlpha = 1;
-      say(
-        t,
-        [
-          [0, 'nose cone, under 5 m', PALE],
-          [0.68, 'in space, no nose cone', PALE],
-        ],
-        400,
-        26,
-        22,
-      );
-      say(
-        t,
-        [
-          [0, 'Too wide', HOT],
-          [0.385, 'It fits', '#8ef0a8'],
-          [0.68, 'Opening', '#8ef0a8'],
-          [0.79, 'Open', '#8ef0a8'],
-        ],
-        680,
-        225,
-        30,
-      );
-      text('6.5 m mirror', 120, 225, 24, GOLD);
-    },
-  ];
-
-  A.orbit = [
-    [
-      'Webb sits much farther out than the Moon.',
-      'L2 is 1.5 million km from Earth, on the side away from the Sun.',
-      'Webb loops around L2 about once every six months.',
-    ],
-    t => {
-      const y = 250,
-        ex = 150,
-        lx = 660,
-        mx = ex + (lx - ex) * 0.256;
-      sun(0, y, 52);
-      text('Sun', 40, y + 88, 22, GOLD);
-      line(
-        [
-          [ex, y],
-          [lx, y],
-        ],
-        sm(t, 0.02, 0.35),
-        PALE,
-        2,
-        [8, 8],
-      );
-      earth(ex, y, 26);
-      text('Earth', ex, y + 52, 22);
-      {
-        dot(mx, y, 9, '#c9c9d1', ramp(t, 0.08, 0.13));
-        tag('Moon: 0.38 million km', [mx, y - 10], [mx + 40, y - 105], ramp(t, 0.1, 0.25));
-      }
-      tag('L2: 1.5 million km', [lx, y + 6], [lx - 170, y + 110], ramp(t, 0.32, 0.45), GOLD);
-      dot(lx, y, 6, GOLD, ramp(t, 0.3, 0.35));
-      c.strokeStyle = PALE;
-      c.lineWidth = 2;
-      c.globalAlpha = ramp(t, 0.45, 0.55);
-      c.setLineDash([6, 7]);
-      c.beginPath();
-      c.ellipse(lx, y, 52, 118, 0, 0, TAU);
-      c.stroke();
-      c.setLineDash([]);
-      c.globalAlpha = 1;
-      const a = sm(t, 0.49, 1) * TAU - Math.PI / 2;
-      webbL(
-        t < 0.5 ? mix(ex + 40, lx, sm(t, 0.15, 0.48)) : lx + 52 * Math.cos(a),
-        t < 0.5 ? mix(y, y - 118, sm(t, 0.15, 0.48)) : y + 118 * Math.sin(a),
-        1,
-        ramp(t, 0.14, 0.18),
-      );
-      text('sizes are not to scale', 400, 425, 18, PALE, 0.8);
-    },
-  ];
-
-  A.shield = [
-    [
-      'Sunlight, about 200,000 W, hits the first layer.',
-      'Each gap widens toward the edge, so heat bounces out sideways.',
-      'Under 1 W reaches the telescope.',
-    ],
-    t => {
-      const Y = [345, 300, 255, 210, 165],
-        X = 170,
-        E = 650;
-      Y.forEach((y, i) => {
-        const s = i * 13;
-        line(
-          [
-            [X + s, y - i * 9],
-            [400, y],
-            [E - s, y - i * 9],
-          ],
-          sm(t, 0.02 + i * 0.05, 0.12 + i * 0.05),
-          `hsl(${mix(12, 210, i / 4)},85%,70%)`,
-          7,
-        );
-      });
-      sun(70, 425, 34);
-      for (let i = 0; i < 22; i++) {
-        const p = frac(rnd(i) + t * 5),
-          x = 230 + rnd(i + 4) * 340;
-        if (p < 0.5) dot(x, mix(440, 353, p * 2), 4, GOLD, ramp(t, 0.2, 0.25) * cl(p * 8));
-        else dot(x, 353 - (p - 0.5) * 20, 3, HOT, (1 - p) * 2 * ramp(t, 0.2, 0.25));
-      }
-      for (let g = 0; g < 4; g++)
-        for (let i = 0; i < 5; i++) {
-          const p = frac(i / 5 + t * 4 + g * 0.13),
-            k = i % 2 ? 1 : -1,
-            y = (Y[g] + Y[g + 1]) / 2;
-          dot(
-            400 + k * mix(20, 330, p),
-            y - p * (g + 0.5) * 9 * 1.15,
-            mix(5, 3, p) - g * 0.6,
-            HOT,
-            (1 - p * 0.7) * ramp(t, 0.38, 0.5) * (1 - g * 0.18),
-          );
-        }
-      poly(hexPts(400, 92, 30), GOLD, WHITE, ramp(t, 0.15, 0.25));
-      line(
-        [
-          [400, 92],
-          [444, 80],
-        ],
-        ramp(t, 0.15, 0.25),
-        WHITE,
-        1.5,
-      );
-      line(
-        [
-          [400, 118],
-          [400, 158],
-        ],
-        ramp(t, 0.15, 0.25),
-        WHITE,
-        3,
-      );
-      tag('heat escapes', [690, 300], [700, 95], ramp(t, 0.5, 0.65), HOT);
-      text('200,000 W in', 640, 425, 26, GOLD, ramp(t, 0.22, 0.3));
-      text('under 1 W through', 170, 70, 26, COLD, ramp(t, 0.72, 0.84));
-      text('5 layers', 90, 250, 22, PALE, ramp(t, 0.3, 0.4));
-    },
-  ];
-
-  A.materials = [
-    [
-      'One sunshield layer looks like a single shiny film.',
-      'It is Kapton plastic with aluminium on both faces.',
-      'The two layers facing the Sun also get silicon on top.',
-    ],
-    t => {
-      const g = sm(t, 0.15, 0.55) * 70,
-        si = sm(t, 0.6, 0.84),
-        S = [
-          ['aluminium, 100 nm', '#dfe6ee', -1, 9],
-          ['Kapton plastic', '#c88a2e', 0, 34],
-          ['aluminium, 100 nm', '#dfe6ee', 1, 9],
-        ];
-      const slab = (y, h, col, al = 1) => {
-        poly(
-          [
-            [190, y],
-            [430, y - 55],
-            [560, y - 25],
-            [320, y + 30],
-          ],
-          col,
-          WHITE,
-          al,
-        );
-        poly(
-          [
-            [190, y],
-            [320, y + 30],
-            [320, y + 30 + h],
-            [190, y + h],
-          ],
-          col,
-          WHITE,
-          al,
-        );
-        poly(
-          [
-            [320, y + 30],
-            [560, y - 25],
-            [560, y - 25 + h],
-            [320, y + 30 + h],
-          ],
-          col,
-          WHITE,
-          al,
-        );
-      };
-      const Y = 225;
-      slab(Y + g + 26, 9, S[2][1]);
-      slab(Y, 34, S[1][1]);
-      slab(Y - g - 2, 9, S[0][1]);
-      if (si > 0) slab(mix(40, Y - g - 16, si), 11, '#8f6fd0', si);
-      tag(S[0][0], [540, Y - g - 18], [660, 90], ramp(t, 0.35, 0.5));
-      tag(S[1][0], [545, Y - 5], [685, Y + 10], ramp(t, 0.45, 0.6), GOLD);
-      tag(S[2][0], [520, Y + g + 15], [660, 395], ramp(t, 0.52, 0.66));
-      tag('silicon, 50 nm', [250, Y - g - 30], [150, 60], ramp(t, 0.78, 0.92), '#d8c2ff');
-      text('thicknesses not to scale', 140, 425, 18, PALE, 0.8);
-    },
-  ];
-
-  A.heat = [
-    [
-      'Conduction: a shake passes from atom to atom.',
-      'Convection: moving air or water carries heat. Space has none.',
-      'Radiation: heat crosses empty space as infrared light.',
-    ],
-    t => {
-      const w = i =>
-          ramp(t, i / 3 - 0.02, i / 3 + 0.02) ** (i ? 1 : 0) *
-          (1 - (i < 2 ? ramp(t, (i + 1) / 3 - 0.02, (i + 1) / 3 + 0.02) : 0)),
-        on = i => 0.28 + 0.72 * ease(w(i)),
-        wob = t * 90;
-      ['Conduction', 'Convection', 'Radiation'].forEach((s, i) => {
-        box(20 + i * 260, 40, 240, 360, '#ffffff12', '#ffffff40', 1);
-        box(20 + i * 260, 40, 240, 360, null, GOLD, w(i));
-        text(s, 140 + i * 260, 75, 26, blend('#ffffff', GOLD, w(i)), on(i));
-      });
-      for (let r = 0; r < 3; r++)
-        for (let q = 0; q < 5; q++) {
-          const h = cl(ramp(t, 0, 0.3) * 6 - q),
-            j = 2 + h * 7;
-          dot(
-            60 + q * 40 + Math.sin(wob + q * 2 + r) * j,
-            190 + r * 45 + Math.cos(wob * 1.3 + q + r * 3) * j,
-            11,
-            `hsl(${mix(205, 12, h)},85%,66%)`,
-            on(0),
-          );
-        }
-      box(330, 345, 140, 20, HOT, null, on(1));
-      for (let i = 0; i < 18; i++) {
-        const a = (i / 18 + t * 3) * TAU,
-          x = 400 + 68 * Math.sin(a),
-          y = 230 - 90 * Math.cos(a),
-          h = 0.5 + 0.5 * Math.cos(a - 1.25 * Math.PI);
-        dot(x, y, 8, `hsl(${mix(205, 12, h)},85%,66%)`, on(1));
-      }
-      dot(590, 230, 30, HOT, on(2));
-      box(730, 195, 20, 70, COLD, WHITE, on(2));
-      for (let i = 0; i < 3; i++) {
-        const p = [],
-          head = frac(t * 5 + i / 3) * 110;
-        for (let x = 0; x <= head; x += 3) p.push([622 + x, 205 + i * 25 + 7 * Math.sin((x - head) / 9)]);
-        if (p.length > 1) {
-          c.globalAlpha = w(2) * life(head / 110);
-          line(p, 1, '#ff9b6b', 3);
-          c.globalAlpha = 1;
-        }
-      }
-      text('works in space', 140, 430, 20, '#8ef0a8', w(0));
-      text('no use in space', 400, 430, 20, HOT, w(1));
-      text('works in space', 660, 430, 20, '#8ef0a8', w(2));
-    },
-  ];
-
-  A.deploy = [
-    [
-      'Day 0: launch, then the solar panel opens.',
-      'Days 1 to 10: antenna, shield frames, tower, then the five films are pulled tight.',
-      'Days 11 to 14: small mirror, then the two mirror wings.',
-    ],
-    t => {
-      const S = [
-        [0, 'Solar panel'],
-        [1, 'Antenna'],
-        [3, 'Shield frames'],
-        [4, 'Tower rises'],
-        [10, 'Films tight'],
-        [11, 'Small mirror'],
-        [14, 'Wings open'],
+    glow(ex - 4, y, 62, [60, 120, 255], 0.28);
+    pic('earth', ex, y, 76);
+    const loop = ramp(t, 0.45, 0.55),
+      at = k => [lx + 50 * Math.cos(k), y + 124 * Math.sin(k)];
+    // the loop is seen almost edge on: the near side is brighter
+    for (let i = 0; i < 60; i++) {
+      const k = (i / 60) * TAU;
+      line([at(k), at(k + TAU / 60)], 1, PALE, 1.3, loop * (0.28 + 0.3 * Math.cos(k)));
+    }
+    if (t > 0.5)
+      for (let i = 0; i < 26; i++)
+        line([at(a - i * 0.045), at(a - (i + 1) * 0.045)], 1, GOLD, 2.4, (1 - i / 26) * 0.8);
+    glow(lx, y, 12, [255, 220, 140], ramp(t, 0.3, 0.35));
+    pic('moon', mx, y, 21, { al: ramp(t, 0.08, 0.13) });
+    const place = t < 0.5 ? [mix(ex + 60, lx, there), mix(y, y - 124, there)] : at(a);
+    pic('webb-side', ...place, 128, { al: ramp(t, 0.14, 0.18) });
+    text('Sun', 46, y + 132, 20, GOLD);
+    text('Earth', ex, y + 62, 20);
+    tag('Moon: 0.38 million km', [mx, y - 15], [mx + 30, y - 105], ramp(t, 0.1, 0.25));
+    tag('L2: 1.5 million km', [lx - 5, y + 5], [lx - 190, y + 112], ramp(t, 0.32, 0.45), GOLD);
+    text('sizes are not to scale', 400, 428, 16, PALE, 0.75);
+  },
+};
+SCENES.shield = {
+  says: [
+    'Sunlight, about 200,000 W, hits the first layer.',
+    'Each gap widens toward the edge, so heat bounces out sideways.',
+    'Under 1 W reaches the telescope.',
+  ],
+  needs: ['sun', 'telescope-side', 'layer-1', 'layer-2', 'layer-3', 'layer-4', 'layer-5'],
+  draw: t => {
+    const Y = [352, 309, 266, 223, 180],
+      x = 400;
+    space();
+    glow(70, 470, 300, [255, 160, 70], 0.5);
+    glow(70, 470, 170, [255, 214, 150], 0.9);
+    pic('sun', 70, 470, 130);
+    // the light itself: a wide soft shaft that stops at the first layer
+    const on = ramp(t, 0.16, 0.25);
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = on;
+    backdrop('shaft', x => {
+      const across = x.createLinearGradient(120, 0, 680, 0),
+        down = x.createLinearGradient(0, H, 0, 352);
+      for (const [at, a] of [
+        [0, 0],
+        [0.18, 0.3],
+        [0.5, 0.42],
+        [0.82, 0.3],
+        [1, 0],
+      ])
+        across.addColorStop(at, css([255, 210, 140], a));
+      down.addColorStop(0, '#000');
+      down.addColorStop(1, '#0003');
+      x.fillStyle = across;
+      x.fillRect(120, 356, 560, H - 356);
+      x.globalCompositeOperation = 'destination-in';
+      x.fillStyle = down;
+      x.fillRect(0, 0, W, H);
+    });
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 46; i++) {
+      const p = frac(rnd(i) + t * 7),
+        px = 190 + rnd(i + 4) * 420,
+        py = mix(478, 366, p);
+      const streak = [
+        [px - 5, py + 26],
+        [px, py],
       ];
-      const P = S.map((_, i) => [60 + i * 113, i % 2 ? 190 : 290]),
-        p = sm(t, 0.03, 0.92),
-        end = line(P, p, PALE, 4);
-      S.forEach(([d, s], i) => {
-        const on = i ? sm(p, i / 6 - 0.06, i / 6) : 1;
-        if (!on) return;
-        const [x, y] = P[i];
-        dot(x, y, 8 + 7 * (1 - on), GOLD, on);
-        const up = i % 2;
-        text(s, x + (i === 0 ? 20 : i === 6 ? -20 : 0), y + (up ? -56 : 56), 20, WHITE, on);
-        text('day ' + d, x, y + (up ? -30 : 30), 19, GOLD, on);
-      });
-      webb(end[0], end[1] - 4, 0.9);
-      const d = S[Math.min(6, Math.round(p * 6))][0];
-      text('Opening Webb: day', 385, 50, 30, GOLD);
-      text(
-        '' + d,
-        385 + c.measureText('Opening Webb: day').width / 2 + 26,
-        50,
-        30,
-        GOLD,
-        cl(Math.abs(frac(p * 6) - 0.5) * 9),
-      );
-      text('344 single parts had to work', 400, 420, 22, PALE, ramp(t, 0.5, 0.65));
-    },
-  ];
-
-  A.meteoroids = [
-    [
-      'A grain of dust hits the film at very high speed.',
-      'It punches a small hole.',
-      'Seams built into the film stop the tear from spreading.',
-    ],
-    t => {
-      box(120, 90, 560, 300, '#6b4d8f', WHITE);
-      const glow = sm(t, 0.62, 0.74),
-        seam = `rgba(255,217,120,${mix(0.4, 1, glow)})`;
-      [260, 400, 540].forEach(x =>
-        line(
-          [
-            [x, 90],
-            [x, 390],
-          ],
-          1,
-          seam,
-          mix(3, 5, glow),
-          [14, 8],
-        ),
-      );
-      [190, 290].forEach(y =>
-        line(
-          [
-            [120, y],
-            [680, y],
-          ],
-          1,
-          seam,
-          mix(3, 5, glow),
-          [14, 8],
-        ),
-      );
-      const H0 = [335, 240],
-        p = ramp(t, 0.08, 0.3);
-      if (p < 1) {
-        const x = mix(790, H0[0], p),
-          y = mix(20, H0[1], p);
-        line(
-          [
-            [x + 90, y - 43],
-            [x, y],
-          ],
-          1,
-          WHITE,
-          2,
+      line(streak, 1, '#ffc878', 3, on * 0.22 * life(p));
+      line(streak, 1, '#fff0d0', 1, on * 0.8 * life(p));
+      if (p > 0.86) glow(px, 364, 15, [255, 220, 160], on * 0.5 * (1 - p) * 7);
+    }
+    pic('telescope-side', x + 12, 112, 232, { al: ramp(t, 0.14, 0.24) });
+    Y.forEach((y, k) => {
+      const here = sm(t, 0.02 + k * 0.05, 0.12 + k * 0.05),
+        warm = [1, 0.5, 0.25, 0.1, 0.03][k] * ramp(t, 0.22, 0.4);
+      pic('layer-' + (k + 1), x, mix(y + 30, y, here), 530, { al: here });
+      // each layer glows with its own heat: strongest at the bottom
+      const hot = tinted('layer-' + (k + 1), 'rgb(255,92,34)', 'source-atop', 700);
+      if (hot) pic(hot, x, y, 530, { al: warm * 0.42, light: true });
+    });
+    // heat trapped in a gap bounces outwards and leaves at the side as a soft stream
+    for (let g = 0; g < 4; g++)
+      for (let i = 0; i < 34; i++) {
+        const p = frac(rnd(i + g * 50) + t * 3.2),
+          k = i % 2 ? 1 : -1,
+          y = (Y[g] + Y[g + 1]) / 2 + (rnd(i + 7) - 0.5) * 14;
+        glow(
+          x + k * mix(20, 385, p),
+          y - p * p * (16 + g * 9),
+          mix(20, 44, p),
+          [255, 104, 44],
+          0.3 * life(p) * ramp(t, 0.38, 0.5) * 0.5 ** g,
         );
-        dot(x, y, 7, WHITE);
       }
-      if (t >= 0.3) {
-        const q = ramp(t, 0.3, 0.42);
-        for (let i = 0; i < 22; i++) {
-          const a = rnd(i) * TAU,
-            r = q * (30 + rnd(i + 7) * 110);
-          dot(H0[0] + r * Math.cos(a), H0[1] + r * Math.sin(a), 3, GOLD, 1 - q);
-        }
-        dot(...H0, 9, '#06101f');
-        [0, 2.2, 4.1].forEach((a, i) =>
-          line(
-            [
-              H0,
-              [H0[0] + 18 * Math.cos(a + 0.3), H0[1] + 18 * Math.sin(a + 0.3)],
-              [H0[0] + (46 + i * 6) * Math.cos(a), H0[1] + (46 + i * 6) * Math.sin(a)],
-            ],
-            q,
-            '#06101f',
-            3,
-          ),
-        );
-        dot(...H0, 14 + q * 70, WHITE, (1 - q) * 0.5);
-      }
-      tag('small hole', H0, [460, 60], ramp(t, 0.4, 0.52));
-      tag('rip-stop seam', [540, 290], [620, 408], ramp(t, 0.72, 0.85), GOLD);
-    },
-  ];
+    tag('heat escapes', [690, 318], [704, 120], ramp(t, 0.5, 0.65), HOT);
+    text('200,000 W in', 650, 425, 24, GOLD, ramp(t, 0.22, 0.3));
+    text('under 1 W through', 150, 70, 24, COLD, ramp(t, 0.72, 0.84));
+    text('5 layers', 78, 262, 20, PALE, ramp(t, 0.3, 0.4));
+  },
+};
 
-  A.cooling = [
-    [
-      'Two pistons push in opposite directions, so they shake less.',
-      'Their sound waves squeeze and stretch helium gas.',
-      'Heat leaves at the warm end and the far end falls to about 15 K. Helium pushed through a valve then reaches about 6 K.',
-    ],
-    t => {
-      const w = t * TAU * 10,
-        push = Math.sin(w) * 22;
-      box(50, 130, 110, 240, '#ffffff08', PALE);
-      box(60, 145 + push, 90, 26, GOLD, WHITE);
-      box(60, 329 - push, 90, 26, GOLD, WHITE);
-      text('pistons', 105, 395, 22, GOLD);
-      box(160, 200, 590, 100, '#ffffff10', WHITE);
-      const cold = sm(t, 0.4, 0.9);
-      for (let i = 0; i < 150; i++) {
-        const u = rnd(i),
-          x = 175 + u * 560 + Math.sin(w - u * 11) * 18 * (1 - u * 0.4),
-          y = 210 + rnd(i + 200) * 80;
-        dot(x, y, 4, `hsl(${mix(12, 200, cl(u * 1.25 * cold + (1 - cold) * 0.15))},90%,68%)`);
-      }
-      box(330, 195, 16, 110, '#ffffff55', WHITE);
-      tag('warm end: heat leaves', [338, 195], [300, 100], ramp(t, 0.35, 0.5), HOT);
-      for (let i = 0; i < 5; i++) {
-        const p = frac(i / 5 + t * 4);
-        dot(338 + Math.sin(p * 9 + i) * 8, 190 - p * 70, 4, HOT, (1 - p) * ramp(t, 0.4, 0.5));
-      }
-      tag('far end: about 15 K', [735, 210], [630, 130], ramp(t, 0.58, 0.7), COLD);
-      const v = ramp(t, 0.72, 0.84);
+SCENES.materials = {
+  says: [
+    'One sunshield layer looks like a single shiny film.',
+    'It is Kapton plastic with aluminium on both faces.',
+    'The two layers facing the Sun also get silicon on top.',
+  ],
+  needs: ['slab-aluminium', 'slab-kapton', 'slab-silicon'],
+  draw: t => {
+    const gap = sm(t, 0.15, 0.55) * 74,
+      si = sm(t, 0.6, 0.84),
+      x = 375,
+      y = 232,
+      w = 440;
+    lab(380, 210);
+    shadow(x, 415, 230, 34, 0.55);
+    pic('slab-aluminium', x, y + 27 + gap, w);
+    // the plastic darkens the sheet under it while they are close
+    shadow(x, y + 30 + gap * 0.6, 190, 60, 0.5 * (1 - sm(t, 0.15, 0.45)));
+    pic('slab-kapton', x, y, w);
+    glow(x - 20, y - 10, 150, [255, 170, 60], 0.1);
+    pic('slab-aluminium', x, y - 27 - gap, w);
+    if (si > 0) pic('slab-silicon', x, mix(-60, y - 34 - gap, si), w, { al: si });
+    tag('aluminium, 100 nm', [560, y - 18 - gap], [672, 92], ramp(t, 0.35, 0.5));
+    tag('Kapton plastic', [568, y + 20], [690, y + 24], ramp(t, 0.45, 0.6), GOLD);
+    tag('aluminium, 100 nm', [548, y + 46 + gap], [672, 392], ramp(t, 0.52, 0.66));
+    tag('silicon, 50 nm', [235, y - 44 - gap], [122, 62], ramp(t, 0.78, 0.92), '#dcc4ff');
+    text('thicknesses not to scale', 120, 428, 16, PALE, 0.75);
+  },
+};
+
+SCENES.heat = {
+  says: [
+    'Conduction: a shake passes from atom to atom.',
+    'Convection: moving air or water carries heat. Space has none.',
+    'Radiation: heat crosses empty space as infrared light.',
+  ],
+  needs: ['atom', 'beaker', 'heater', 'cold-plate'],
+  draw: t => {
+    const now = i =>
+        ramp(t, i / 3 - 0.02, i / 3 + 0.02) ** (i ? 1 : 0) *
+        (1 - (i < 2 ? ramp(t, (i + 1) / 3 - 0.02, (i + 1) / 3 + 0.02) : 0)),
+      on = i => 0.22 + 0.78 * ease(now(i));
+    c.fillStyle = '#06080d';
+    c.fillRect(0, 0, W, H);
+    ['Conduction', 'Convection', 'Radiation'].forEach((s, i) => {
+      const x = 140 + i * 260,
+        lamp = c.createRadialGradient(x, 210, 10, x, 210, 190);
+      lamp.addColorStop(0, css([52, 66, 88], 0.75 * now(i) + 0.15));
+      lamp.addColorStop(1, '#06080d00');
+      c.fillStyle = lamp;
+      c.fillRect(x - 150, 20, 300, 400);
+      text(s, x, 52, 24, now(i) > 0.5 ? GOLD : WHITE, on(i));
+    });
+    for (const x of [270, 530])
       line(
         [
-          [700, 300],
-          [700, 345],
+          [x, 70],
+          [x, 380],
         ],
-        v,
-        COLD,
-        4,
+        1,
+        WHITE,
+        1,
+        0.1,
       );
-      {
-        const k = ramp(t, 0.82, 0.87);
-        poly(
-          [
-            [688, 345],
-            [712, 345],
-            [700, 358],
-          ],
-          COLD,
-          null,
-          k,
-        );
-        poly(
-          [
-            [688, 371],
-            [712, 371],
-            [700, 358],
-          ],
-          COLD,
-          null,
-          k,
-        );
+
+    // a bar of metal touching something hot. Each atom shakes, and starts its neighbour shaking
+    glow(30, 225, 110, [255, 90, 30], 0.6);
+    pic('heater', 18, 225, 92);
+    for (let r = 0; r < 4; r++)
+      for (let q = 0; q < 5; q++) {
+        const h = cl(ramp(t, 0, 0.3) * 6 - q),
+          j = 0.5 + h * 3,
+          x = 86 + q * 37 + (r % 2) * 8 + Math.sin(t * 90 + q * 2 + r) * j,
+          y = 168 + r * 38 + Math.cos(t * 117 + q + r * 3) * j,
+          red = tinted('atom', 'rgb(255,86,26)', 'multiply', 160);
+        pic('atom', x, y, 38);
+        if (red) pic(red, x, y, 38, { al: h * 0.92 });
+        glow(x, y + 4, 27, [255, 90, 30], h * 0.34);
       }
-      text('valve, then MIRI: about 6 K', 560, 395, 24, COLD, ramp(t, 0.82, 0.92));
-      text('simplified', 740, 430, 18, PALE, 0.8);
-    },
-  ];
 
-  A.mirror = [
-    [
-      'Light arrives like rain. A wider bucket catches more.',
-      'Hubble has one round mirror, 2.4 m wide.',
-      'Webb has 18 hexagons with 5.5 times the area.',
-    ],
-    t => {
-      const R = 34,
-        hx = 170,
-        wx = 560,
-        y = 250,
-        h = 53,
-        w = ramp(t, 0.4, 0.62);
-      dot(hx, y, h, '#cfd8e6', ramp(t, 0.15, 0.3));
-      HEX.forEach(([a, b], i) => {
-        const p = sm(t, 0.38 + i * 0.012, 0.5 + i * 0.012);
-        if (p) poly(hexPts(wx + a * R, mix(-40, y + b * R, p), R * 0.95), GOLD, INK);
+    // water over a hot plate: warm water rises in the middle, cools at the top and sinks at the sides
+    shadow(400, 356, 105, 16, 0.6);
+    c.save();
+    c.beginPath();
+    c.rect(345, 148, 110, 190);
+    c.clip();
+    for (let i = 0; i < 64; i++) {
+      const a = (rnd(i) + t * 3) * TAU,
+        k = i % 2 ? 1 : -1,
+        wide = 0.45 + 0.55 * rnd(i + 30),
+        x = 400 + k * (27 - 23 * Math.cos(a)) * wide,
+        y = 245 - 78 * Math.sin(a) * (0.55 + 0.45 * wide),
+        h = cl(0.5 + 0.42 * Math.cos(a) - 0.3 * Math.sin(a));
+      glow(x, y, 17, heat(h), 0.42);
+    }
+    c.restore();
+    pic('beaker', 400, 238, 168);
+    glow(400, 334, 100, [255, 90, 30], 0.35);
+
+    // nothing between them but space
+    glow(590, 225, 120, [255, 90, 30], 0.6);
+    pic('heater', 590, 225, 84);
+    pic('cold-plate', 752, 225, 62);
+    for (let i = 0; i < 5; i++) {
+      const pts = [],
+        head = frac(t * 5 + i / 5) * 96,
+        y = 185 + i * 20;
+      for (let x = Math.max(0, head - 60); x <= head; x += 2)
+        pts.push([636 + x, y + 5 * Math.sin((x - head) / 5)]);
+      if (pts.length > 1) beam(pts, [255, 84, 44], 1.7, 1, now(2) * life(head / 96));
+    }
+    glow(735, 225, 70, [255, 90, 40], 0.3 * now(2));
+    // the two that are not being explained go dark
+    [0, 1, 2].forEach(i => {
+      c.globalAlpha = 1 - on(i);
+      c.fillStyle = '#06080d';
+      c.fillRect(i * 260 + (i ? 11 : 0), 76, i === 1 ? 258 : 271, 310);
+      c.globalAlpha = 1;
+    });
+    text('works in space', 140, 405, 19, GOOD, now(0));
+    text('no use in space', 400, 405, 19, HOT, now(1));
+    text('works in space', 660, 405, 19, GOOD, now(2));
+  },
+};
+
+const OPENING = [
+  // day, what opens, and the step of the 3D model in which it has finished
+  [0, 'Solar panel', 1],
+  [1, 'Antenna', 2],
+  [3, 'Shield frames', 3],
+  [4, 'Tower rises', 4],
+  [10, 'Films tight', 8],
+  [11, 'Small mirror', 9],
+  [14, 'Wings open', 12],
+];
+SCENES.deploy = {
+  says: [
+    'Day 0: launch, then the solar panel opens.',
+    'Days 1 to 10: antenna, shield frames, tower, then the five films are pulled tight.',
+    'Days 11 to 14: small mirror, then the two mirror wings.',
+  ],
+  needs: [...Array(49)].map((_, i) => 'opening/' + String(i).padStart(2, '0')),
+  draw: t => {
+    const p = sm(t, 0.03, 0.92) * 6,
+      i = Math.min(5, Math.floor(p)),
+      step = p > 0 ? mix(OPENING[i][2], OPENING[i + 1][2], p - i) : ramp(t, 0, 0.03),
+      frame = Math.min(48, step * 4),
+      n = Math.floor(frame),
+      name = k => 'opening/' + String(k).padStart(2, '0');
+    space();
+    glow(210, 60, 420, [70, 90, 140], 0.16);
+    const w = 660,
+      y = 236;
+    pic(name(n), 400, y, w);
+    pic(name(Math.min(48, n + 1)), 400, y, w, { al: frame - n });
+    // a time line in days
+    const day = d => 110 + (d / 14) * 580;
+    line(
+      [
+        [day(0), 404],
+        [day(14), 404],
+      ],
+      1,
+      WHITE,
+      2,
+      0.2,
+    );
+    const at = mix(OPENING[i][0], OPENING[i + 1][0], p - i);
+    line(
+      [
+        [day(0), 404],
+        [day(at) + 0.01, 404],
+      ],
+      1,
+      GOLD,
+      2.4,
+    );
+    OPENING.forEach(([d], k) => {
+      const done = p >= k - 0.02;
+      glow(day(d), 404, done ? 15 : 7, done ? [255, 214, 130] : [140, 160, 200], done ? 1 : 0.6);
+      text(d, day(d), 428, 17, done ? GOLD : PALE, done ? 1 : 0.6);
+    });
+    glow(day(at), 404, 20, [255, 240, 200], 0.9);
+    const last = Math.min(6, Math.round(p)),
+      fresh = cl(Math.abs(frac(p) - 0.5) * 9);
+    text('Day ' + OPENING[last][0], 130, 52, 32, GOLD, fresh);
+    text(OPENING[last][1], 130, 86, 22, WHITE, fresh);
+    text('344 single parts had to work', 648, 52, 20, PALE, ramp(t, 0.5, 0.65));
+  },
+};
+
+SCENES.meteoroids = {
+  says: [
+    'A grain of dust hits the film at very high speed.',
+    'It punches a small hole.',
+    'Seams built into the film stop the tear from spreading.',
+  ],
+  needs: ['film-panel', 'grain'],
+  draw: t => {
+    const hit = [322, 222],
+      p = ramp(t, 0.08, 0.3),
+      q = ramp(t, 0.3, 0.42),
+      shake = t > 0.3 ? Math.sin((t - 0.3) * 260) * 2.4 * (1 - ramp(t, 0.3, 0.4)) : 0;
+    c.fillStyle = '#000';
+    c.fillRect(0, 0, W, H);
+    pic('film-panel', 400 + shake, 225 + shake * 0.6, 830);
+    const edge = c.createRadialGradient(360, 220, 120, 400, 225, 520);
+    edge.addColorStop(0, '#00000018');
+    edge.addColorStop(1, '#000000b8');
+    c.fillStyle = edge;
+    c.fillRect(0, 0, W, H);
+    const seam = sm(t, 0.62, 0.74),
+      X = [223, 400, 577],
+      Y = [144, 306];
+    const lit = (pts, al) => beam(pts, [255, 205, 110], 1.8, 1, al);
+    X.forEach(x =>
+      lit(
+        [
+          [x, 0],
+          [x, H],
+        ],
+        seam * 0.55,
+      ),
+    );
+    Y.forEach(y =>
+      lit(
+        [
+          [0, y],
+          [W, y],
+        ],
+        seam * 0.55,
+      ),
+    );
+    if (q > 0) {
+      // the tear runs as far as the seams and no farther
+      const tear = [
+        [0.15, 78],
+        [2.35, 84],
+        [4.05, 70],
+      ];
+      tear.forEach(([a, far], i) => {
+        // each crack is a sliver: widest at the hole, a point at its tip. One lip catches the light
+        const reach = far * ease(q),
+          side = k =>
+            [...Array(13)].map((_, n) => {
+              const u = n / 12,
+                wander = (rnd(i * 31 + n) - 0.5) * 9 * Math.sin(u * Math.PI),
+                half = k * (2.6 * (1 - u) + 0.35 * (1 - u) * rnd(i * 13 + n));
+              return [
+                hit[0] + reach * u * Math.cos(a) - (wander + half) * Math.sin(a),
+                hit[1] + reach * u * Math.sin(a) + (wander + half) * Math.cos(a),
+              ];
+            }),
+          up = side(-1),
+          down = side(1);
+        line(
+          down.map(([x, y]) => [x + 0.6, y + 1]),
+          1,
+          '#ffe9f6',
+          1.5,
+          0.55,
+        );
+        c.fillStyle = '#05020a';
+        c.beginPath();
+        [...up, ...down.reverse()].forEach(pt => c.lineTo(...pt));
+        c.fill();
       });
-      const rain = (cx, half, n, seed) => {
-        for (let i = 0; i < n; i++) {
-          const p = frac(rnd(i + seed) + t * 6),
-            x = cx + (rnd(i + seed + 31) - 0.5) * 2 * half,
-            yy = p * (y + (rnd(i + seed + 5) - 0.5) * half);
-          dot(x, yy, 2.5, WHITE, 0.8 * ramp(t, 0.05, 0.12) * life(p));
+      const ragged = (r, seed) => {
+        c.beginPath();
+        for (let k = 0; k < 22; k++) {
+          const a = (k / 22) * TAU,
+            d = r * (0.82 + 0.3 * rnd(seed + k));
+          c.lineTo(hit[0] + d * Math.cos(a), hit[1] + d * Math.sin(a));
         }
+        c.closePath();
       };
-      rain(hx, h, 14, 1);
-      rain(wx, 150, 14 + Math.round(w * 63), 300);
-      text('Hubble', hx, 390, 26, WHITE, ramp(t, 0.15, 0.3));
-      text('Webb', wx, 425, 26, GOLD, w);
-      text('1×', hx, 150, 34, WHITE, ramp(t, 0.65, 0.75));
-      text('5.5×', wx, 60, 38, GOLD, ramp(t, 0.72, 0.86));
-    },
-  ];
+      // the film is bent down around the hole, and its melted rim shines on the side away from the light
+      shadow(hit[0] - 3, hit[1] - 3, 34, 32, 0.62 * q);
+      const rim = c.createLinearGradient(hit[0] - 12, hit[1] - 12, hit[0] + 12, hit[1] + 12);
+      rim.addColorStop(0, '#2c1a2c');
+      rim.addColorStop(0.55, '#8d6a86');
+      rim.addColorStop(1, '#fff2fb');
+      c.fillStyle = rim;
+      ragged(12.5 * ease(q), 3);
+      c.fill();
+      c.fillStyle = '#020104';
+      ragged(10.5 * ease(q), 3);
+      c.fill();
+      glow(hit[0] + 2, hit[1] + 3, 9, [120, 90, 120], 0.25 * q);
+    }
+    if (p < 1) {
+      const x = mix(840, hit[0], p),
+        y = mix(-10, hit[1], p);
+      for (let k = 1; k < 26; k++)
+        glow(x + k * 5, y - k * 2.2, 11 - k * 0.3, [255, 226, 196], 0.16 * (1 - k / 26));
+      shadow(x - 40 * (1 - p), y + 90 * (1 - p), 22, 14, 0.4 * p);
+      pic('grain', x, y, 30, { turn: t * 40 });
+    } else if (q < 1) {
+      glow(...hit, 40 + q * 200, [255, 220, 190], (1 - q) ** 2);
+      glow(...hit, 60, [255, 255, 255], (1 - q) ** 3);
+      for (let i = 0; i < 46; i++) {
+        const a = rnd(i) * TAU,
+          r = q ** 0.6 * (40 + rnd(i + 7) * 170),
+          at = k => [hit[0] + k * Math.cos(a), hit[1] + k * Math.sin(a)];
+        line([at(r * 0.82), at(r)], 1, '#ffe4c0', 1.4, (1 - q) * 0.9);
+        spark(...at(r), 1.8, [255, 190, 120], 1 - q);
+      }
+    }
+    tag('small hole', [hit[0] + 8, hit[1] - 10], [470, 62], ramp(t, 0.4, 0.52));
+    tag('rip-stop seam', [577, 306], [662, 392], ramp(t, 0.72, 0.85), GOLD);
+  },
+};
 
-  A.calibration = [
-    [
-      'At first, 18 mirror pieces make 18 separate spots.',
-      'Motors tip each piece to move its spot.',
-      'All 18 stack into one sharp star.',
-    ],
-    t => {
-      const R = 24,
-        mx = 180,
-        my = 225,
-        sx = 580,
-        sy = 225;
-      HEX.forEach(([a, b], i) => {
-        const p = sm(t, 0.2 + i * 0.028, 0.34 + i * 0.028),
-          on = sm(t, 0.18 + i * 0.028, 0.22 + i * 0.028) * (1 - sm(t, 0.33 + i * 0.028, 0.38 + i * 0.028));
-        poly(hexPts(mx + a * R, my + b * R, R * 0.95), blend(GOLD, '#ff9d86', on), INK);
-        const x = mix(sx + (rnd(i) - 0.5) * 330, sx, p),
-          y = mix(sy + (rnd(i + 40) - 0.5) * 330, sy, p),
-          bl = mix(13, 3, sm(t, 0.75, 0.95));
-        dot(x, y, bl * 1.8, GOLD, 0.15);
-        dot(x, y, bl, WHITE, 0.85);
-        if (on) {
-          c.globalAlpha = on;
+SCENES.cooling = {
+  says: [
+    'Two pistons push in opposite directions, so they shake less.',
+    'Their sound waves squeeze and stretch helium gas.',
+    'Heat leaves at the warm end and the far end falls to about 15 K. Helium pushed through a valve then reaches about 6 K.',
+  ],
+  needs: ['cooler', 'cooler-mesh', 'piston'],
+  draw: t => {
+    const w = t * TAU * 10,
+      push = Math.sin(w),
+      cold = sm(t, 0.4, 0.9),
+      y = 225;
+    lab(400, 200);
+    shadow(400, 395, 330, 24, 0.5);
+    pic('cooler', 400, y, W);
+    // helium: each glow is a little cloud of gas. Squeezed gas is brighter
+    c.save();
+    c.beginPath();
+    c.rect(55, 108, 101, 234);
+    c.rect(150, 188, 541, 74);
+    c.clip();
+    for (let i = 0; i < 190; i++) {
+      const u = rnd(i),
+        x = 62 + u * 625 + push * 15 * (1 - u * 0.45) * ramp(u, 0, 0.12),
+        inPump = x < 158,
+        half = inPump ? 52 - push * 16 : 33,
+        gy = y + (rnd(i + 200) - 0.5) * 2 * half,
+        squeeze = 0.5 + 0.5 * Math.cos(w - u * 9),
+        h = mix(0.72 + 0.1 * squeeze, cl(1.02 - u * 1.12), cold);
+      glow(x, gy, 19, heat(h), 0.2 + 0.24 * squeeze);
+    }
+    c.restore();
+    pic('piston', 105, y - 88 + push * 17, 122);
+    c.save();
+    c.translate(0, 2 * (y + 88 - push * 17));
+    c.scale(1, -1);
+    pic('piston', 105, y + 88 - push * 17, 122);
+    c.restore();
+    pic('cooler-mesh', 338, y, 74);
+    glow(338, y, 62, [255, 110, 50], 0.5 * ramp(t, 0.35, 0.5));
+    for (let i = 0; i < 9; i++) {
+      const p = frac(i / 9 + t * 4);
+      glow(
+        338 + Math.sin(p * 7 + i) * 9,
+        168 - p * 72,
+        mix(12, 30, p),
+        [255, 110, 50],
+        0.5 * life(p) * ramp(t, 0.4, 0.5),
+      );
+    }
+    glow(700, y, 70, [70, 160, 255], 0.55 * ramp(t, 0.58, 0.74));
+    const v = ramp(t, 0.72, 0.84);
+    for (let i = 0; i < 10; i++) {
+      const p = frac(i / 10 + t * 7);
+      glow(655, mix(262, 352, p), 9, [110, 200, 255], 0.9 * v * life(p));
+      glow(
+        655 + (rnd(i) - 0.5) * 34 * p,
+        368 + p * 34,
+        mix(7, 20, p),
+        [140, 215, 255],
+        0.75 * ramp(t, 0.82, 0.87) * (1 - p),
+      );
+    }
+    text('pistons', 105, 392, 20, GOLD);
+    tag('warm end: heat leaves', [338, 180], [330, 84], ramp(t, 0.35, 0.5), HOT);
+    tag('far end: about 15 K', [704, 190], [640, 112], ramp(t, 0.58, 0.7), COLD);
+    text('valve, then MIRI: about 6 K', 470, 392, 22, COLD, ramp(t, 0.82, 0.92));
+    text('simplified', 744, 430, 16, PALE, 0.75);
+  },
+};
+SCENES.mirror = {
+  says: [
+    'Light arrives like rain. A wider bucket catches more.',
+    'Hubble has one round mirror, 2.4 m wide.',
+    'Webb has 18 hexagons with 5.5 times the area.',
+  ],
+  needs: ['mirror-all', 'hubble-mirror'],
+  draw: t => {
+    const r = 34, // one Webb piece, drawn to the same scale as Hubble's mirror
+      hx = 165,
+      wx = 560,
+      y = 236,
+      half = 53,
+      w = ramp(t, 0.4, 0.62);
+    space();
+    glow(hx, y, 150, [90, 120, 190], 0.14 * ramp(t, 0.15, 0.3));
+    pic('hubble-mirror', hx, y, half * 2.12, { al: ramp(t, 0.15, 0.3) });
+    HEX.forEach(([a, b], i) => {
+      const p = sm(t, 0.38 + i * 0.012, 0.5 + i * 0.012),
+        k = piece(i);
+      if (p && k)
+        pic(k, wx + a * r, mix(-60, y + b * r, p), (220 / PIECE.r) * r, {
+          turn: (1 - p) * (rnd(i) - 0.5) * 1.2,
+        });
+    });
+    mirrorAll(wx, y, r, sm(t, 0.7, 0.78));
+    const rain = (cx, wide, n, seed, al) => {
+      for (let i = 0; i < n; i++) {
+        const p = frac(rnd(i + seed) + t * 6),
+          x = cx + (rnd(i + seed + 31) - 0.5) * 2 * wide,
+          end = y + (rnd(i + seed + 5) - 0.5) * wide * 1.3,
+          at = Math.min(1, p / 0.8) * end;
+        if (p < 0.8)
           line(
             [
-              [mx + a * R, my + b * R],
-              [x, y],
+              [x, at - 26],
+              [x, at],
             ],
             1,
-            '#ff9d86',
-            1.5,
-            [6, 6],
+            '#fff4d8',
+            1.4,
+            al * 0.75 * cl(p * 8),
           );
-          c.globalAlpha = 1;
-        }
-      });
-      const s = sm(t, 0.86, 0.97);
-      if (s) {
-        line(
-          [
-            [sx - 90 * s, sy],
-            [sx + 90 * s, sy],
-          ],
-          1,
-          WHITE,
-          2,
-        );
-        line(
-          [
-            [sx, sy - 90 * s],
-            [sx, sy + 90 * s],
-          ],
-          1,
-          WHITE,
-          2,
-        );
-        dot(sx, sy, 7, WHITE);
+        else glow(x, end, mix(8, 22, (p - 0.8) * 5), [255, 236, 190], al * (1 - p) * 5);
       }
-      text('mirror', mx, 410, 24, GOLD);
-      text('what the camera sees', sx, 410, 24, PALE);
-      say(
-        t,
-        [
-          [0, '18 spots'],
-          [0.2, 'stacking'],
-          [0.8, 'one star'],
-        ],
-        sx,
-        40,
-        30,
-      );
-    },
-  ];
+    };
+    const start = ramp(t, 0.05, 0.12);
+    rain(hx, half * 0.85, 14, 1, start);
+    rain(wx, 118, 14 + Math.round(w * 63), 300, start);
+    text('Hubble', hx, 330, 24, WHITE, ramp(t, 0.15, 0.3));
+    text('Webb', wx, 420, 24, GOLD, w);
+    text('1×', hx, 138, 32, WHITE, ramp(t, 0.65, 0.75));
+    text('5.5×', 752, 110, 38, GOLD, ramp(t, 0.72, 0.86));
+  },
+};
 
-  A.stability = [
-    [
-      'The telescope drifts very slightly, so the star wobbles.',
-      'A small steering mirror tilts the opposite way.',
-      'The star now stays still on the camera.',
-    ],
-    t => {
-      const j = Math.sin(t * TAU * 9) * 30 + Math.sin(t * TAU * 23) * 11,
-        fix = sm(t, 0.42, 0.55),
-        off = j * (1 - fix),
-        m = [400, 340],
-        tilt = 0.445 - (j / 220) * fix;
-      webb(90, 130, 2);
-      text('light in', 90, 195, 22);
-      line(
-        [[140, 130], [400 + j * 0.35, 130 + j * 0.2], m, [660 + off, 130 + off * 0.6]],
-        sm(t, 0, 0.15),
-        GOLD,
-        4,
+SCENES.calibration = {
+  says: [
+    'At first, 18 mirror pieces make 18 separate spots.',
+    'Motors tip each piece to move its spot.',
+    'All 18 stack into one sharp star.',
+  ],
+  needs: ['mirror-all', 'star'],
+  draw: t => {
+    const r = 27,
+      mx = 185,
+      my = 222,
+      sx = 580,
+      sy = 222,
+      side = 318,
+      done = sm(t, 0.86, 0.97);
+    space();
+    mirrorAll(mx, my, r);
+    // what the camera sees: real detectors are black with a little noise
+    c.fillStyle = '#030306';
+    c.fillRect(sx - side / 2, sy - side / 2, side, side);
+    c.save();
+    c.beginPath();
+    c.rect(sx - side / 2, sy - side / 2, side, side);
+    c.clip();
+    for (let i = 0; i < 130; i++)
+      glow(
+        sx + (rnd(i) - 0.5) * side,
+        sy + (rnd(i + 300) - 0.5) * side,
+        1.6,
+        [200, 160, 150],
+        0.25 + 0.35 * rnd(i + 9),
       );
-      c.save();
-      c.translate(...m);
-      c.rotate(tilt);
-      box(-52, 0, 104, 14, '#dfe6ee', WHITE);
-      c.restore();
-      c.save();
-      c.translate(400 + j * 0.35, 130 + j * 0.2);
-      c.rotate(Math.PI / 4);
-      box(-34, -10, 68, 10, '#dfe6ee', WHITE);
-      c.restore();
-      tag('fine steering mirror', [396, 356], [396, 400], ramp(t, 0.2, 0.35));
-      box(600, 70, 120, 120, '#06101f', WHITE);
-      line(
-        [
-          [660, 80],
-          [660, 180],
-        ],
+    HEX.forEach(([a, b], i) => {
+      const p = sm(t, 0.2 + i * 0.028, 0.34 + i * 0.028),
+        x = mix(sx + (rnd(i) - 0.5) * 270, sx, p),
+        y = mix(sy + (rnd(i + 40) - 0.5) * 270, sy, p),
+        al = 1 - done;
+      pic('star', x, y, 74, { al: 0.75 * al, light: true, turn: (1 - p) * rnd(i) });
+      glow(x, y, mix(15, 10, p), [255, 190, 150], 0.5 * al);
+    });
+    pic('star', sx, sy, mix(120, side * 1.06, done), { al: done, light: true });
+    c.restore();
+    c.strokeStyle = '#ffffff38';
+    c.lineWidth = 1;
+    c.strokeRect(sx - side / 2, sy - side / 2, side, side);
+    HEX.forEach(([a, b], i) => {
+      const on = sm(t, 0.18 + i * 0.028, 0.22 + i * 0.028) * (1 - sm(t, 0.33 + i * 0.028, 0.38 + i * 0.028));
+      if (!on) return;
+      const p = sm(t, 0.2 + i * 0.028, 0.34 + i * 0.028),
+        at = [mx + a * r, my + b * r];
+      glow(...at, r * 1.5, [255, 246, 214], 0.75 * on);
+      beam(
+        [at, [mix(sx + (rnd(i) - 0.5) * 270, sx, p), mix(sy + (rnd(i + 40) - 0.5) * 270, sy, p)]],
+        [255, 180, 130],
         1,
-        '#ffffff40',
         1,
+        0.45 * on,
       );
-      line(
-        [
-          [610, 130],
-          [710, 130],
-        ],
-        1,
-        '#ffffff40',
-        1,
-      );
-      dot(660 + off, 130 + off * 0.6, 10, WHITE);
-      text('camera', 660, 215, 22);
-      say(
-        t,
-        [
-          [0, 'wobbling', HOT],
-          [0.5, 'steady', '#8ef0a8'],
-        ],
-        660,
-        40,
-        30,
-      );
-      text('16 corrections a second', 400, 55, 22, PALE, ramp(t, 0.6, 0.75));
-    },
-  ];
+    });
+    text('mirror', mx, 410, 22, GOLD);
+    text('what the camera sees', sx, 410, 22, PALE);
+    text('real star, photo: NASA, STScI', sx, 434, 14, PALE, 0.8 * done);
+    say(
+      t,
+      [
+        [0, '18 spots'],
+        [0.2, 'stacking'],
+        [0.8, 'one star'],
+      ],
+      sx,
+      34,
+      27,
+    );
+  },
+};
 
-  A.propulsion = [
-    [
-      'Small thrusters: hydrazine flows over a catalyst.',
-      'It breaks apart into very hot gas, which pushes Webb.',
-      'Bigger thrusters add a second liquid, an oxidiser, that burns it.',
-    ],
-    t => {
-      const two = sm(t, 0.64, 0.72),
-        fire = sm(t, 0.28, 0.38);
-      box(270, 160, 230, 130, '#ffffff12', WHITE);
-      poly(
-        [
-          [500, 195],
-          [545, 175],
-          [640, 120],
-          [640, 330],
-          [545, 275],
-          [500, 255],
-        ],
-        '#ffffff10',
-        WHITE,
-      );
-      for (let i = 0; i < 70; i++)
-        dot(300 + (i % 10) * 20, 178 + Math.floor(i / 10) * 16, 6, '#aeb9c9', 0.75 * (1 - two * 0.85));
-      const pipe = (y, col, al, seed) => {
-        line(
-          [
-            [60, y],
-            [270, y],
-          ],
-          al,
-          col,
-          14,
-        );
-        for (let i = 0; i < 9; i++) {
-          const p = frac(i / 9 + t * 6 + seed);
-          dot(mix(60, 300, p), y, 6, WHITE, al * 0.9 * life(p));
-        }
-      };
-      pipe(mix(225, 190, two), '#4fb8a8', 1, 0);
-      pipe(265, '#c65a3c', two, 0.4);
-      for (let i = 0; i < 140; i++) {
-        const p = frac(rnd(i) + t * (5 + rnd(i + 3) * 4)),
-          x = mix(320, 790, p),
-          sp = p < 0.38 ? 36 : 36 + (p - 0.38) * 150;
-        dot(
-          x,
-          225 + (rnd(i + 9) - 0.5) * 2 * sp,
-          mix(3, 8, p),
-          `hsl(${mix(52, 8, p)},100%,${mix(75, 58, p)}%)`,
-          (1 - p) * fire,
-        );
+SCENES.stability = {
+  says: [
+    'The telescope drifts very slightly, so the star wobbles.',
+    'A small steering mirror tilts the opposite way.',
+    'The star now stays still on the camera.',
+  ],
+  needs: ['webb-three-quarter', 'steering-mirror', 'camera-chip', 'star'],
+  draw: t => {
+    const j = Math.sin(t * TAU * 9) * 30 + Math.sin(t * TAU * 23) * 11,
+      fix = sm(t, 0.42, 0.55),
+      off = j * (1 - fix) * 0.9,
+      top = [400 + j * 0.35, 128 + j * 0.2],
+      low = [400, 322],
+      spot = [662 + off, 132 + off * 0.6],
+      tilt = 0.445 - (j / 220) * fix;
+    lab(440, 210);
+    shadow(400, 404, 120, 15, 0.6);
+    // Webb seen from behind its own light: the beam leaves the mirror and goes through the bench
+    c.save();
+    c.translate(W * 0.25, 0);
+    c.scale(-1, 1);
+    pic('webb-three-quarter', W * 0.25 - 92, 156, 236);
+    c.restore();
+    pic('camera-chip', 662, 132, 176);
+    pic('steering-mirror', ...top, 104, { turn: (-3 * Math.PI) / 4 });
+    c.save();
+    c.translate(...low);
+    c.rotate(tilt);
+    pic('steering-mirror', 0, 30, 178);
+    c.restore();
+    beam([[150, 128], top, low, spot], [255, 206, 120], 2.6, sm(t, 0, 0.15));
+    const seen = ramp(t, 0.12, 0.16);
+    glow(...low, 30, [255, 226, 170], 0.6 * seen);
+    glow(...top, 24, [255, 226, 170], 0.5 * seen);
+    c.save();
+    c.beginPath();
+    c.rect(606, 76, 112, 112);
+    c.clip();
+    pic('star', ...spot, 92, { light: true, al: seen });
+    c.restore();
+    text('light in', 92, 262, 20);
+    tag('fine steering mirror', [452, 372], [452, 414], ramp(t, 0.2, 0.35));
+    text('camera', 662, 240, 20);
+    say(
+      t,
+      [
+        [0, 'wobbling', HOT],
+        [0.5, 'steady', GOOD],
+      ],
+      662,
+      27,
+      27,
+    );
+    text('16 corrections a second', 640, 320, 20, PALE, ramp(t, 0.6, 0.75));
+  },
+};
+SCENES.propulsion = {
+  says: [
+    'Small thrusters: hydrazine flows over a catalyst.',
+    'It breaks apart into very hot gas, which pushes Webb.',
+    'Bigger thrusters add a second liquid, an oxidiser, that burns it.',
+  ],
+  needs: ['thruster', 'catalyst', 'pipe'],
+  draw: t => {
+    const two = sm(t, 0.64, 0.72),
+      fire = sm(t, 0.28, 0.38),
+      y = 225;
+    lab(360, 200);
+    shadow(400, 400, 320, 22, 0.5);
+    const feed = (at, rgb, al, seed) => {
+      if (al <= 0) return;
+      pic('pipe', 158, at, 232, { al });
+      for (let i = 0; i < 12; i++) {
+        const p = frac(i / 12 + t * 6 + seed);
+        glow(mix(44, 274, p), at, 13, rgb, 0.85 * al * life(p));
       }
-      tag('hydrazine', [110, mix(225, 190, two)], [110, 90], ramp(t, 0.05, 0.18), '#8fe7d9');
-      tag('oxidiser', [110, 265], [110, 355], two, '#ff9b7d');
-      tag('catalyst bed', [390, 282], [390, 385], ramp(t, 0.14, 0.28) * (1 - two));
-      text('push on Webb ←', 150, 425, 26, GOLD, fire);
-      text('hot gas out →', 660, 90, 26, HOT, fire);
-      text('simplified', 740, 430, 18, PALE, 0.8);
-    },
-  ];
-
-  A.future = [
-    [
-      'Webb was not built to be refilled, and no ship can do it today.',
-      'Concept: a robot tanker could fly out to L2.',
-      'It would grip Webb, stay attached and do the steering.',
-    ],
-    t => {
-      const p = sm(t, 0.2, 0.7),
-        x = 480,
-        y = mix(430, 262, p),
-        jaw = sm(t, 0.68, 0.82);
-      for (let i = 0; i < 50; i++) dot(rnd(i) * W, rnd(i + 70) * H, 1.5, WHITE, 0.4);
-      webb(x, 140, 3);
-      box(x - 28, 184, 56, 30, '#8f9bb3', WHITE);
-      box(x - 18, 214, 36, 7, GOLD, WHITE);
-      text('Webb', 640, 120, 26, GOLD);
-      [-1, 1].forEach(k => {
-        box(x + k * 78 - 32, y + 18, 64, 20, '#2b5cb0', PALE);
-        line(
+    };
+    feed(mix(y, y - 34, two), [60, 235, 205], 1, 0);
+    feed(y + 34, [255, 110, 60], two, 0.4);
+    pic('thruster', 400, y, W);
+    pic('catalyst', 325, y, 164, { al: 1 - two * 0.92 });
+    // the gas: dense in the chamber, squeezed at the throat, then faster, wider and fainter. The wall holds it in
+    const WALL = [
+      [242, 49],
+      [410, 49],
+      [435, 41],
+      [460, 21],
+      [470, 19],
+      [492, 29],
+      [535, 55],
+      [585, 81],
+      [640, 101],
+    ];
+    const radius = x => {
+      const k = WALL.findIndex(w => w[0] > x);
+      if (k < 1) return k ? 101 + (x - 640) * 0.55 : 49;
+      const [a, b] = [WALL[k - 1], WALL[k]];
+      return mix(a[1], b[1], (x - a[0]) / (b[0] - a[0]));
+    };
+    c.save();
+    c.beginPath();
+    WALL.forEach(([x, r]) => c.lineTo(x, y - r));
+    c.lineTo(W, y - 330);
+    c.lineTo(W, y + 330);
+    [...WALL].reverse().forEach(([x, r]) => c.lineTo(x, y + r));
+    c.clip();
+    glow(330, y, 110, [255, 120, 40], 0.7 * fire);
+    glow(400, y, 75, [255, 200, 120], 0.7 * fire);
+    glow(466, y, 42, [255, 246, 224], 0.95 * fire);
+    for (let i = 0; i < 9; i++) {
+      const x = 486 + i * 36;
+      glow(
+        x,
+        y,
+        radius(x) * 1.12 + 10,
+        [255, mix(190, 90, i / 8), mix(120, 50, i / 8)],
+        0.34 * fire * (1 - i / 9.5) ** 1.3,
+      );
+    }
+    for (let i = 0; i < 130; i++) {
+      const p = frac(rnd(i) + t * (7 + rnd(i + 3) * 5)),
+        lane = (rnd(i + 9) - 0.5) * 2,
+        x = mix(250, 815, p ** 1.15);
+      glow(
+        x,
+        y + lane * radius(x) * 0.86,
+        x < 470 ? 14 : 14 + (x - 470) * 0.12,
+        between(
           [
-            [x + k * 24, y],
-            [x + k * mix(36, 27, jaw), y - 26],
-            [x + k * mix(28, 17, jaw), y - 44],
+            [255, 236, 190],
+            [255, 170, 80],
+            [255, 90, 50],
           ],
-          1,
-          WHITE,
-          5,
-        );
-      });
-      box(x - 40, y, 80, 56, '#c9d2e2', WHITE);
-      {
-        const jet = sm(t, 0.19, 0.25) * (1 - sm(t, 0.62, 0.7));
-        if (jet)
-          for (let i = 0; i < 16; i++) {
-            const q = frac(i / 16 + t * 9);
-            dot(x + (rnd(i) - 0.5) * 26 * q, y + 58 + q * 70, 4 * (1 - q) + 1, COLD, (1 - q) * jet);
-          }
-      }
-      tag('launch ring', [x + 18, 217], [650, 215], ramp(t, 0.1, 0.22), PALE);
-      text('student concept, not a real mission', 400, 35, 24, PALE);
-      tag('tanker', [x - 40, y + 30], [300, y + 20], ramp(t, 0.3, 0.42));
-      text('gripped: tanker now steers', 400, 400, 28, '#8ef0a8', ramp(t, 0.84, 0.95));
-    },
-  ];
+          p,
+        ),
+        fire * 0.36 * (1 - p) * cl(p * 10),
+      );
+    }
+    c.restore();
+    tag('hydrazine', [104, mix(y, y - 34, two) - 14], [104, 100], ramp(t, 0.05, 0.18), '#8ff0dc');
+    tag('oxidiser', [104, y + 48], [104, 345], two, '#ffa98c');
+    tag('catalyst bed', [330, 270], [330, 358], ramp(t, 0.14, 0.28) * (1 - two));
+    text('push on Webb ←', 140, 425, 24, GOLD, fire);
+    text('hot gas out →', 672, 62, 24, HOT, fire);
+    text('simplified', 744, 430, 16, PALE, 0.75);
+  },
+};
 
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.anim').forEach(el => {
-    const id = el.dataset.a,
-      [caps, draw] = A[id];
-    el.innerHTML = `<h3>Watch it happen</h3><div class="av"><canvas width="16" height="9" role="img"></canvas><p aria-live="off"></p><div class="ac"><button type="button" class="round"></button><input type="range" min="0" max="1000" step="any" value="0" aria-label="Move through the animation"></div></div>`;
-    const cv = el.querySelector('canvas'),
-      cap = el.querySelector('p'),
-      bt = el.querySelector('button'),
-      sl = el.querySelector('input'),
-      ctx = cv.getContext('2d'),
-      LEN = 15000;
-    cv.setAttribute('aria-label', caps.join(' '));
-    // t: place in the film. to: where the slider wants to be. v: speed, which eases when it starts and stops. loud: only the first time through has sound
-    let t = 0,
-      to = null,
-      v = 0,
-      on = !still.matches,
-      loud = true,
-      again = false,
-      seen = false,
-      last = 0,
-      raf = 0,
-      said = -1,
-      wide = 0;
-    const paint = () => {
-      if (!wide) return;
-      const k = cv.width / W,
-        x = Math.min(t, 1);
-      c = ctx;
-      big = wide < 520 ? 1.3 : 1;
-      c.setTransform(k, 0, 0, k, 0, 0);
-      c.fillStyle = '#050d1f';
+SCENES.future = {
+  says: [
+    'Webb was not built to be refilled, and no ship can do it today.',
+    'Concept: a robot tanker could fly out to L2.',
+    'It would grip Webb, stay attached and do the steering.',
+  ],
+  needs: ['webb-above-tanker', 'tanker-open', 'tanker-gripping'],
+  draw: t => {
+    const metre = 21, // both craft are drawn to the same scale
+      p = sm(t, 0.2, 0.7),
+      jaw = sm(t, 0.68, 0.82),
+      ring = [440, 272],
+      x = ring[0] + 2,
+      y = mix(530, ring[1] + 43, p) - jaw * 3;
+    space();
+    glow(60, 470, 420, [255, 190, 120], 0.16);
+    const jet = sm(t, 0.19, 0.25) * (1 - sm(t, 0.62, 0.7));
+    for (let i = 0; i < 20; i++) {
+      const q = frac(i / 20 + t * 9);
+      glow(
+        x - 2 + (rnd(i) - 0.5) * 38 * q,
+        y + 42 + q * 76,
+        mix(7, 34, q),
+        [150, 200, 255],
+        0.42 * (1 - q) * jet,
+      );
+    }
+    pic('webb-above-tanker', ring[0] + 13, 212, 25 * metre);
+    pic('tanker-open', x, y, 9 * metre, { al: 1 - jaw });
+    pic('tanker-gripping', x, y, 9 * metre, { al: jaw });
+    glow(...ring, 50, [140, 240, 170], 0.5 * sm(t, 0.8, 0.84) * (1 - sm(t, 0.88, 0.98)));
+    text('Webb', 660, 120, 24, GOLD);
+    tag('launch ring', ring, [672, 312], ramp(t, 0.1, 0.22), PALE);
+    text('student concept, not a real mission', 400, 24, 20, PALE);
+    tag('tanker', [x - 34, y + 4], [205, y + 22], ramp(t, 0.3, 0.42));
+    text('gripped: tanker now steers', 400, 424, 26, GOOD, ramp(t, 0.84, 0.95));
+  },
+};
+// plays each scene in its lesson: a canvas, a caption, a button and a slider
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.anim').forEach(el => {
+  const id = el.dataset.a,
+    { says: caps, needs, draw } = SCENES[id];
+  el.innerHTML = `<h3>Watch it happen</h3><div class="av"><canvas width="16" height="9" role="img"></canvas><p aria-live="off"></p><div class="ac"><button type="button" class="round"></button><input type="range" min="0" max="1000" step="any" value="0" aria-label="Move through the animation"></div></div>`;
+  const cv = el.querySelector('canvas'),
+    cap = el.querySelector('p'),
+    bt = el.querySelector('button'),
+    sl = el.querySelector('input'),
+    ctx = cv.getContext('2d'),
+    LEN = 15000;
+  cv.setAttribute('aria-label', caps.join(' '));
+  // t: place in the film. to: where the slider wants to be. v: speed, which eases when it starts and stops. loud: only the first time through has sound
+  let t = 0,
+    to = null,
+    v = 0,
+    on = !still.matches,
+    loud = true,
+    again = false,
+    seen = false,
+    last = 0,
+    raf = 0,
+    said = -1,
+    ready = false,
+    wide = 0;
+  const paint = () => {
+    if (!wide) return;
+    const k = cv.width / W,
+      x = Math.min(t, 1);
+    c = ctx;
+    big = wide < 520 ? 1.3 : 1;
+    sharp = k;
+    c.setTransform(k, 0, 0, k, 0, 0);
+    if (ready) draw(x);
+    else {
+      c.fillStyle = '#020308';
       c.fillRect(0, 0, W, H);
-      c.strokeStyle = '#ffffff10';
-      c.lineWidth = 1;
-      c.beginPath();
-      for (let x = 0; x <= W; x += 40) {
-        c.moveTo(x, 0);
-        c.lineTo(x, H);
-      }
-      for (let y = 0; y <= H; y += 40) {
-        c.moveTo(0, y);
-        c.lineTo(W, y);
-      }
-      c.stroke();
-      draw(x);
-      // dip to dark between the last frame and the first, so the loop has no cut
-      const dark = Math.max(sm(t, 1.2, 1.25), again ? 1 - sm(t, 0, 0.035) : 0);
-      if (dark) box(0, 0, W, H, '#050d1f', null, dark);
-      const n = Math.min(caps.length - 1, Math.floor(x * caps.length));
-      if (n !== said) {
-        if (said >= 0 && !still.matches) cap.animate([{ opacity: 0 }, { opacity: 1 }], 450);
-        said = n;
-        cap.textContent = `${n + 1}. ${caps[n]}`;
-      }
-      if (to === null) sl.value = x * 1000;
-    };
-    const label = () => {
-      bt.textContent = on ? 'Pause' : 'Play';
-    };
-    const tick = now => {
-      raf = 0;
-      if (!seen) return;
-      const dt = last ? Math.min(now - last, 50) : 0,
-        was = t;
-      last = now;
-      if (to !== null) {
-        t += (to - t) * (1 - Math.exp(-dt / 70));
-        if (Math.abs(to - t) < 0.0005) {
-          t = to;
-          to = null;
-        }
-      } else {
-        v += ((on ? 1 : 0) - v) * (1 - Math.exp(-dt / 90));
-        t += (v * dt) / LEN;
-        if (loud) SFX.step(id, was, t);
-        if (t > 1.25) {
-          t = 0;
-          again = true;
-          loud = false;
-        }
-      }
-      paint();
-      if (on || to !== null || v > 0.01) raf = requestAnimationFrame(tick);
-      else v = 0;
-    };
-    const go = () => {
-      label();
-      if (seen && !raf) {
-        last = 0;
-        raf = requestAnimationFrame(tick);
-      }
-    };
-    bt.onclick = () => {
-      on = !on;
-      if (on) {
-        to = null;
-        loud = true;
-        if (t >= 1) {
-          t = 0;
-          again = false;
-        }
-      }
-      go();
-    };
-    sl.oninput = () => {
-      on = false;
-      v = 0;
-      again = false;
-      to = sl.value / 1000;
-      if (still.matches) {
+    }
+    // dip to dark between the last frame and the first, so the loop has no cut
+    const dark = Math.max(sm(t, 1.2, 1.25), again ? 1 - sm(t, 0, 0.035) : 0);
+    if (dark) {
+      c.globalAlpha = dark;
+      c.fillStyle = '#020308';
+      c.fillRect(0, 0, W, H);
+      c.globalAlpha = 1;
+    }
+    const n = Math.min(caps.length - 1, Math.floor(x * caps.length));
+    if (n !== said) {
+      if (said >= 0 && !still.matches) cap.animate([{ opacity: 0 }, { opacity: 1 }], 450);
+      said = n;
+      cap.textContent = `${n + 1}. ${caps[n]}`;
+    }
+    if (to === null) sl.value = x * 1000;
+  };
+  const label = () => {
+    bt.textContent = on ? 'Pause' : 'Play';
+  };
+  const tick = now => {
+    raf = 0;
+    if (!seen) return;
+    const dt = last && ready ? Math.min(now - last, 50) : 0,
+      was = t;
+    last = now;
+    if (to !== null) {
+      t += (to - t) * (1 - Math.exp(-dt / 70));
+      if (Math.abs(to - t) < 0.0005) {
         t = to;
         to = null;
-        paint();
-        label();
-      } else go();
-    };
-    if (still.matches) t = 1;
-    label();
-    el.at = x => {
-      t = x;
-      paint();
-    };
-    new ResizeObserver(() => {
-      const w = cv.clientWidth;
-      if (!w || w === wide) return;
-      wide = w;
-      cv.width = Math.round(w * Math.min(2, devicePixelRatio || 1));
-      cv.height = Math.round((cv.width * H) / W);
-      paint();
-    }).observe(cv);
-    new IntersectionObserver(
-      ([e]) => {
-        seen = e.isIntersecting;
-        if (seen && on) go();
-      },
-      { threshold: 0.25 },
-    ).observe(cv);
-    // every visit to a lesson starts from the beginning
-    addEventListener('hashchange', () => {
-      if (location.hash === '#' + id && on) {
+      }
+    } else {
+      v += ((on ? 1 : 0) - v) * (1 - Math.exp(-dt / 90));
+      t += (v * dt) / LEN;
+      if (loud) SFX.step(id, was, t);
+      if (t > 1.25) {
         t = 0;
-        loud = true;
+        again = true;
+        loud = false;
+      }
+    }
+    paint();
+    if (on || to !== null || v > 0.01) raf = requestAnimationFrame(tick);
+    else v = 0;
+  };
+  const go = () => {
+    label();
+    if (seen && !raf) {
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    }
+  };
+  bt.onclick = () => {
+    on = !on;
+    if (on) {
+      to = null;
+      loud = true;
+      if (t >= 1) {
+        t = 0;
         again = false;
       }
-    });
+    }
+    go();
+  };
+  sl.oninput = () => {
+    on = false;
+    v = 0;
+    again = false;
+    to = sl.value / 1000;
+    if (still.matches) {
+      t = to;
+      to = null;
+      paint();
+      label();
+    } else go();
+  };
+  if (still.matches) t = 1;
+  label();
+  el.at = x => {
+    t = x;
+    paint();
+  };
+  new ResizeObserver(() => {
+    const w = cv.clientWidth;
+    if (!w || w === wide) return;
+    wide = w;
+    cv.width = Math.round(w * Math.min(2, devicePixelRatio || 1));
+    cv.height = Math.round((cv.width * H) / W);
+    paint();
+  }).observe(cv);
+  // the pictures are fetched shortly before the animation scrolls into view
+  new IntersectionObserver(
+    ([e], me) => {
+      if (!e.isIntersecting) return;
+      me.disconnect();
+      load(needs).then(() => {
+        ready = true;
+        paint();
+      });
+    },
+    { rootMargin: '600px' },
+  ).observe(cv);
+  new IntersectionObserver(
+    ([e]) => {
+      seen = e.isIntersecting;
+      if (seen && on) go();
+    },
+    { threshold: 0.25 },
+  ).observe(cv);
+  // every visit to a lesson starts from the beginning
+  addEventListener('hashchange', () => {
+    if (location.hash === '#' + id && on) {
+      t = 0;
+      loud = true;
+      again = false;
+    }
   });
+});
 }
 </script>
 </body>

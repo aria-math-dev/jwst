@@ -24,6 +24,6 @@ SOFTWARE.
 What this licence does not cover. These keep their own terms:
 
 - site/lib/              three.js (MIT), GSAP (its own no-charge licence), fonts (SIL Open Font License)
-- site/photos/, Webb's 3D model, Earth, Moon and planet pictures: NASA and partners, credited in README.md and on the site
+- site/photos/, site/scenes/ where it shows Webb, Earth, the Moon or a real star, Webb's 3D model, Earth, Moon and planet pictures: NASA and partners, credited in README.md and on the site
 - site/voice/, site/film.mp4: voice made with ElevenLabs, under ElevenLabs' terms
 - content/papers/records-*.json   titles and abstracts belong to the papers' authors and publishers

@@ -53,6 +53,7 @@ SCRIPTS = (
     "engineering",
 )
 TANKER_SCRIPTS = ("tanker-scenes", "tanker-apart")
+ANIMATION_SCRIPTS = ("kit", "getting-there", "staying-cold", "seeing-clearly", "staying-alive", "player")
 
 # id, name, lowest, highest, step, unit. Each starts at the value in docs/results.json.
 SLIDERS = (
@@ -124,6 +125,11 @@ def chart_data(results: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def join_animations() -> str:
+    """The lesson animations, in a block of their own so their short names stay out of the other scripts."""
+    return "\n".join(["{", *(read(SRC / "js" / "animations" / f"{name}.js") for name in ANIMATION_SCRIPTS), "}"])
+
+
 def join_scripts(data: dict[str, Any]) -> str:
     """The data the scripts use, then the scripts. The two tanker files share a block of their own."""
     constants = [
@@ -183,6 +189,7 @@ def build() -> str:
                 "HAS_VOICE": (SITE / "voice" / "0.mp3").exists(),
             }
         ),
+        animations=join_animations(),
         engravings={path.stem: read(path) for path in sorted((SRC / "art").glob("*.svg"))},
         hexagon=HEXAGON,
         home=home,

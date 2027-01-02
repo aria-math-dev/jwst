@@ -193,3 +193,34 @@ def test_without_3d_graphics(play, url):
         assert not bad
     finally:
         b.close()
+
+
+def test_every_animation_has_its_pictures():
+    made = {p.relative_to(ROOT / "site/scenes").with_suffix("").as_posix() for p in ROOT.glob("site/scenes/**/*.webp")}
+    used = set()
+    for needs in re.findall(r"needs: \[(.*?)\],", PAGE, re.S):
+        used |= set(re.findall(r"'([a-z][\w-]+)'", needs))
+    assert used
+    assert used <= made, used - made
+    assert sum(name.startswith("opening/") for name in made) == 49
+    assert {name for name in made if "/" not in name} == used  # nothing is shipped that no scene uses
+
+
+def test_every_animation_draws(tab):
+    g = tab("#webb")
+    lessons = g.eval_on_selector_all(".anim", "all => all.map(a => a.dataset.a)")
+    assert len(lessons) == 15
+    # how many different colours are in the last frame: an empty or broken one has very few
+    count = """id => {
+        const from = document.querySelector(`.anim[data-a=${id}] canvas`), small = document.createElement('canvas');
+        small.width = 160; small.height = 90;
+        const x = small.getContext('2d'); x.drawImage(from, 0, 0, 160, 90);
+        const d = x.getImageData(0, 0, 160, 90).data, seen = new Set();
+        for (let i = 0; i < d.length; i += 4) seen.add((d[i] >> 4) * 256 + (d[i + 1] >> 4) * 16 + (d[i + 2] >> 4));
+        return seen.size > 60;
+    }"""
+    for name in lessons:
+        g.evaluate("id => { location.hash = id }", name)
+        g.locator(f".anim[data-a={name}]").scroll_into_view_if_needed()
+        g.wait_for_function(count, arg=name, timeout=30_000)
+    assert g.bad == []
