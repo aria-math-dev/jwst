@@ -1,2 +1,71 @@
-#shw.stage{height:auto;min-height:460px;display:flex;align-items:center;padding:56px 0 8px;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:36px 36px}#shs{width:100%;height:auto;display:block;overflow:visible}#shw.stage{overflow:hidden}#shw .vw{z-index:1}#shw.hot{background:#1f0d33}.sl{cursor:pointer}#shs .sl path:first-child{stroke:#10213d;stroke-width:2;transition:stroke .2s}#shs .sl.on path:first-child{stroke:#ffe3a0;stroke-width:6}
-.bead{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 17;animation:bead 1s linear infinite}@keyframes bead{to{stroke-dashoffset:-17.1}}@media(prefers-reduced-motion:reduce){.bead{animation:none}}#shp .chips{margin-top:4px}#shp .chips button.on{background:var(--ink);color:var(--bg)}@media(max-width:900px){#shw.stage{min-height:0;height:auto;padding-top:64px}#shs text{font-size:25px!important}}
+#shw.stage {
+  height: auto;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  padding: 56px 0 8px;
+  background-image:
+    linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+#shs {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+#shw.stage {
+  overflow: hidden;
+}
+#shw .vw {
+  z-index: 1;
+}
+#shw.hot {
+  background: #1f0d33;
+}
+.sl {
+  cursor: pointer;
+}
+#shs .sl path:first-child {
+  stroke: #10213d;
+  stroke-width: 2;
+  transition: stroke 0.2s;
+}
+#shs .sl.on path:first-child {
+  stroke: #ffe3a0;
+  stroke-width: 6;
+}
+.bead {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 17;
+  animation: bead 1s linear infinite;
+}
+@keyframes bead {
+  to {
+    stroke-dashoffset: -17.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bead {
+    animation: none;
+  }
+}
+#shp .chips {
+  margin-top: 4px;
+}
+#shp .chips button.on {
+  background: var(--ink);
+  color: var(--bg);
+}
+@media (max-width: 900px) {
+  #shw.stage {
+    min-height: 0;
+    height: auto;
+    padding-top: 64px;
+  }
+  #shs text {
+    font-size: 25px !important;
+  }
+}

@@ -1,1 +1,24 @@
-section.t{scroll-margin-top:220px}.led figure{margin:0}.led figure img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:12px;background:#0d1a33}.led figcaption{font-size:15px;line-height:1.45;color:var(--soft);margin-top:10px}.led figcaption span{color:var(--mute)}
+section.t {
+  scroll-margin-top: 220px;
+}
+.led figure {
+  margin: 0;
+}
+.led figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/11;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #0d1a33;
+}
+.led figcaption {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--soft);
+  margin-top: 10px;
+}
+.led figcaption span {
+  color: var(--mute);
+}
