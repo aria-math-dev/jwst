@@ -237,7 +237,10 @@ def test_3d_scenes_give_their_memory_back(tab):
         for page, scene in (("q3", "dock3"), ("build", "apart3"), ("q2", "ship3")):
             g.evaluate("page => { location.hash = page }", page)
             g.locator(f"#{scene}").scroll_into_view_if_needed()
-            g.locator(f"#{scene} .cue", has_text="Drag to turn").wait_for(timeout=90_000)
+            try:
+                g.locator(f"#{scene} .cue", has_text="Drag to turn").wait_for(timeout=90_000)
+            except sync_api.TimeoutError:
+                pytest.fail(f"{scene} says: {g.locator(f'#{scene} .cue').inner_text()}; {g.bad}")
             assert g.locator(".stage canvas").count() == 1
         if devtools:
             devtools.send("HeapProfiler.collectGarbage")
