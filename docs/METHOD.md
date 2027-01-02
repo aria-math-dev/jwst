@@ -2,7 +2,7 @@
 
 This is a student feasibility model. It compares ideas and shows what matters. It is not a flight dynamics, finite-element, thermal or gas-flow analysis, and NASA has not reviewed it.
 
-Inputs: [PARAMETERS.md](PARAMETERS.md). Risks: [RISKS.md](RISKS.md). Checks: [VALIDATION.md](VALIDATION.md). Strict review: [REVIEW.md](REVIEW.md).
+Inputs: [PARAMETERS.md](PARAMETERS.md). Risks: [RISKS.md](RISKS.md). Checks: [VALIDATION.md](VALIDATION.md).
 
 ## 1. Propellant: `webbmodel/fuel.py`
 

@@ -52,7 +52,6 @@ It covers propellant, the L2 halo orbit, station-keeping, rendezvous, pointing, 
 | [docs/VALIDATION.md](docs/VALIDATION.md) | Checks against JPL, NASA papers and conservation laws |
 | [docs/PARAMETERS.md](docs/PARAMETERS.md) | Every input with unit, range, source and reason |
 | [docs/RISKS.md](docs/RISKS.md) | The risk register |
-| [docs/REVIEW.md](docs/REVIEW.md) | A strict rating of the project, and what comes next |
 
 ## Tests
 
