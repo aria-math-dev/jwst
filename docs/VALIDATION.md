@@ -15,7 +15,7 @@ Run `python3 -m pytest --cov` for the physics and `python3 -m pytest tests/brows
 | The real Webb after 7, 14, 21 and 28 days | NASA's track, from 1 March 2023 | 3, 13, 29, 56 km off | Without the Moon: 52,392 km after 28 days |
 | Yearly upkeep, a burn every 42 days | 1.4 m/s, read from NASA's track for late 2023 | 1.1 to 2.1 m/s, middle 1.5 | Inside the range |
 | Yearly upkeep, a burn every 21 days | about 0.8 m/s in early 2022 (AAS 22-611) | 0.7 to 1.2 m/s, middle 1.0 | Inside the range |
-| Closest burn direction to the anti-Sun line | 37 degrees, from Petersen 2019 | 38, 47, 36 degrees for the real burns | 1 degree |
+| Closest burn direction to the anti-Sun line | 37 degrees, from Petersen 2019 | 38, 47 and 37 degrees for the real burns | 1 degree |
 | Sunlit area of the shield | 161 m² (flight dynamics papers) | 163 m² from 218,000 W | 1% |
 | Satellites still working after 1.98 years | 0.964 (Castet and Saleh 2010) | 0.962 | 0.002 |
 | Sobol shares of the Ishigami function | 0.314, 0.442, 0 | within 0.03 | |

@@ -13,7 +13,7 @@ from pathlib import Path
 import erfa
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.optimize import brentq, least_squares
+from scipy.optimize import brentq
 
 from . import orbit
 from .params import positive, v
@@ -172,18 +172,23 @@ def burns() -> list[dict]:
         if w["miss_km"] < 50:
             continue
         i = int(np.flatnonzero(a[:, 0] == w["jd"])[0])
-        sky = Sky(w["jd"], 7)
-
-        def miss(x, i=i, sky=sky):
-            s = fly(a[i, 1:], 0, x[0] * DAY, sky, full).y[:, -1]
-            s[3:] += x[1:] * 1e-5
-            return (fly(s, x[0] * DAY, 7 * DAY, sky, full).y[:, -1] - a[i + 1, 1:]) * scale
-        z = least_squares(miss, [1.0, 15, 0, 0], bounds=([0.05, -80, -80, -80], [6.9, 80, 80, 80]), x_scale=[1, 10, 10, 10])
-        away = -sky.at(z.x[0] * DAY)[0]
-        size = float(np.linalg.norm(z.x[1:]))
-        when = datetime(2000, 1, 1, 12, tzinfo=UTC) + timedelta(days=w["jd"] + float(z.x[0]) - 2451545.0)
-        out.append({"day": f"{when.day} {when:%B %Y}", "cms": size, "from_away_deg": float(np.degrees(np.arccos(z.x[1:] @ away / size / np.linalg.norm(away)))),
-                    "left": float(np.sqrt(2 * z.cost))})
+        sky, end = Sky(w["jd"], 7), 7 * DAY
+        sol = fly(a[i, 1:], 0, end, sky, full, growth=True).y[:, -1]
+        miss, whole = (a[i + 1, 1:] - sol[:6]) * scale, sol[6:42].reshape(6, 6)
+        best: tuple = (np.inf,)
+        for day in np.arange(0.1, 7, 0.1):                # try each time of burn, and solve for its size and direction
+            part = fly(a[i, 1:], 0, day * DAY, sky, full, growth=True).y[:, -1]
+            kick = (whole @ np.linalg.inv(part[6:42].reshape(6, 6))[:, 3:]) * scale[:, None]
+            dv = np.linalg.lstsq(kick, miss, rcond=None)[0]
+            left = float(np.linalg.norm(kick @ dv - miss))
+            if left < best[0]:
+                best = (left, day, dv)
+        _, day, dv = best
+        away = -sky.at(day * DAY)[0]
+        size = float(np.linalg.norm(dv))
+        when = datetime(2000, 1, 1, 12, tzinfo=UTC) + timedelta(days=w["jd"] + float(day) - 2451545.0)
+        out.append({"day": f"{when.day} {when:%B %Y}", "cms": size * 1e5,
+                    "from_away_deg": float(np.degrees(np.arccos(dv @ away / size / np.linalg.norm(away))))})
     return out
 
 

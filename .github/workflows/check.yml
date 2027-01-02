@@ -17,7 +17,11 @@ jobs:
       - run: ruff check .
       - run: mypy
       - name: Physics tests, with at least 90% coverage
-        run: python -m pytest --cov
+        run: |
+          python -m pytest --cov > out.txt && tail -5 out.txt && exit 0
+          cat out.txt
+          grep -E "^(E  |FAILED|ERROR)|^ERROR +webbmodel" out.txt | cut -c1-400 | head -9 | sed "s/^/::error::/"
+          exit 1
       - name: A fresh run must give the saved results
         run: python -m webbmodel --check
       - run: python fuel.py

@@ -40,8 +40,8 @@ This simple orbit is used for the check against JPL's database and for the two s
 - **Long flight:** starts at NASA's position on 20 December 2023 and runs for 3.6 years. Every 42 days a push sets the outward speed to zero about four crossings of the Sun-Earth line later, as Petersen 2019 describes. After the first, the pushes stay under 0.3 cm/s.
 - **What the track says:** we fly from each week to the next and compare.
   - 23 weeks miss by 1 to 12 km. From these we get the sunlight strength (91% of a shield square to the Sun, varying by 6%) and the leftover pushes (0.7 cm/s a week on each axis).
-  - 3 weeks miss by 84 to 128 km. Those are Webb's own burns, 42 days apart: 15, 23 and 22 cm/s. That is about 1.4 m/s a year.
-- **Burn limits:** Webb must keep its mirrors in the shade, so a burn can point only 37 to 90 degrees from straight away from the Sun. The 37 comes from the Sun pitch limit of 53 degrees in Petersen 2019. The three burns in the track point 36, 38 and 47 degrees away. The tanker sits on the Sun side, so we let it push straight away from the Sun too.
+  - 3 weeks miss by 84 to 128 km. Those are Webb's own burns, on 20 September, 1 November and 13 December 2023: 15, 23 and 20 cm/s. That is about 1.4 m/s a year.
+- **Burn limits:** Webb must keep its mirrors in the shade, so a burn can point only 37 to 90 degrees from straight away from the Sun. The 37 comes from the Sun pitch limit of 53 degrees in Petersen 2019. The three burns in the track point 37, 38 and 47 degrees away. The tanker sits on the Sun side, so we let it push straight away from the Sun too.
 - **Holding the orbit:** every 42 days, one burn removes the part of the error that would grow most over the next 168 days, in the best allowed direction. Errors are followed linearly.
 - **Effect of a heavier craft:** tracking errors do not depend on mass. Real pushes shrink as 1/m. Independent errors add as squares:
 
