@@ -1,10 +1,11 @@
 """How heavy is the refuelling tanker now that it has a second arm, tools, reels and meters?
 Run it:  python3 tanker.py     Needs numpy. Every range below is an assumption: change it and run again."""
-import math
 import numpy as np
 
-G, WEBB, UPKEEP, UNLOAD = 9.80665, 6050, 2.5, 0.14   # same values as fuel.py
-ISP_WEBB, ISP_TANKER = 288.5, 295
+from webbmodel.fuel import refill, steer
+from webbmodel.params import v
+
+G = v("g0")
 N = 200_000
 rng = np.random.default_rng(7)
 
@@ -45,14 +46,6 @@ def launch(dry):
     return own, spare, arriving + own
 
 
-def steer(years, tanker, webb=WEBB, i=ISP_TANKER):
-    return (webb + tanker) * (1 - math.exp(-UPKEEP * years / (i * G))) + UNLOAD * years
-
-
-def refill(years):
-    return WEBB * (1 - math.exp(-UPKEEP * years / (ISP_WEBB * G))) + UNLOAD * years
-
-
 def show(name, x):
     lo, mid, hi = np.percentile(x, [10, 50, 90])
     print(f"{name:38s}{lo:7.0f}{mid:7.0f}{hi:7.0f}")
@@ -67,12 +60,7 @@ if __name__ == "__main__":
         print(label); show("  without fuel", dry); show("  burns itself", own); show("  spare and stuck", spare); show("  at launch", total)
         print(f"  lighter than Euclid's 1,988 kg in {100 * np.mean(total < 1988):.0f}% of runs")
     # what stays attached to Webb: the empty tanker, what is left over, and half the steering fuel on average
-    print(f"steering mass {np.median(dry) + np.median(spare) + steer(15, 1660) / 2:.0f} kg, fuel.py uses 1660")
+    print(f"steering mass {np.median(dry) + np.median(spare) + steer(15, 1660) / 2:.0f} kg, webbmodel uses {v('tanker_mass'):.0f}")
     for m in (1450, 1450 + round(float(np.median(added)), -1)):
         for y in (15, 20):
             print(f"tanker {m:.0f} kg, {y} years: refill {refill(y):.0f}, steer {steer(y, m):.0f} kg, {100 * (steer(y, m) / refill(y) - 1):.0f}% more")
-    dry = old_dry + added
-    it = rng.uniform(285, 305, N); iw = rng.uniform(280, 297, N)
-    for label, d in (("first", old_dry + 77), ("new", dry + 77)):  # 77 kg = left over + half the steering fuel
-        a = (WEBB + d) * (1 - np.exp(-37.5 / (it * G))) + 2.1; b = WEBB * (1 - np.exp(-37.5 / (iw * G))) + 2.1
-        show(f"steering penalty %, {label}", 100 * (a / b - 1))

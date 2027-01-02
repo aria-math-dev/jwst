@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["webbmodel"]
+
+[tool.coverage.report]
+fail_under = 90
+
+[tool.ruff]
+line-length = 320
+include = ["webbmodel/**/*.py", "tests/**/*.py", "fuel.py", "tanker.py"]
+
+[tool.mypy]
+files = ["webbmodel"]
+ignore_missing_imports = true
