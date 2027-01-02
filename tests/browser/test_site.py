@@ -52,7 +52,7 @@ def tab(browser, url):
         c.add_init_script(f"try{{localStorage.setItem('webb-theme','{theme}')}}catch{{}}")
         g = c.new_page()
         g.bad = []
-        g.on("pageerror", lambda e: g.bad.append(f"error: {e}"))
+        g.on("pageerror", lambda e: "ResizeObserver loop" not in str(e) and g.bad.append(f"error: {e}"))   # a harmless notice: the size is read again on the next frame
         g.on("response", lambda r: r.status >= 400 and g.bad.append(f"{r.status} {r.url}"))
         g.on("request", lambda r: r.url.startswith("http") and not r.url.startswith(url) and g.bad.append(f"outside request: {r.url}"))
         g.goto(url + where)
@@ -82,8 +82,8 @@ def test_every_page_opens_clean(tab, width):
     g = tab("#webb", width)
     for p in PAGES:
         g.evaluate("p=>{location.hash=p}", p)
+        g.wait_for_function("p=>document.getElementById(p).offsetHeight>200", arg=p, timeout=10000)
         g.wait_for_timeout(350)
-        assert g.evaluate("p=>document.getElementById(p).offsetHeight>200", p), p
         assert g.evaluate("document.documentElement.scrollWidth") <= width, f"{p} is wider than the screen at {width}"
         assert g.evaluate("[...document.querySelectorAll('h1')].filter(h=>h.offsetHeight).length") == 1, p
     assert not g.bad

@@ -106,7 +106,7 @@ const N=STEPS.length;
 
 const EMBED=window.name==='webb-embed';
 const stage=$('stage');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch{fail('3D graphics are off in this browser','Turn on hardware acceleration in the browser’s settings, or open this page on another device.');await new Promise(()=>{})}   // no 3D here: show the note and stop quietly
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;

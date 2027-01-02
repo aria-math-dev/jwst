@@ -26,4 +26,4 @@ $('m_reset').onclick=()=>{S.querySelectorAll('.msl input').forEach(i=>i.value=i.
 const A=$('c_first'),B=$('c_second'),cmp=()=>{const on=[A.value,B.value];S.querySelectorAll('#tt [data-o]').forEach(c=>c.hidden=!on.includes(c.dataset.o))};
 for(const[a,b]of[[A,B],[B,A]])a.onchange=()=>{if(a.value===b.value)b.value=[...b.options].find(o=>o.value!==a.value).value;cmp()};cmp();
 $('kf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('kf').querySelectorAll('button').forEach(q=>{q.classList.toggle('on',q===b);q.setAttribute('aria-pressed',q===b)});S.querySelectorAll('#pt tbody tr').forEach(r=>r.hidden=!!b.dataset.f&&r.dataset.k!==b.dataset.f)};
-new ResizeObserver(draw).observe(S);addEventListener('hashchange',()=>requestAnimationFrame(draw));draw()}
+let wide=0;new ResizeObserver(()=>{const w=S.clientWidth;if(w!==wide){wide=w;requestAnimationFrame(draw)}}).observe(S);addEventListener('hashchange',()=>requestAnimationFrame(draw));draw()}
