@@ -1,9 +1,8 @@
 """Reads the text files in content/."""
 
+import tomllib
 from pathlib import Path
 from typing import Any
-
-import tomllib
 
 
 def read_toml(path: Path) -> dict[str, Any]:
