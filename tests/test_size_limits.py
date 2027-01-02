@@ -14,9 +14,10 @@ def packed(*names: str) -> float:
     """Size in kB as it travels: text is gzipped, pictures and fonts are not (Vercel's brotli is a little smaller)."""
     plain = {".webp", ".woff2", ".mp4", ".mp3"}
     files = [(SITE / name).read_bytes() for name in names]
-    return sum(
-        len(b) if Path(n).suffix in plain else len(gzip.compress(b, 9)) for n, b in zip(names, files, strict=True)
-    ) / 1000
+    return (
+        sum(len(b) if Path(n).suffix in plain else len(gzip.compress(b, 9)) for n, b in zip(names, files, strict=True))
+        / 1000
+    )
 
 
 LIMITS = {
