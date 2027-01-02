@@ -250,3 +250,16 @@ def test_3d_scenes_give_their_memory_back(tab):
             used.append(devtools.send("Runtime.getHeapUsage")["usedSize"] / 1e6)
     assert not used or used[2] < used[0] * 1.1 + 2, f"memory in MB after each round: {used}"
     assert not g.bad
+
+
+def test_a_page_that_fails_to_load_can_be_tried_again(tab):
+    g = tab("")
+    g.route("**/parts/**", lambda r: r.abort())
+    g.evaluate("location.hash = 'mirror'")
+    again = g.get_by_role("button", name="Try again")
+    again.wait_for()
+    assert "could not be loaded" in g.locator("#wait").inner_text()
+    g.unroute("**/parts/**")
+    again.click()
+    g.locator("#mirror h2").first.wait_for()
+    assert g.locator("#wait").is_hidden()

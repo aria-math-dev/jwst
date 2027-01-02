@@ -306,3 +306,7 @@ main:focus {
   background: var(--red);
   width: 0;
 }
+/* shown while a page is being fetched, or when it could not be */
+#wait {
+  padding-block: 48px;
+}
