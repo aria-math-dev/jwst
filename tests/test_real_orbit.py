@@ -70,7 +70,10 @@ def test_gradient_against_finite_differences(sky):
     s, h = r.track()[21, 1:], 10.0
     for push in (r.push_at_1au(6050), 1e4 * r.push_at_1au(6050)):  # the second makes sunlight big enough to see
         num = np.array(
-            [(r.rates(0, s + h * e, sky, push) - r.rates(0, s - h * e, sky, push))[3:] / (2 * h) for e in np.eye(6)[:3]]
+            [
+                np.subtract(r.rates(0, s + h * e, sky, push), r.rates(0, s - h * e, sky, push))[3:] / (2 * h)
+                for e in np.eye(6)[:3]
+            ]
         ).T
         assert np.allclose(num, r._pull(s[:3], sky, 0, push), rtol=1e-4, atol=1e-18)
 

@@ -30,7 +30,7 @@ jobs:
       - run: python tanker.py
       - run: python src/build.py
       - name: The built page must match the source
-        run: git diff --exit-code site/index.html
+        run: git diff --exit-code site/index.html site/parts
   browser:
     runs-on: ubuntu-latest
     strategy:
@@ -51,16 +51,39 @@ jobs:
           cat out.txt
           grep -E "^(E  |FAILED)" out.txt | cut -c1-400 | head -9 | sed "s/^/::error::/"
           exit 1
+  speed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --silent --prefix .lhci @lhci/cli@0.18.0
+      - name: Lighthouse scores must stay high
+        run: |
+          failed=0
+          for size in phone desktop; do
+            .lhci/node_modules/.bin/lhci autorun --config=.github/lighthouse/$size.json || failed=1
+            jq -r '.[] | select(.isRepresentativeRun) | "'$size' \(.url) \(.summary)"' .lighthouseci/$size/manifest.json |
+              sed "s/^/::notice::/"
+          done
+          exit $failed
   live:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: [model, browser]
+    needs: [model, browser, speed]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: The live site must be this version
         run: |
           for i in $(seq 20); do
-            curl -fsS "https://webb-refuelled.vercel.app/?v=$GITHUB_SHA" -o live.html && cmp live.html site/index.html && exit 0
+            curl -fsS "https://webb-refuelled.vercel.app/?v=$GITHUB_SHA" -o live.html && cmp live.html site/index.html && break
+            [ $i = 20 ] && exit 1
             sleep 15
           done
-          exit 1
+          for name in lessons refuelling engineering papers; do
+            address=$(grep -oE "parts/$name\.js\?v=[0-9a-f]+" site/index.html | head -1)
+            curl -fsS "https://webb-refuelled.vercel.app/$address" -D head.txt -o part.js
+            cmp part.js "site/parts/$name.js"
+            grep -iq "cache-control:.*immutable" head.txt || { cat head.txt; exit 1; }
+          done

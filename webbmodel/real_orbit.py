@@ -6,8 +6,10 @@ Where the bodies are comes from the ERFA library (IAU models), good to about 20 
 
 from __future__ import annotations
 
+import math
+from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from itertools import pairwise
 from pathlib import Path
 
@@ -20,7 +22,8 @@ from . import orbit
 from .params import positive, v
 
 AU, DAY = v("au"), 86400.0
-GM = np.array([v("gm_sun"), v("gm_moon"), v("gm_venus"), v("gm_jupiter")])
+GM_EARTH = v("gm_earth")
+GM = (v("gm_sun"), v("gm_moon"), v("gm_venus"), v("gm_jupiter"))
 TILT = np.radians(84381.406 / 3600)  # ecliptic to equator, J2000
 TO_EQUATOR = np.array([[1, 0, 0], [0, np.cos(TILT), -np.sin(TILT)], [0, np.sin(TILT), np.cos(TILT)]])
 TRACK = Path(__file__).parent / "data" / "webb_track.csv"
@@ -52,15 +55,23 @@ class Sky:
         a, b, da, db = x[:-1], x[1:], dx[:-1], dx[1:]
         self.c = np.stack([a, da, 3 * (b - a) - 2 * da - db, 2 * (a - b) + da + db], axis=1)  # cubic on each step
 
-    def at(self, t: float) -> np.ndarray:
-        """4 x 3 table of places in km."""
+    @cached_property
+    def _steps(self) -> list[list[tuple[float, ...]]]:
+        """The same curves as plain numbers. Asked for about a million times, and for 12 numbers numpy is slower."""
+        return [list(zip(*c, strict=True)) for c in self.c.tolist()]
+
+    def places(self, t: float, count: int = 4) -> list[float]:
+        """x, y, z in km of the first `count` bodies, in one list."""
         u = (t - self.t0) / self.h
         i = int(u)
         if not 0 <= i < len(self.c):
             raise ValueError("outside the dates this Sky was built for")
         u -= i
-        c = self.c[i]
-        return (c[0] + u * (c[1] + u * (c[2] + u * c[3]))).reshape(4, 3)
+        return [a + u * (b + u * (c + u * d)) for a, b, c, d in self._steps[i][: 3 * count]]
+
+    def at(self, t: float) -> np.ndarray:
+        """4 x 3 table of places in km."""
+        return np.array(self.places(t)).reshape(4, 3)
 
 
 def push_at_1au(mass: float) -> float:
@@ -69,25 +80,42 @@ def push_at_1au(mass: float) -> float:
     return v("sun_flux") / v("light") * v("srp_area") * v("srp_cr") / mass / 1000
 
 
-def rates(t, s, sky: Sky, push: float):
-    r, bodies = s[:3], sky.at(t)
-    d = bodies - r
-    a = -v("gm_earth") * r / (r @ r) ** 1.5
-    a = a + GM @ (
-        d / (np.einsum("ij,ij->i", d, d) ** 1.5)[:, None]
-        - bodies / (np.einsum("ij,ij->i", bodies, bodies) ** 1.5)[:, None]
-    )
-    a = a - push * AU**2 * d[0] / (d[0] @ d[0]) ** 1.5
-    return np.concatenate([s[3:6], a])
+def rates(t: float, s: Sequence[float], sky: Sky, push: float) -> list[float]:
+    """Speed and acceleration. Written out in plain numbers because the integrator calls it about a million times."""
+    x, y, z, vx, vy, vz = map(float, s)
+    k = -GM_EARTH / (x * x + y * y + z * z) ** 1.5
+    ax, ay, az = k * x, k * y, k * z
+    at = iter(sky.places(t))
+    light = push * AU**2  # sunlight pushes away from the Sun, the first body
+    for gm, bx, by, bz in zip(GM, at, at, at, strict=True):
+        dx, dy, dz = bx - x, by - y, bz - z
+        near = (gm - light) / (dx * dx + dy * dy + dz * dz) ** 1.5
+        far = gm / (bx * bx + by * by + bz * bz) ** 1.5  # the same body also pulls the Earth
+        ax += near * dx - far * bx
+        ay += near * dy - far * by
+        az += near * dz - far * bz
+        light = 0.0
+    return [vx, vy, vz, ax, ay, az]
 
 
-def _pull(r, sky, t, push):
+def _pull(r: Sequence[float], sky: Sky, t: float, push: float) -> np.ndarray:
     """3 x 3 gradient of the acceleration."""
-    d = np.vstack([-r, sky.at(t) - r])
-    gm = np.concatenate([[v("gm_earth")], GM])
-    gm[1] -= push * AU**2  # sunlight acts like a slightly weaker Sun
-    n = np.sqrt(np.einsum("ij,ij->i", d, d))
-    return np.einsum("i,ij,ik->jk", 3 * gm / n**5, d, d) - np.eye(3) * np.sum(gm / n**3)
+    x, y, z = map(float, r)
+    at = iter([0.0, 0.0, 0.0, *sky.places(t)])
+    gms = (GM_EARTH, GM[0] - push * AU**2, *GM[1:])  # sunlight acts like a slightly weaker Sun
+    xx = xy = xz = yy = yz = zz = 0.0
+    for gm, bx, by, bz in zip(gms, at, at, at, strict=True):
+        dx, dy, dz = bx - x, by - y, bz - z
+        n2 = dx * dx + dy * dy + dz * dz
+        one = gm / n2**1.5
+        k = 3 * one / n2
+        xx += k * dx * dx - one
+        yy += k * dy * dy - one
+        zz += k * dz * dz - one
+        xy += k * dx * dy
+        xz += k * dx * dz
+        yz += k * dy * dz
+    return np.array([[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]])
 
 
 def _with_growth(t, w, sky, push):
@@ -99,8 +127,9 @@ def _with_growth(t, w, sky, push):
     return np.concatenate([rates(t, w[:6], sky, push), m[3:].ravel(), (g @ m[:3]).ravel(), p[3:], g @ p[:3] + unit])
 
 
-def fly(s, t0: float, t1: float, sky: Sky, push: float, growth: bool = False, events=None):
-    """From time t0 to t1 in seconds. With growth, also the 6 x 6 error matrix and the effect of a sunlight push."""
+def fly(s, t0: float, t1: float, sky: Sky, push: float, growth: bool = False, events=None, at=None):
+    """From time t0 to t1 in seconds. With growth, also the 6 x 6 error matrix and the effect of a sunlight push.
+    Gives the state at each time in `at`, or at each step taken."""
     w = np.concatenate([s, np.eye(6).ravel(), np.zeros(6)]) if growth else np.asarray(s, float)
     sol = solve_ivp(
         _with_growth if growth else rates,
@@ -111,20 +140,33 @@ def fly(s, t0: float, t1: float, sky: Sky, push: float, growth: bool = False, ev
         rtol=1e-10,
         atol=1e-6,
         events=events,
+        t_eval=at,
     )
     if not sol.success:
         raise RuntimeError(sol.message)
     return sol
 
 
+def _outwards(t: float, sky: Sky) -> tuple[float, float, float]:
+    x, y, z = sky.places(t, 1)
+    n = -math.sqrt(x * x + y * y + z * z)
+    return x / n, y / n, z / n
+
+
+def _sideways(t: float, sky: Sky) -> tuple[float, float, float]:
+    """Square to the Sun-Earth line, in the plane the Earth moves in."""
+    (x, y, z), (ax, ay, az), (bx, by, bz) = _outwards(t, sky), sky.places(t - 600, 1), sky.places(t + 600, 1)
+    u, v, w = ax - bx, ay - by, az - bz  # against the Sun's movement, as x points away from the Sun
+    px, py, pz = y * w - z * v, z * u - x * w, x * v - y * u  # up
+    qx, qy, qz = py * z - pz * y, pz * x - px * z, px * y - py * x
+    n = math.sqrt(qx * qx + qy * qy + qz * qz)
+    return qx / n, qy / n, qz / n
+
+
 def turning(s, t: float, sky: Sky) -> np.ndarray:
     """Axes that turn with the Sun-Earth line: outwards from the Sun, sideways, up."""
-    sun = sky.at(t)[0]
-    dv = (sky.at(t + 600)[0] - sky.at(t - 600)[0]) / 1200
-    x = -sun / np.linalg.norm(sun)
-    z = np.cross(sun, dv)
-    z /= np.linalg.norm(z)
-    return np.array([x, np.cross(z, x), z])
+    x, y = np.array(_outwards(t, sky)), np.array(_sideways(t, sky))
+    return np.array([x, y, np.cross(x, y)])
 
 
 # ---------- against the real Webb ----------
@@ -160,12 +202,12 @@ def weeks(mass: float | None = None) -> list[dict]:
         if q[0] - p[0] != 7:
             continue
         sky, end = Sky(p[0], 7), 7 * DAY
-        sol = fly(p[1:], 0, end, sky, 0.95 * full, growth=True).y[:, -1]
+        days = np.arange(0.5, 7, 0.5)
+        *parts, sol = fly(p[1:], 0, end, sky, 0.95 * full, growth=True, at=[*days * DAY, end]).y.T
         miss, whole, sun = q[1:] - sol[:6], sol[6:42].reshape(6, 6), sol[42:] * full
         plain = float(sun * scale @ (miss * scale) / (sun * scale @ (sun * scale)))
         best: tuple = (np.inf,)
-        for day in np.arange(0.5, 7, 0.5):
-            part = fly(p[1:], 0, day * DAY, sky, 0.95 * full, growth=True).y[:, -1]
+        for day, part in zip(days, parts, strict=True):
             kick = whole @ np.linalg.inv(part[6:42].reshape(6, 6))[:, 3:]
             m = np.column_stack([sun, kick]) * scale[:, None]
             x = np.linalg.lstsq(m, miss * scale, rcond=None)[0]
@@ -199,11 +241,11 @@ def burns() -> list[dict]:
             continue
         i = int(np.flatnonzero(a[:, 0] == w["jd"])[0])
         sky, end = Sky(w["jd"], 7), 7 * DAY
-        sol = fly(a[i, 1:], 0, end, sky, full, growth=True).y[:, -1]
+        days = np.arange(0.1, 7, 0.1)  # try each time of burn, and solve for its size and direction
+        *parts, sol = fly(a[i, 1:], 0, end, sky, full, growth=True, at=[*days * DAY, end]).y.T
         miss, whole = (a[i + 1, 1:] - sol[:6]) * scale, sol[6:42].reshape(6, 6)
         best: tuple = (np.inf,)
-        for day in np.arange(0.1, 7, 0.1):  # try each time of burn, and solve for its size and direction
-            part = fly(a[i, 1:], 0, day * DAY, sky, full, growth=True).y[:, -1]
+        for day, part in zip(days, parts, strict=True):
             kick = (whole @ np.linalg.inv(part[6:42].reshape(6, 6))[:, 3:]) * scale[:, None]
             dv = np.linalg.lstsq(kick, miss, rcond=None)[0]
             left = float(np.linalg.norm(kick @ dv - miss))
@@ -256,11 +298,11 @@ def _later(s, t, sky, push, after_days=270.0) -> float:
     A path that falls towards Earth gives -1, and one that drifts away gives +1."""
 
     def out(tt, w, *_):
-        x = turning(w, tt, sky)[0] @ w[:3]
+        x = math.sumprod(_outwards(tt, sky), w[:3].tolist())
         return (x - NEAR) * (FAR - x)
 
     def side(tt, w, *_):
-        return turning(w, tt, sky)[1] @ w[:3]
+        return math.sumprod(_sideways(tt, sky), w[:3].tolist())
 
     for stop in (out, side):
         setattr(stop, "terminal", True)  # noqa: B010  (how scipy is told to stop here)

@@ -59,7 +59,7 @@ It covers propellant, the L2 halo orbit, station-keeping, rendezvous, pointing, 
 
 ```bash
 pip install -r requirements-dev.txt
-python3 -m pytest --cov                                   # physics, about a minute
+python3 -m pytest --cov                                   # physics, about half a minute
 npm install --prefix .axe axe-core@4.14.1                 # once, for the accessibility check
 python3 -m playwright install chromium firefox webkit     # once
 python3 -m pytest tests/browser                           # the real site in a real browser, about 4 minutes

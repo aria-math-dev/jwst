@@ -20,7 +20,7 @@ def test_javascript_agrees_with_python():
     years = np.random.default_rng(5).uniform(1, 20, n)
     cases = [{"x": {k: float(x[k][i]) for k in x}, "y": float(years[i])} for i in range(n)]
     code = (
-        (ROOT / "src/js/model.js").read_text()
+        (ROOT / "src/js/engineering/model.js").read_text()
         + """
     const d=JSON.parse(require('fs').readFileSync(0,'utf8'));
     console.log(JSON.stringify(d.cases.map(c=>MODEL.steer(c.x,d.g,c.y))))"""

@@ -216,7 +216,9 @@ def build() -> dict[str, str]:
         "engineering": {"RESULTS": chart_data(results)},
         "papers": {"GLOSSARY": library["glossary"]},
     }
-    files, part_of, part_files = {}, {}, {}
+    files: dict[str, str] = {}
+    part_of: dict[str, str] = {}
+    part_files: dict[str, str] = {}
     for name in PARTS:
         html = env.get_template(f"parts/{name}.html").render()
         part_of |= dict.fromkeys(re.findall(r'<section id="([\w-]+)" class="t', html), name)
