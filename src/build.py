@@ -1,11 +1,15 @@
-"""Build the website: content/ and docs/results.json go in, site/index.html comes out.
+"""Build the website: content/ and docs/results.json go in, site/index.html and site/parts/ come out.
 
 Run: python3 src/build.py
 """
 
+import hashlib
 import json
+import re
+import subprocess
+import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
@@ -38,22 +42,27 @@ STYLES = (
     "animations",
 )
 
-# The order matters: the scripts share one scope, and each uses what came before it.
-SCRIPTS = (
-    "basics",
-    "topics",
-    "sound",
-    "papers",
-    "demos",
-    "logo-mirror",
-    "space",
-    "unfold",
-    "sim",
-    "model",
-    "engineering",
-)
-TANKER_SCRIPTS = ("tanker-scenes", "tanker-apart")
-ANIMATION_SCRIPTS = ("kit", "getting-there", "staying-cold", "seeing-clearly", "staying-alive", "player")
+# The order matters: each script uses what came before it. CORE comes with the first page.
+CORE = ("basics", "sound", "progress", "pages", "photon", "start")
+# The other pages come in four files in site/parts/, fetched when needed: each holds its pages and their scripts.
+# Scripts named together share a block of their own, so their short names do not meet the others.
+PARTS: dict[str, tuple[str | tuple[str, ...], ...]] = {
+    "lessons": (
+        "lessons/first-diagrams",
+        "lessons/demos",
+        "lessons/alignment",
+        "lessons/sim",
+        tuple(
+            f"animations/{name}"
+            for name in ("kit", "getting-there", "staying-cold", "seeing-clearly", "staying-alive", "player")
+        ),
+    ),
+    "refuelling": ("refuelling/sums", "refuelling/space", ("refuelling/tanker-scenes", "refuelling/tanker-apart")),
+    "engineering": ("engineering/model", "engineering/charts"),
+    "papers": ("papers/papers",),
+}
+# The first two are asked for before anything else: the headline and the text of the first screen.
+FONTS = ("instrument-serif-latin-400-normal", "instrument-sans-latin-400-normal")
 
 # id, name, lowest, highest, step, unit. Each starts at the value in docs/results.json.
 SLIDERS = (
@@ -125,23 +134,36 @@ def chart_data(results: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def join_animations() -> str:
-    """The lesson animations, in a block of their own so their short names stay out of the other scripts."""
-    return "\n".join(["{", *(read(SRC / "js" / "animations" / f"{name}.js") for name in ANIMATION_SCRIPTS), "}"])
+def minify(code: str, kind: Literal["js", "css"]) -> str:
+    """Shorter, same behaviour. Names at the top of a script stay, because the parts use the names in CORE."""
+    command = [sys.executable, "-m", "esbuild_bin", "--minify", f"--loader={kind}", "--charset=utf8"]
+    return subprocess.run(command, input=code, capture_output=True, text=True, check=True).stdout.strip()
 
 
-def join_scripts(data: dict[str, Any]) -> str:
-    """The data the scripts use, then the scripts. The two tanker files share a block of their own."""
-    constants = [
+def constants(data: dict[str, Any]) -> str:
+    return "\n".join(
         f"const {name} = {json.dumps(value, ensure_ascii=False, separators=(',', ':'))};"
         for name, value in data.items()
-    ]
-    shared = [read(SRC / "js" / f"{name}.js") for name in SCRIPTS]
-    tanker = [read(SRC / "js" / f"{name}.js") for name in TANKER_SCRIPTS]
-    return "\n".join([*constants, *shared, "{", *tanker, "}", read(SRC / "js" / "start.js")])
+    )
 
 
-def build() -> str:
+def join_scripts(names: tuple[str | tuple[str, ...], ...]) -> str:
+    pieces = []
+    for name in names:
+        together = [name] if isinstance(name, str) else name
+        code = "\n".join(read(SRC / "js" / f"{one}.js") for one in together)
+        pieces.append(code if isinstance(name, str) else f"{{\n{code}\n}}")
+    return "\n".join(pieces)
+
+
+def join_part(name: str, html: str, data: dict[str, Any]) -> str:
+    """One file with pages and their scripts. A plain script, so it also works from a folder with no server."""
+    script = f"{constants(data)}\n{join_scripts(PARTS[name])}"
+    return minify(f"openPart({json.dumps(html, ensure_ascii=False)}, () => {{\n{script}\n}});", "js")
+
+
+def build() -> dict[str, str]:
+    """Every file the build makes, by its path in site/."""
     lessons = load_lessons()
     home = read_toml(CONTENT / "home.toml")
     plan_pages = read_toml(CONTENT / "refuelling.toml")["pages"]
@@ -168,39 +190,59 @@ def build() -> str:
         "num": number,
         "plain": plain_number,
         "round_to": round_to,
-        "js": lambda name: read(SRC / "js" / f"{name}.js"),
+        "js": lambda name: minify(read(SRC / "js" / f"{name}.js"), "js"),
         "papers_behind": lambda topic: behind.render(total=library["total"], **papers.behind(library, topic)),
         "panels": lay_out_panels(topics),
         "tanker": tanker,
         "glossary": library["glossary"],
         "results": results,
     }
-    return env.get_template("page.html").render(
+    env.globals |= {
+        "chapters": [
+            chapter | {"lessons": [lessons[name] for name in chapter["lessons"]]} for chapter in home["chapters"]
+        ],
+        "plan_pages": plan_pages,
+        "papers": library,
+        "sliders": load_sliders(results),
+    }
+    data: dict[str, dict[str, Any]] = {
+        "lessons": {},
+        "refuelling": {
+            "MODEL_BYTES": (SITE / "webb.json").stat().st_size,
+            "TOUR": [list(step.values()) for step in tanker["tour"]],
+            "PARTS": [list(part.values()) for part in tanker["parts"]],
+            "HAS_VOICE": (SITE / "voice" / "0.mp3").exists(),
+        },
+        "engineering": {"RESULTS": chart_data(results)},
+        "papers": {"GLOSSARY": library["glossary"]},
+    }
+    files, part_of, part_files = {}, {}, {}
+    for name in PARTS:
+        html = env.get_template(f"parts/{name}.html").render()
+        part_of |= dict.fromkeys(re.findall(r'<section id="([\w-]+)" class="t', html), name)
+        files[f"parts/{name}.js"] = join_part(name, html, data[name])
+        mark = hashlib.sha256(files[f"parts/{name}.js"].encode()).hexdigest()[:10]
+        part_files[name] = f"parts/{name}.js?v={mark}"  # a new address for new content, so the old can be kept forever
+    core = {
+        "TOPICS": [[t["id"], t["title"], t["summary"]] for t in topics],
+        "PART_OF": part_of,
+        "PART_FILES": part_files,
+    }
+    font_rules = read(SITE / "lib/fonts/fonts.css").replace("url(", "url(lib/fonts/")
+    styles = "\n".join([font_rules, *(read(SRC / "css" / f"{name}.css") for name in STYLES)])
+    files["index.html"] = env.get_template("page.html").render(
         description=DESCRIPTION,
-        css="\n".join(read(SRC / "css" / f"{name}.css") for name in STYLES),
-        scripts=join_scripts(
-            {
-                "TOPICS": [[t["id"], t["title"], t["summary"]] for t in topics],
-                "GLOSSARY": library["glossary"],
-                "MODEL_BYTES": (SITE / "webb.json").stat().st_size,
-                "RESULTS": chart_data(results),
-                "TOUR": [list(step.values()) for step in tanker["tour"]],
-                "PARTS": [list(part.values()) for part in tanker["parts"]],
-                "HAS_VOICE": (SITE / "voice" / "0.mp3").exists(),
-            }
-        ),
-        animations=join_animations(),
+        first_fonts=FONTS,
+        css=minify(styles, "css"),
+        scripts=minify("\n".join([constants(core), join_scripts(tuple(f"core/{name}" for name in CORE))]), "js"),
         engravings={path.stem: read(path) for path in sorted((SRC / "art").glob("*.svg"))},
         hexagon=HEXAGON,
         home=home,
-        chapters=[
-            chapter | {"lessons": [lessons[name] for name in chapter["lessons"]]} for chapter in home["chapters"]
-        ],
-        plan_pages=plan_pages,
-        papers=library,
-        sliders=load_sliders(results),
     )
+    return files
 
 
 if __name__ == "__main__":
-    (SITE / "index.html").write_text(build() + "\n", encoding="utf-8")
+    for path, text in build().items():
+        (SITE / path).parent.mkdir(exist_ok=True)
+        (SITE / path).write_text(text + "\n", encoding="utf-8")

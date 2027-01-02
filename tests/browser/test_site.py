@@ -13,7 +13,8 @@ import pytest
 
 sync_api = pytest.importorskip("playwright.sync_api")
 ROOT = Path(__file__).resolve().parents[2]
-PAGE = (ROOT / "site/index.html").read_text()
+# the first page, and the other pages as the build puts them in site/parts/
+PAGE = "\n".join(p.read_text() for p in [ROOT / "site/index.html", *sorted((ROOT / "site/parts").glob("*.js"))])
 PAGES = re.findall(r'<section id="([\w-]+)" class="t"', PAGE)
 AXE = ROOT / ".axe/node_modules/axe-core/axe.min.js"
 
@@ -99,7 +100,7 @@ def test_every_page_opens_clean(tab, width):
     for p in PAGES:
         g.evaluate("p=>{location.hash=p}", p)
         g.wait_for_function(
-            "p=>document.getElementById(p).offsetHeight>200", arg=p, timeout=60000
+            "p=>document.getElementById(p)?.offsetHeight>200", arg=p, timeout=60000
         )  # drawing 3D without a graphics card is slow
         g.wait_for_timeout(350)
         assert g.evaluate("document.documentElement.scrollWidth") <= width, f"{p} is wider than the screen at {width}"
@@ -198,7 +199,8 @@ def test_without_3d_graphics(play, url):
 def test_every_animation_has_its_pictures():
     made = {p.relative_to(ROOT / "site/scenes").with_suffix("").as_posix() for p in ROOT.glob("site/scenes/**/*.webp")}
     used = set()
-    for needs in re.findall(r"needs: \[(.*?)\],", PAGE, re.S):
+    code = "".join(p.read_text() for p in ROOT.glob("src/js/animations/*.js"))
+    for needs in re.findall(r"needs: \[(.*?)\],", code, re.S):
         used |= set(re.findall(r"'([a-z][\w-]+)'", needs))
     assert used
     assert used <= made, used - made

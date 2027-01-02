@@ -16,15 +16,18 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A student concept for refuelling the James Webb Space Telescope, with a full course on how Webb works. The home screen is the telescope&#39;s gold hexagon mirror on a blue grid, where each of 19 panels opens a lesson. A scrolling diagram follows one particle of light through the telescope. Engraved gold cards group 15 beginner lessons into chapters, plus four pages on the tanker with 3D docking and a mass, fuel and cost estimate. NASA&#39;s 3D model of Webb unfolds step by step. Lessons have diagrams, sliders and quick checks. A searchable research paper library has summaries and ten step-by-step paper guides with key terms, worked examples and short Python code.">
-<link href="lib/fonts/fonts.css" rel="stylesheet">
-<script>{{ js("theme-first") }}</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+{% for name in first_fonts %}
+<link rel="preload" href="lib/fonts/{{ name }}.woff2" as="font" type="font/woff2" crossorigin>
+{% endfor %}
+<script>{{ js("core/theme-first") }}</script>
 <style>
 {{ css }}
 </style>
 </head>
 <body>
 <script>
-{{ js("intro") }}
+{{ js("core/intro") }}
 </script>
 <button type="button" class="skip" onclick="(document.querySelector('.t.show h2')||document.getElementById('content')).focus()">Skip to content</button><header><div class="wrap"><a class="logo" href="#top">{{ ui.mini_mirror(panels) }}Webb</a>
 <nav><a href="#refuelling">Refuelling</a><a href="#deploy">Deployment</a><a href="#folders">Lessons</a><a href="#model" class="wide">Engineering</a><a href="#papers">Papers</a><a href="#answers">Sources</a></nav>
@@ -37,40 +40,12 @@
 </svg>
 {% include "home.html" %}
 
-{% for chapter in chapters %}
-{% for lesson in chapter.lessons %}
-{% include "lesson.html" %}
-
-{% endfor %}
-{% endfor %}
-{% for name in ["tanker", "tank", "journey", "docking", "fuel-needed"] %}
-{% include "refuelling/" ~ name ~ ".html" %}
-
-{% endfor %}
-{% include "engineering.html" %}
-
-{% include "papers.html" %}
-
-{% for guide in papers.guides %}
-{% set before, after = loop.previtem, loop.nextitem %}
-{% include "guide.html" %}
-
-{% endfor %}
+<p id="wait" class="wrap" role="status" hidden></p>
 {% include "sources.html" %}
 
 </main>
-<script src="lib/three.min.js"></script>
-<script src="lib/js/controls/OrbitControls.js"></script>
-<script src="lib/gsap.min.js"></script>
-<script src="lib/ScrollTrigger.min.js"></script>
 <script>
 {{ scripts }}
-</script>
-<script type="module">
-{{ js("keep-inputs") }}
-</script>
-<script>
-{{ animations }}
 </script>
 </body>
 </html>

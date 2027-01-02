@@ -301,7 +301,7 @@ function pose(){
 
 /* sky: NASA and public planet maps. Sizes and places are not to scale */
 const loader=new THREE.TextureLoader(), load=async(f,srgb=true)=>{const t=await loader.loadAsync(f);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
-const [tEarth,tCloud,tMoon,tMars,tJup,tSat,tVen,tNep]=await Promise.all([load('earth.jpg'),load('clouds.jpg',false),load('unfold/moon.jpg'),load('unfold/mars.jpg'),load('unfold/jupiter.jpg'),load('unfold/saturn.jpg'),load('unfold/venus.jpg'),load('unfold/neptune.jpg')]);
+const [tEarth,tCloud,tMoon,tMars,tJup,tSat,tVen,tNep]=await Promise.all([load('earth.webp'),load('clouds.webp',false),load('unfold/moon.webp'),load('unfold/mars.webp'),load('unfold/jupiter.webp'),load('unfold/saturn.webp'),load('unfold/venus.webp'),load('unfold/neptune.webp')]);
 const ball=new THREE.SphereGeometry(1,64,40);
 const planet=(map,x={})=>{const g=new THREE.Group();mesh(ball,new THREE.MeshStandardMaterial({map,roughness:1,metalness:0,envMapIntensity:0,...x}),g);return g;};
 function makeEarth(){const g=planet(tEarth,{roughness:0.65});const c=mesh(ball,new THREE.MeshStandardMaterial({color:0xffffff,alphaMap:tCloud,transparent:true,roughness:1,envMapIntensity:0,depthWrite:false}),g);c.scale.setScalar(1.008);

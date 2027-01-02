@@ -14,7 +14,7 @@
 {%- endmacro %}
 
 {% macro photo(id, photo) -%}
-<figure><img src="photos/{{ id }}.jpg" alt="" loading="lazy" width="1120" height="770"><figcaption>{{ photo.caption }} <span>Photo: {{ photo.credit }}</span></figcaption></figure>
+<figure><img src="photos/{{ id }}.webp" srcset="photos/{{ id }}-small.webp 640w, photos/{{ id }}.webp 1120w" sizes="(max-width:800px) 92vw, 560px" alt="" loading="lazy" decoding="async" width="1120" height="770"><figcaption>{{ photo.caption }} <span>Photo: {{ photo.credit }}</span></figcaption></figure>
 {%- endmacro %}
 
 {# The top of a page: a small label, the title, one line of text and a picture. #}

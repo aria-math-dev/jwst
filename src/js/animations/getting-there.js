@@ -4,7 +4,7 @@ SCENES.webb = {
     'While it travels, space itself stretches.',
     'The stretched wave arrives as infrared, which Webb can see.',
   ],
-  needs: ['early-galaxy', 'webb-three-quarter', 'photos/webb.jpg'],
+  needs: ['early-galaxy', 'webb-three-quarter', 'photos/webb.webp'],
   draw: t => {
     const s = sm(t, 0.12, 0.85),
       head = mix(150, 612, sm(t, 0.05, 0.9)),
@@ -12,7 +12,7 @@ SCENES.webb = {
     c.fillStyle = '#000';
     c.fillRect(0, 0, W, H);
     // Webb's own first deep field drifts apart behind the wave
-    pic('photos/webb.jpg', 400, 225, 860 * mix(1, 1.32, s), { al: 0.85 });
+    pic('photos/webb.webp', 400, 225, 860 * mix(1, 1.32, s), { al: 0.85 });
     const calm = c.createLinearGradient(0, 0, 0, H);
     calm.addColorStop(0, '#00000033');
     calm.addColorStop(0.5, '#000000c0');

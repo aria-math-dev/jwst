@@ -15,7 +15,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THREE_JS = os.path.join(os.path.abspath(sys.argv[1]), "node_modules/three/build/three.min.js")
-src = (Path(ROOT) / "src/js/space.js").read_text()
+src = (Path(ROOT) / "src/js/refuelling/space.js").read_text()
 
 
 def between(a, b):

@@ -1,4 +1,4 @@
-// Our tanker, from the site's other 3D kit in index.html. Drawn at the same scale and from the same side as the
+// Our tanker, from the site's other 3D kit, space.js. Drawn at the same scale and from the same side as the
 // picture webb-above-tanker. lesson_pictures.py runs this inside that page; grip is 0 (jaws open) or 1.
 const drawTanker = async grip => {
   await SP.libs();

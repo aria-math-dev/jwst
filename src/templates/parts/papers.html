@@ -1,0 +1,7 @@
+{% include "papers.html" %}
+
+{% for guide in papers.guides %}
+{% set before, after = loop.previtem, loop.nextitem %}
+{% include "guide.html" %}
+
+{% endfor %}

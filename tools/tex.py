@@ -3,17 +3,17 @@ from PIL import Image
 
 E = "/home/claude/assets/npm/package/example/"
 OUT = "/home/claude/webb/"
-Image.open(E + "img/earth-blue-marble.jpg").save(OUT + "earth.jpg", quality=86)
+Image.open(E + "img/earth-blue-marble.jpg").save(OUT + "earth.webp", quality=82)
 c = Image.open(E + "clouds/clouds.png").convert("RGBA")
 a = np.asarray(c).astype(float)
 print(a[..., 3].min(), a[..., 3].max(), a[..., 0].mean())
 g = a[..., 0] * a[..., 3] / 255 if a[..., 3].min() < 250 else a[..., 0]
-Image.fromarray(g.astype("uint8")).resize((2048, 1024), 3).save(OUT + "clouds.jpg", quality=80)
+Image.fromarray(g.astype("uint8")).resize((2048, 1024), 3).save(OUT + "clouds.webp", quality=68)
 Image.fromarray(
     (
         235 - np.asarray(Image.open(E + "img/earth-water.png").convert("L").resize((1024, 512))).astype(float) * 0.55
     ).astype("uint8")
-).save(OUT + "rough.jpg", quality=75)
+).save(OUT + "rough.webp", quality=86)
 # crumpled foil: tiling facets, each with its own tilt, at three sizes; stored as a normal map
 N = 1024
 rng = np.random.default_rng(3)
@@ -50,7 +50,7 @@ for cells, amp in ((9, 0.55), (21, 0.38), (48, 0.2)):
 n = np.clip(n * 0.5, -1, 1)
 z = np.sqrt(np.clip(1 - (n**2).sum(-1), 0.1, 1))
 im = np.dstack([n, z])
-Image.fromarray(((im * 0.5 + 0.5) * 255).astype("uint8")).save(OUT + "foil.jpg", quality=88)
+Image.fromarray(((im * 0.5 + 0.5) * 255).astype("uint8")).save(OUT + "foil.webp", quality=96)
 
 # sunshield film: taut, with a few long soft creases and nothing small. Tiling normal map
 rng = np.random.default_rng(11)
@@ -83,7 +83,7 @@ gy = np.roll(h, -1, 0) - np.roll(h, 1, 0)
 s = np.hypot(gx, gy).std()
 n = np.clip(np.dstack([gx, gy]) / s * 0.2, -0.9, 0.9)
 z = np.sqrt(np.clip(1 - (n**2).sum(-1), 0.05, 1))
-Image.fromarray(((np.dstack([n, z]) * 0.5 + 0.5) * 255).astype("uint8")).save(OUT + "film.jpg", quality=92)
+Image.fromarray(((np.dstack([n, z]) * 0.5 + 0.5) * 255).astype("uint8")).save(OUT + "film.webp", quality=96)
 # tanker foil: crumpled sheet. Straight creases meet at random angles, so facets are flat and edges are sharp
 rng = np.random.default_rng(5)
 h = np.zeros((N, N))
@@ -111,4 +111,4 @@ gy = np.roll(h, -1, 0) - np.roll(h, 1, 0)
 s = np.hypot(gx, gy).std()
 n = np.clip(np.dstack([gx, gy]) / s * 0.2, -0.9, 0.9)
 z = np.sqrt(np.clip(1 - (n**2).sum(-1), 0.05, 1))
-Image.fromarray(((np.dstack([n, z]) * 0.5 + 0.5) * 255).astype("uint8")).save(OUT + "foil.jpg", quality=92)
+Image.fromarray(((np.dstack([n, z]) * 0.5 + 0.5) * 255).astype("uint8")).save(OUT + "foil.webp", quality=96)

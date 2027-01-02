@@ -1,0 +1,6 @@
+{% for chapter in chapters %}
+{% for lesson in chapter.lessons %}
+{% include "lesson.html" %}
+
+{% endfor %}
+{% endfor %}

@@ -67,7 +67,7 @@ def write(name: str, image: Image.Image) -> None:
 
 def star_from_photo() -> None:
     """The real star from Webb's alignment picture, on black, ready to be added as light."""
-    photo = Image.open(SITE / "photos/stability.jpg").convert("RGB")
+    photo = Image.open(SITE / "photos/stability.webp").convert("RGB")
     peak = max((photo.convert("L").getpixel((x, y)), x, y) for x in range(300, 820, 2) for y in range(200, 600, 2))
     _, x, y = peak
     half = min(x, y, photo.width - x, photo.height - y)
@@ -100,6 +100,7 @@ def main(wanted: list[str]) -> None:
         for name, grip in (("tanker-open", 0), ("tanker-gripping", 1)):
             if asked(name):
                 page.goto(f"http://127.0.0.1:{PORT}/index.html")
+                page.add_script_tag(path=ROOT / "src/js/refuelling/space.js")
                 page.add_script_tag(path=ROOT / "tools/lesson_tanker.js")
                 save(name, page.evaluate("grip => drawTanker(grip)", grip))
         browser.close()
